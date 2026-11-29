@@ -15,7 +15,7 @@ export function McpConfigured() {
 
   return (
     <>
-      <div className="flex size-37.5 items-center justify-center rounded-full bg-button-outline-bg-light text-link dark:bg-button-outline-bg-dark">
+      <div className="flex size-37.5 items-center justify-center rounded-full bg-button/20 text-link">
         <CheckIcon className="size-17.5" strokeWidth={1.8} />
       </div>
       <h2 className="mt-6 text-center text-[1.75rem] font-bold leading-tight">

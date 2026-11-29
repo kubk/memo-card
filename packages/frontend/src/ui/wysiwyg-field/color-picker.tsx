@@ -8,7 +8,7 @@ const colors = [
   { className: "bg-icon-pink", value: "#c72ab9" },
   { className: "bg-icon-sea", value: "#1abe8a" },
   { className: "bg-icon-violet", value: "#5454d6" },
-  { className: "bg-danger-light", value: "#fc202566" },
+  { className: "bg-danger/40", value: "#fc202566" },
 ] as const;
 
 type Props = {

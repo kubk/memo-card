@@ -47,11 +47,6 @@
   --color-hint: var(--tg-theme-hint-color);
   --color-link: var(--tg-theme-link-color);
   --color-button: var(--tg-theme-button-color);
-  --color-button-outline-bg-light: #2481cc33;
-  --color-button-outline-fg-light: #2481cc;
-  --color-button-outline-bg-dark: #2ea6ff33;
-  --color-button-outline-fg-dark: #2ea6ff;
-  --color-button-alpha-20: var(--memo-button-color-alpha-20);
   --color-action-tile-active: var(--memo-action-tile-active);
   --color-button-darkened: var(--memo-button-color-darkened);
   --color-button-text: var(--tg-theme-button-text-color);
@@ -61,8 +56,6 @@
   --color-danger: #fc2025;
   --color-review-repeat: var(--memo-color-review-repeat);
   --color-review-new: var(--memo-color-review-new);
-  --color-danger-light: rgba(252, 32, 37, 0.4);
-  --color-danger-alpha-20: #fc202533;
   --color-danger-darkened: #e60308;
   --color-orange: #ff9f0a;
   --color-orange-100: oklch(0.954 0.038 75.164);
@@ -101,8 +94,8 @@
   --color-destructive-foreground: var(--destructive-foreground);
 
   --shadow: 0 0.75rem 1.5rem 0 rgba(0, 0, 0, 0.05);
-  --shadow-button-focus: 0 0 0 0.2rem var(--memo-button-color-alpha-40);
-  --shadow-danger-focus: 0 0 0 0.2rem #fc202566;
+  --shadow-button-focus: 0 0 0 0.2rem color-mix(in oklab, var(--color-button) 40%, transparent);
+  --shadow-danger-focus: 0 0 0 0.2rem color-mix(in oklab, var(--color-danger) 40%, transparent);
   --shadow-hint-focus: 0 0 0 0.2rem var(--tg-theme-hint-color);
 
   --z-index-confirm-alert: 1000;

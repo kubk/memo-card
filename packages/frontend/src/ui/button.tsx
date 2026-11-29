@@ -6,7 +6,7 @@ type ButtonVariant = "main" | "outline" | "danger";
 
 const variantClassNames: Record<ButtonVariant, string> = {
   main: "bg-button text-button-text focus:shadow-button-focus active:bg-button-darkened",
-  outline: "bg-button-alpha-20 text-button focus:shadow-button-focus",
+  outline: "bg-button/20 text-button focus:shadow-button-focus",
   danger:
     "bg-danger text-button-text focus:shadow-danger-focus active:bg-danger-darkened",
 };

@@ -17,8 +17,7 @@ export function Badge({
       className={cn(
         "inline-flex items-center justify-center rounded-full text-xs mt-0.5 font-bold min-w-1.5",
         {
-          "text-button-outline-fg-light dark:text-button-outline-fg-dark":
-            variant === "default",
+          "text-button": variant === "default",
           "text-hint": variant === "secondary",
           "text-text": variant === "disabled",
         },

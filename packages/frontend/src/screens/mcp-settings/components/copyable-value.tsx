@@ -40,7 +40,7 @@ export function CopyableValue({
     >
       {value}
       <span
-        className="absolute end-2.5 top-1/2 flex size-7 items-center justify-center rounded-full bg-button-outline-bg-light text-link transition-all duration-200 dark:bg-button-outline-bg-dark"
+        className="absolute end-2.5 top-1/2 flex size-7 items-center justify-center rounded-full bg-button/20 text-link transition-all duration-200"
         style={{
           opacity: copied ? 1 : 0,
           transform: `translateY(-50%) scale(${copied ? 1 : 0.75})`,

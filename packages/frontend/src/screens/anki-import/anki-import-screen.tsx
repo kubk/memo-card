@@ -115,7 +115,7 @@ function AnkiImportSteps({ store }: { store: AnkiImportScreenStore }) {
           className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-start gap-5"
           key={step.number}
         >
-          <div className="flex h-18 w-18 items-center justify-center rounded-[1.25rem] bg-button-outline-bg-light text-[2.125rem] font-bold leading-none text-link dark:bg-button-outline-bg-dark dark:text-button-outline-fg-dark">
+          <div className="flex h-18 w-18 items-center justify-center rounded-[1.25rem] bg-button/20 text-[2.125rem] font-bold leading-none text-link dark:text-button">
             {step.number}
           </div>
           <div>
@@ -169,11 +169,11 @@ function AnkiImportScreenshotLightbox(props: { store: AnkiImportScreenStore }) {
 function AnkiImportIllustration() {
   return (
     <div className="relative flex h-47.5 w-57.5 items-center justify-center">
-      <div className="h-36.5 w-36.5 rounded-full bg-button-outline-bg-light dark:bg-button-outline-bg-dark" />
+      <div className="h-36.5 w-36.5 rounded-full bg-button/20" />
 
       <div className="absolute top-7.75 flex h-32 w-28 flex-col items-center overflow-visible">
         <FileIcon
-          className="absolute inset-0 h-full w-full text-button-outline-bg-light dark:text-button-outline-bg-dark"
+          className="absolute inset-0 h-full w-full text-button/20"
           fill="var(--tg-theme-bg-color)"
           strokeWidth={1}
         />

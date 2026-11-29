@@ -40,7 +40,7 @@ export function SearchTabs<T extends string>({
       >
         {tabs.map((tab) => (
           <button
-            className="inline-flex items-center justify-center whitespace-nowrap rounded-md py-1 text-sm font-medium transition-all focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-button disabled:pointer-events-none disabled:opacity-50 h-[calc(100%-1px)] flex-1 gap-1.5 border border-transparent px-2 text-text data-[state=active]:bg-button-outline-bg-light data-[state=active]:text-button-outline-fg-light dark:text-hint dark:data-[state=active]:bg-button-outline-bg-dark dark:data-[state=active]:text-button-outline-fg-dark"
+            className="inline-flex items-center justify-center whitespace-nowrap rounded-md py-1 text-sm font-medium transition-all focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-button disabled:pointer-events-none disabled:opacity-50 h-[calc(100%-1px)] flex-1 gap-1.5 border border-transparent px-2 text-text data-[state=active]:bg-button/20 data-[state=active]:text-button dark:text-hint"
             key={tab.value}
             type="button"
             data-state={activeValue === tab.value ? "active" : "inactive"}

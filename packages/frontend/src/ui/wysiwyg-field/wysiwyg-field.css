@@ -52,5 +52,5 @@
 }
 
 .rsw-btn[data-active="true"] {
-  background-color: var(--memo-button-color-alpha-20);
+  background-color: color-mix(in oklab, var(--tg-theme-button-color) 20%, transparent);
 }
