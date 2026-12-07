@@ -6,7 +6,7 @@ import {
   useMatches,
 } from "@tanstack/react-router";
 import interLatinUrl from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
-import { LandingLanguage, landingLanguages, links } from "api";
+import { LandingLanguage } from "api";
 import { NotFoundPage } from "@/components/landing-page/notFoundPage";
 import appCss from "../styles.css?url";
 
@@ -28,14 +28,6 @@ export const Route = createRootRoute({
         crossOrigin: "anonymous",
       },
       { rel: "stylesheet", href: appCss },
-      { rel: "canonical", href: links.landing },
-      ...landingLanguages
-        .filter((language) => language !== LandingLanguage.en)
-        .map((language) => ({
-          rel: "alternate",
-          hrefLang: language,
-          href: `${links.landing}/${language}/`,
-        })),
       { rel: "icon", href: "/icon.png", sizes: "27x33", type: "image/png" },
     ],
     scripts: import.meta.env.PROD

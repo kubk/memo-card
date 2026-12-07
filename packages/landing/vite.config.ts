@@ -4,7 +4,29 @@ import viteReact from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
 const siteUrl = "https://memocard.org";
-const alternativeLanguages = ["ru", "es", "pt-br", "uk"];
+const languages = ["en", "ru", "es", "pt-br", "uk"];
+
+const languagePath = (language: string, page: string) =>
+  (language === "en" ? "" : `/${language}`) + page || "/";
+
+// Every translation is listed with all of its alternates, as Google requires
+const translatedPages = (page: string) =>
+  languages.map((language) => ({
+    path: languagePath(language, page),
+    sitemap: {
+      ...(page === "" && { changefreq: "daily" as const, priority: 0.7 }),
+      alternateRefs: [
+        ...languages.map((alternate) => ({
+          href: `${siteUrl}${languagePath(alternate, page)}`,
+          hreflang: alternate,
+        })),
+        {
+          href: `${siteUrl}${languagePath("en", page)}`,
+          hreflang: "x-default",
+        },
+      ],
+    },
+  }));
 
 export default defineConfig({
   resolve: { tsconfigPaths: true },
@@ -15,42 +37,12 @@ export default defineConfig({
         enabled: true,
         autoSubfolderIndex: false,
         failOnError: true,
+        // All pages are listed below; crawling only added #pricing anchors to the sitemap
+        crawlLinks: false,
       },
       pages: [
-        {
-          path: "/",
-          sitemap: {
-            changefreq: "daily",
-            priority: 0.7,
-            alternateRefs: [
-              { href: siteUrl, hreflang: "x-default" },
-              ...alternativeLanguages.map((language) => ({
-                href: `${siteUrl}/${language}`,
-                hreflang: language,
-              })),
-            ],
-          },
-        },
-        ...alternativeLanguages.map((language) => ({
-          path: `/${language}`,
-          sitemap: { exclude: true },
-        })),
-        {
-          path: "/connect-to-claude",
-          sitemap: {
-            alternateRefs: [
-              { href: `${siteUrl}/connect-to-claude`, hreflang: "x-default" },
-              ...alternativeLanguages.map((language) => ({
-                href: `${siteUrl}/${language}/connect-to-claude`,
-                hreflang: language,
-              })),
-            ],
-          },
-        },
-        ...alternativeLanguages.map((language) => ({
-          path: `/${language}/connect-to-claude`,
-          sitemap: { exclude: true },
-        })),
+        ...translatedPages(""),
+        ...translatedPages("/connect-to-claude"),
         { path: "/404", sitemap: { exclude: true } },
       ],
       sitemap: {

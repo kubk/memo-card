@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { LandingLanguage } from "api";
-import { getShareMeta } from "@/shared/landingHead";
+import { getSeoLinks, getShareMeta } from "@/shared/landingHead";
 import { getTranslation } from "@/shared/translations";
 import { Footer } from "./footer";
 import { Header } from "./header";
@@ -226,6 +226,7 @@ const translations: Record<LandingLanguage, ConnectToClaudeTranslation> = {
 export function getConnectToClaudeHead(language: LandingLanguage) {
   const translation = translations[language];
   return {
+    links: getSeoLinks(language, "connectToClaude"),
     meta: [
       { title: translation.title },
       { name: "description", content: translation.metaDescription },

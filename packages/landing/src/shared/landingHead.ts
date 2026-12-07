@@ -1,4 +1,4 @@
-import { LandingLanguage, links } from "api";
+import { LandingLanguage, landingLanguages, links } from "api";
 import { getLandingPath, LandingPage } from "./landingPaths";
 import { getTranslation } from "./translations";
 
@@ -50,10 +50,32 @@ export function getShareMeta({
   ];
 }
 
+// Each translation is its own canonical page; pointing them all at the home
+// page makes Google drop them as duplicates
+export function getSeoLinks(language: LandingLanguage, page: LandingPage) {
+  const url = (language: LandingLanguage) =>
+    `${links.landing}${getLandingPath(language, page)}`;
+
+  return [
+    { rel: "canonical", href: url(language) },
+    ...landingLanguages.map((language) => ({
+      rel: "alternate",
+      hrefLang: language,
+      href: url(language),
+    })),
+    {
+      rel: "alternate",
+      hrefLang: "x-default",
+      href: url(LandingLanguage.en),
+    },
+  ];
+}
+
 export function getLandingHead(language: LandingLanguage) {
   const { meta } = getTranslation(language);
 
   return {
+    links: getSeoLinks(language, "home"),
     meta: [
       { name: "description", content: meta.description },
       { name: "keywords", content: meta.keywords.join(",") },
