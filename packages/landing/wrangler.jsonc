@@ -1,12 +1,17 @@
 {
     "compatibility_date": "2025-06-12",
+    "main": "./src/worker.ts",
     "assets": {
         "directory": "./dist/client",
-        "not_found_handling": "404-page"
+        "binding": "ASSETS",
+        "not_found_handling": "404-page",
+        // Without this, assets on www would be served before the worker can redirect
+        "run_worker_first": true
     },
     "env": {
         "production": {
-            "name": "memocard-landing"
+            "name": "memocard-landing",
+            "routes": [{ "pattern": "www.memocard.org/*", "zone_name": "memocard.org" }]
         }
     }
 }
