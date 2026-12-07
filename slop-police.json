@@ -31,7 +31,8 @@
     "packages/frontend/src/main.tsx",
     "packages/frontend/playground/main.tsx",
     "packages/landing/src/routes/**/*.tsx",
-    "packages/landing/src/router.tsx"
+    "packages/landing/src/router.tsx",
+    "packages/landing/src/worker.ts"
   ],
   "plugins": ["slop-police-kubk-pet-projects"],
   "rules": {
