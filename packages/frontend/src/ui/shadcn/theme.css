@@ -56,6 +56,7 @@
   --color-danger: #fc2025;
   --color-review-repeat: var(--memo-color-review-repeat);
   --color-review-new: var(--memo-color-review-new);
+  --color-heatmap: oklch(0.65 0.19 145);
   --color-danger-darkened: #e60308;
   --color-orange: #ff9f0a;
   --color-orange-100: oklch(0.954 0.038 75.164);

@@ -20,10 +20,10 @@ import { BackBottomButton } from "../shared/back-bottom-button.tsx";
 
 const heatmapColors = [
   "bg-[rgba(120,120,120,0.12)]",
-  "bg-[#bcefc7]",
-  "bg-[#73d889]",
-  "bg-[#2ecb47]",
-  "bg-[#139e2d]",
+  "bg-heatmap/30",
+  "bg-heatmap/55",
+  "bg-heatmap/80",
+  "bg-heatmap",
 ];
 
 type UserStatistics = RouterOutput["myStatistics"];
