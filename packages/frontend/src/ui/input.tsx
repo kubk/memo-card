@@ -72,7 +72,7 @@ export function Input(props: Props) {
           "flex py-3.5 px-2.5 text-base border-2 border-solid rounded-xl bg-bg transition-colors duration-300",
           mainIcon && (isRtl ? "pr-10" : "pl-10"),
           secondaryIcon && (isRtl ? "pl-10" : "pr-10"),
-          isTouched && error ? "border-danger" : "border-secondary-bg",
+          isTouched && error ? "border-danger" : "border-transparent",
           "focus:outline-hidden",
           isTouched && error ? "focus:border-danger" : "focus:border-button",
           isDisabled && "opacity-40 cursor-not-allowed",

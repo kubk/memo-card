@@ -120,10 +120,8 @@ function LeaderboardRow({ entry }: { entry?: LeaderboardEntry }) {
             rank={entry.rank}
             isCurrentUser={entry.isCurrentUser}
           />
-          <div className="min-w-0 flex-1 truncate text-[0.875rem] font-medium">
-            {entry.displayName}
-          </div>
-          <div className="shrink-0 text-[0.875rem] font-semibold tabular-nums">
+          <div className="min-w-0 flex-1 truncate">{entry.displayName}</div>
+          <div className="shrink-0 font-medium tabular-nums">
             {formatNumber(entry.reviews)}
           </div>
         </>

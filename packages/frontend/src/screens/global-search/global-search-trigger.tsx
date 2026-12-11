@@ -15,7 +15,7 @@ export function GlobalSearchTrigger() {
   return (
     <div className="flex flex-col gap-1 relative">
       <button
-        className="flex py-2.5 px-2.5 text-base border-2 border-solid border-secondary-bg rounded-xl bg-bg w-full ps-10"
+        className="flex p-3 text-base rounded-xl bg-bg w-full ps-10.5"
         disabled={appLoaderStore.isAppLoading}
         onClick={() => screenStore.push({ type: "globalSearch" })}
       >

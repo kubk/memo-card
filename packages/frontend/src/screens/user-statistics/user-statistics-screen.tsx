@@ -84,7 +84,7 @@ function StatTile(props: {
   value: string | number | undefined;
 }) {
   return (
-    <div className="bg-bg rounded-lg px-3 py-2 min-w-0">
+    <div className="bg-bg rounded-xl px-3 py-2 min-w-0">
       <div className="text-[0.75rem] text-hint leading-4 truncate">
         {props.label}
       </div>
@@ -131,7 +131,7 @@ function Heatmap() {
   }, [userStatisticsStore.heatmapWeeks.length]);
 
   return (
-    <div className="mt-2 w-full rounded-lg bg-bg p-3 text-start text-text">
+    <div className="mt-2 w-full rounded-xl bg-bg p-3 text-start text-text">
       <div className="relative">
         <div
           ref={heatmapElement}
