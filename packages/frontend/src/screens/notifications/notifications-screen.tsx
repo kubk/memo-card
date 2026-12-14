@@ -1,4 +1,4 @@
-import { useEffect, useState } from "preact/compat";
+import { useState } from "preact/compat";
 import { BellIcon, ClockIcon } from "lucide-react";
 import { Screen } from "../shared/screen.tsx";
 import { useBackButton } from "../../lib/platform/use-back-button.ts";
@@ -26,23 +26,11 @@ const timeOptions = Array.from({ length: (24 * 60) / MINUTE_STEP }, (_, i) => {
 export function NotificationsScreen() {
   const [store] = useState(() => new NotificationsStore());
 
-  useEffect(() => {
-    store.load();
-  }, [store]);
-
   useBackButton(() => {
     screenStore.back();
   });
-  useMainButton(
-    t("save"),
-    () => store.submit(),
-    () => store.isDirty,
-  );
+  useMainButton(t("save"), store.submit, () => store.isDirty);
   useProgress(() => store.userSettingsMutation.isPending);
-
-  if (!store.form) {
-    return null;
-  }
 
   const { isEnabled, time } = store.form;
 

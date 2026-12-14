@@ -1,4 +1,4 @@
-import { makeAutoObservable, when } from "mobx";
+import { makeAutoObservable } from "mobx";
 import { BooleanField, isFormDirty, TextField } from "mobx-form-lite";
 import { makeMutation } from "mobx-query-lite";
 import { set } from "date-fns";
@@ -12,31 +12,26 @@ import { getRemindTime } from "../remind-time.ts";
 
 export class NotificationsStore {
   userSettingsMutation = makeMutation(api.userSettings.mutate);
-  form?: {
+  form: {
     isEnabled: BooleanField;
     time: TextField<string>;
   };
 
   constructor() {
-    makeAutoObservable(this, {}, { autoBind: true });
-  }
-
-  get isDirty() {
-    return this.form ? isFormDirty(this.form) : false;
-  }
-
-  async load() {
-    await when(() => !!userStore.userInfo);
     assert(userStore.userInfo);
     const { isRemindEnabled, lastRemindedDate } = userStore.userInfo;
     this.form = {
       isEnabled: new BooleanField(isRemindEnabled),
       time: new TextField(getRemindTime(lastRemindedDate)),
     };
+    makeAutoObservable(this, {}, { autoBind: true });
+  }
+
+  get isDirty() {
+    return isFormDirty(this.form);
   }
 
   async submit() {
-    assert(this.form);
     const [hour, minute] = this.form.time.value.split(":");
     const remindNotificationDate = set(new Date(), {
       hours: parseInt(hour),
