@@ -219,8 +219,6 @@ export const en = {
   warning_telegram_outdated_description:
     "Please update your Telegram to ensure stable functioning of this app.",
   settings_notifications: "Notifications",
-  settings_review_notifications: "Review notifications",
-  settings_time: "Time",
   settings_lang: "Language",
   font_size: "Text size",
   font_size_normal: "Normal",

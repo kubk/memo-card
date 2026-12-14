@@ -15,14 +15,17 @@ export class NotificationsStore {
   form: {
     isEnabled: BooleanField;
     time: TextField<string>;
+    isLeaderboardEnabled: BooleanField;
   };
 
   constructor() {
     assert(userStore.userInfo);
-    const { isRemindEnabled, lastRemindedDate } = userStore.userInfo;
+    const { isRemindEnabled, lastRemindedDate, isLeaderboardNotifyEnabled } =
+      userStore.userInfo;
     this.form = {
       isEnabled: new BooleanField(isRemindEnabled),
       time: new TextField(getRemindTime(lastRemindedDate)),
+      isLeaderboardEnabled: new BooleanField(isLeaderboardNotifyEnabled),
     };
     makeAutoObservable(this, {}, { autoBind: true });
   }
@@ -43,6 +46,7 @@ export class NotificationsStore {
     const body = {
       isRemindNotifyEnabled: this.form.isEnabled.value,
       remindNotificationTime: remindNotificationDate.toISOString(),
+      isLeaderboardNotifyEnabled: this.form.isLeaderboardEnabled.value,
     };
     const result = await this.userSettingsMutation.mutateResult(body);
     if (!result.ok) {
@@ -53,6 +57,7 @@ export class NotificationsStore {
     userStore.updateSettings({
       isRemindEnabled: body.isRemindNotifyEnabled,
       lastRemindedDate: body.remindNotificationTime,
+      isLeaderboardNotifyEnabled: body.isLeaderboardNotifyEnabled,
     });
     screenStore.back();
     notifySuccess(t("user_settings_updated"));

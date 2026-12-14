@@ -281,8 +281,6 @@ export const ptBr = {
   warning_telegram_outdated_description:
     "Por favor, atualize seu Telegram para garantir o funcionamento estável deste aplicativo.",
   settings_notifications: "Notificações",
-  settings_review_notifications: "Notificações de revisão",
-  settings_time: "Hora",
   settings_review_notifications_hint:
     "Lembretes diários ajudam você a lembrar de repetir os cartões",
   validation_deck_title: "O título do baralho é obrigatório",

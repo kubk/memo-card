@@ -1,5 +1,5 @@
 import { useState } from "preact/compat";
-import { BellIcon, ClockIcon } from "lucide-react";
+import { BellIcon, ClockIcon, TrophyIcon } from "lucide-react";
 import { Screen } from "../shared/screen.tsx";
 import { useBackButton } from "../../lib/platform/use-back-button.ts";
 import { useMainButton } from "../../lib/platform/use-main-button.ts";
@@ -14,6 +14,7 @@ import { Select } from "../../ui/select.tsx";
 import { boolNarrow } from "../../lib/typescript/bool-narrow.ts";
 import { formatTime } from "./remind-time.ts";
 import { NotificationsStore } from "./store/notifications-store.ts";
+import { tNotifications } from "./translations.ts";
 
 const MINUTE_STEP = 30;
 
@@ -32,7 +33,7 @@ export function NotificationsScreen() {
   useMainButton(t("save"), store.submit, () => store.isDirty);
   useProgress(() => store.userSettingsMutation.isPending);
 
-  const { isEnabled, time } = store.form;
+  const { isEnabled, time, isLeaderboardEnabled } = store.form;
 
   return (
     <Screen title={t("settings_notifications")}>
@@ -54,7 +55,7 @@ export function NotificationsScreen() {
                   />
                 </span>
               ),
-              text: t("settings_review_notifications"),
+              text: tNotifications("review_notifications"),
             },
             isEnabled.value
               ? {
@@ -64,7 +65,7 @@ export function NotificationsScreen() {
                       icon={<ClockIcon className="size-4.5" />}
                     />
                   ),
-                  text: t("settings_time"),
+                  text: tNotifications("time"),
                   right: (
                     <Select
                       value={time.value}
@@ -77,6 +78,34 @@ export function NotificationsScreen() {
           ].filter(boolNarrow)}
         />
       </LabelGroup>
+
+      <div className="mt-3">
+        <LabelGroup
+          description={tNotifications("leaderboard_notifications_hint")}
+        >
+          <List
+            items={[
+              {
+                icon: (
+                  <FilledIcon
+                    className="bg-tile-violet"
+                    icon={<TrophyIcon className="size-4.5" />}
+                  />
+                ),
+                right: (
+                  <span className="relative top-0.75">
+                    <RadioSwitcher
+                      isOn={isLeaderboardEnabled.value}
+                      onToggle={isLeaderboardEnabled.toggle}
+                    />
+                  </span>
+                ),
+                text: tNotifications("leaderboard_notifications"),
+              },
+            ]}
+          />
+        </LabelGroup>
+      </div>
     </Screen>
   );
 }

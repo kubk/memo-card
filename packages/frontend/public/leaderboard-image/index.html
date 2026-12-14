@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <meta name="viewport" content="width=1504" />
+    <title>Leaderboard image</title>
+    <!--
+      A 1504×778 leaderboard card for screenshots, e.g. with Cloudflare Browser Rendering, or 1446×606 without the
+      bottom row when the user is already on the podium. Screenshot the #frame element to get either size:
+      /leaderboard-image/?userId=123                          the current week
+      /leaderboard-image/?userId=123&from=2026-12-07&to=2026-12-14   a past week, Monday to the next Monday
+      Vite's dev server needs the file name: /leaderboard-image/index.html?userId=123
+      <html data-state> turns "ready" once the data, fonts and background are in, or "error"
+      The text positions were measured against the source artwork, so keep the numbers in sync with background.webp
+    -->
+    <style>
+      @font-face {
+        font-family: "Inter";
+        font-weight: 700;
+        font-display: block;
+        src: url(inter-latin.woff2) format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+          U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Inter";
+        font-weight: 700;
+        font-display: block;
+        src: url(inter-latin-ext.woff2) format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+          U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: "Inter";
+        font-weight: 700;
+        font-display: block;
+        src: url(inter-cyrillic.woff2) format("woff2");
+        unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+      }
+      @font-face {
+        font-family: "Inter";
+        font-weight: 700;
+        font-display: block;
+        src: url(inter-cyrillic-ext.woff2) format("woff2");
+        unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+      }
+      html,
+      body {
+        margin: 0;
+        background: transparent;
+      }
+      /* The artwork's rounded corners and dark rim end 23px in, so the page crops 24px off every side and leaves
+         the rounding to Telegram */
+      #frame {
+        width: 1504px;
+        height: 778px;
+        overflow: hidden;
+      }
+      /* The user is on the podium, so the bottom row is cut off just above its top edge, and the left side so the
+         1st place, at x 805 in the artwork, is in the middle */
+      html[data-layout="podium"] #frame {
+        width: 1446px;
+        height: 606px;
+      }
+      #card {
+        position: relative;
+        width: 1552px;
+        height: 826px;
+        margin: -24px;
+        overflow: hidden;
+      }
+      html[data-layout="podium"] #card {
+        margin-left: -82px;
+      }
+      #card img {
+        display: block;
+        width: 1552px;
+        height: 826px;
+      }
+      #avatars {
+        position: absolute;
+        inset: 0;
+      }
+      .text {
+        position: absolute;
+        white-space: nowrap;
+        font-family: "Inter", sans-serif;
+        font-weight: 700;
+        line-height: 1;
+      }
+      #error {
+        font: 16px/1.5 system-ui, sans-serif;
+        padding: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="frame">
+      <div id="card">
+        <img id="background" src="background.webp" alt="" />
+        <svg id="avatars" width="1552" height="826"><defs /></svg>
+      </div>
+    </div>
+    <script>
+      {
+        // x: centre (or left edge with left: true), baseline: y of the baseline, size: font size, max: widest the text
+        // may get before it shrinks
+        const fields = {
+          firstName: { x: 805, baseline: 444, size: 38.5, spacing: -0.035, color: "#0e3488", max: 230 },
+          firstScore: { x: 806, baseline: 518, size: 49.7, spacing: -0.044, color: "#1171fb", max: 190 },
+          secondName: { x: 540, baseline: 491, size: 34.4, spacing: -0.035, color: "#0f368b", max: 220 },
+          secondScore: { x: 540.5, baseline: 555, size: 46.8, spacing: -0.069, color: "#0f70fb", max: 168 },
+          thirdName: { x: 1095.5, baseline: 516, size: 31.7, spacing: -0.038, color: "#14378a", max: 226 },
+          thirdScore: { x: 1095, baseline: 575, size: 42.6, spacing: -0.065, color: "#0f71fb", max: 156 },
+          userRank: { x: 416, baseline: 733, size: 68.4, spacing: -0.045, color: "#0d6afa", max: 120 },
+          userName: { x: 671, baseline: 725, size: 43.7, spacing: -0.003, color: "#10398e", max: 290, left: true },
+          userScore: { x: 1128, baseline: 728, size: 48.4, spacing: -0.054, color: "#0d6efa", max: 240 },
+        };
+        // Inter's baseline sits this far below the top of a line-height: 1 box
+        const baselineOffset = 0.8638;
+        const minScale = 0.6;
+        const card = document.getElementById("card");
+        const formatScore = new Intl.NumberFormat("en-US").format;
+
+        // Telegram's placeholder colours, picked by avatarColor from the API
+        const avatarColors = ["#D45246", "#F68136", "#6C61DF", "#46BA43", "#5CAFFA", "#408ACF", "#D95574"];
+        // Each circle inside a white ring as a rotated ellipse, and for the podium the curve of the podium edge in
+        // front of it, y = a·x² + b·x + c in pixel-centre coordinates. Measured on background.webp
+        const avatarSlots = {
+          first: { cx: 801.42, cy: 202.26, width: 143.1, height: 145.5, rotation: 94.5, edge: [0.000777372648, -1.25057497403, 769.580496294] },
+          second: { cx: 539.55, cy: 294.52, width: 124.8, height: 129.0, rotation: 90.4, edge: [0.000592447994, -0.701048440876, 556.63372169] },
+          third: { cx: 1092.59, cy: 350.52, width: 116.3, height: 127.4, rotation: 88.4, edge: [0.000327837505, -0.651325637068, 719.69198495] },
+          user: { cx: 577.77, cy: 707.54, width: 116.0, height: 117.9, rotation: 92.8 },
+        };
+        // Inter's cap height, to centre the initials
+        const capHeight = 0.727;
+        const photoTimeout = 5000;
+        const avatarLayer = document.getElementById("avatars");
+
+        function getInitials(name) {
+          return name
+            .replace(/[.,!@#$%^&*()_+=\-`~[\]/\\{}:"|<>?]+/gi, "")
+            .trim()
+            .split(/\s+/)
+            .slice(0, 2)
+            .map((word) => (Array.from(word)[0] ?? "").toUpperCase())
+            .join("");
+        }
+
+        function addSvg(parent, tag, attributes) {
+          const element = document.createElementNS("http://www.w3.org/2000/svg", tag);
+          for (const [name, value] of Object.entries(attributes)) {
+            element.setAttribute(name, value);
+          }
+          parent.appendChild(element);
+          return element;
+        }
+
+        // Resolves to the URL once the photo is in the cache, or null when Telegram has none (a 1×1 GIF with 404)
+        async function loadPhoto(url) {
+          if (!url) {
+            return null;
+          }
+          const image = new Image();
+          image.src = url;
+          const timeout = new Promise((_, reject) => setTimeout(reject, photoTimeout));
+          try {
+            await Promise.race([image.decode(), timeout]);
+          } catch {
+            return null;
+          }
+          return image.naturalWidth > 1 ? url : null;
+        }
+
+        // Telegram's placeholder: initials over a gradient from white at -300% to the colour, then the photo on top
+        async function drawAvatar(name, slot, entry, initials) {
+          const defs = avatarLayer.querySelector("defs");
+          const { cx, cy, rotation } = slot;
+          const rx = slot.width / 2 + 0.5;
+          const ry = slot.height / 2 + 0.5;
+          const radius = Math.max(rx, ry);
+          const box = { x: cx - radius, y: cy - radius, width: radius * 2, height: radius * 2 };
+
+          let parent = avatarLayer;
+          if (slot.edge) {
+            const [a, b, c] = slot.edge;
+            const edgeY = (x) => a * (x - 0.5) ** 2 + b * (x - 0.5) + c + 0.5;
+            const edgeSlope = (x) => 2 * a * (x - 0.5) + b;
+            const left = box.x - 1;
+            const right = box.x + box.width + 1;
+            const controlY = edgeY(left) + (edgeSlope(left) * (right - left)) / 2;
+            const edgeClip = addSvg(defs, "clipPath", { id: `${name}-edge` });
+            addSvg(edgeClip, "path", {
+              d: `M ${left} 0 L ${left} ${edgeY(left)} Q ${(left + right) / 2} ${controlY} ${right} ${edgeY(right)} L ${right} 0 Z`,
+            });
+            parent = addSvg(avatarLayer, "g", { "clip-path": `url(#${name}-edge)` });
+          }
+          const circleClip = addSvg(defs, "clipPath", { id: `${name}-circle` });
+          addSvg(circleClip, "ellipse", { cx, cy, rx, ry, transform: `rotate(${rotation} ${cx} ${cy})` });
+          const avatar = addSvg(parent, "g", { "clip-path": `url(#${name}-circle)` });
+
+          const color = avatarColors[entry.avatarColor] ?? avatarColors[0];
+          const gradient = addSvg(defs, "linearGradient", { id: `${name}-gradient`, x1: 0, y1: 0, x2: 0, y2: 1 });
+          addSvg(gradient, "stop", { offset: 0, "stop-color": `color-mix(in srgb, #fff 25%, ${color})` });
+          addSvg(gradient, "stop", { offset: 1, "stop-color": color });
+          addSvg(avatar, "rect", { ...box, fill: `url(#${name}-gradient)` });
+          const fontSize = radius - 4;
+          addSvg(avatar, "text", {
+            x: cx,
+            y: cy + (fontSize * capHeight) / 2,
+            "text-anchor": "middle",
+            fill: "#fff",
+            "font-family": "Inter",
+            "font-weight": 700,
+            "font-size": fontSize,
+          }).textContent = initials;
+
+          const photo = await loadPhoto(entry.avatarUrl);
+          if (photo) {
+            const image = addSvg(avatar, "image", { ...box, preserveAspectRatio: "xMidYMid slice" });
+            const loaded = new Promise((resolve) => {
+              image.addEventListener("load", resolve);
+              image.addEventListener("error", resolve);
+            });
+            image.setAttribute("href", photo);
+            await loaded;
+          }
+        }
+
+        function place(field, text) {
+          const element = document.createElement("div");
+          element.className = "text";
+          element.style.color = field.color;
+          element.style.letterSpacing = `${field.spacing}em`;
+          element.style.fontSize = `${field.size}px`;
+          element.textContent = text;
+          card.appendChild(element);
+
+          let size = field.size;
+          if (element.scrollWidth > field.max) {
+            size = Math.max(field.size * minScale, (field.size * field.max) / element.scrollWidth);
+            element.style.fontSize = `${size}px`;
+          }
+          const characters = Array.from(text);
+          while (element.scrollWidth > field.max && characters.length > 1) {
+            characters.pop();
+            element.textContent = `${characters.join("").trimEnd()}…`;
+          }
+
+          element.style.top = `${field.baseline - size * baselineOffset}px`;
+          if (field.left) {
+            element.style.left = `${field.x}px`;
+          } else {
+            // Letter spacing also trails the last glyph, which would shift centred text left
+            element.style.left = `${field.x + (field.spacing * size) / 2}px`;
+            element.style.transform = "translateX(-50%)";
+          }
+        }
+
+        async function loadLeaderboard() {
+          const params = new URLSearchParams(location.search);
+          const input = {
+            userId: Number(params.get("userId")),
+            from: params.get("from") ?? undefined,
+            to: params.get("to") ?? undefined,
+          };
+          const response = await fetch(`/api/leaderboardImage?input=${encodeURIComponent(JSON.stringify(input))}`);
+          const body = await response.json();
+          if (!response.ok) {
+            throw new Error(body.error?.message ?? `The leaderboard request failed with ${response.status}`);
+          }
+          return body.result.data;
+        }
+
+        async function render() {
+          const [{ podium, currentUser }] = await Promise.all([
+            loadLeaderboard(),
+            document.getElementById("background").decode(),
+          ]);
+          const [first, second, third] = podium;
+          const isOnPodium = currentUser.rank <= 3;
+          const labels = [
+            [fields.firstName, first.displayName],
+            [fields.firstScore, formatScore(first.reviews)],
+            [fields.secondName, second.displayName],
+            [fields.secondScore, formatScore(second.reviews)],
+            [fields.thirdName, third.displayName],
+            [fields.thirdScore, formatScore(third.reviews)],
+          ];
+          const avatarEntries = [
+            ["first", first],
+            ["second", second],
+            ["third", third],
+          ];
+          if (isOnPodium) {
+            document.documentElement.dataset.layout = "podium";
+          } else {
+            labels.push(
+              [fields.userRank, `#${currentUser.rank}`],
+              [fields.userName, currentUser.displayName],
+              [fields.userScore, formatScore(currentUser.reviews)],
+            );
+            avatarEntries.push(["user", currentUser]);
+          }
+          const avatars = avatarEntries.map(([name, entry]) => ({
+            name,
+            entry,
+            initials: getInitials(entry.displayName),
+          }));
+          const allText = [...labels.map(([, text]) => text), ...avatars.map(({ initials }) => initials)];
+          // Fonts load only once text needs them, so fonts.ready alone resolves before Inter arrives: the labels would
+          // be measured with a fallback font and screenshotted while still invisible
+          await document.fonts.load('700 16px "Inter"', `${allText.join("")}…`);
+
+          for (const [field, text] of labels) {
+            place(field, text);
+          }
+          await Promise.all(
+            avatars.map(({ name, entry, initials }) => drawAvatar(name, avatarSlots[name], entry, initials)),
+          );
+        }
+
+        render().then(
+          () => {
+            document.documentElement.dataset.state = "ready";
+          },
+          (error) => {
+            card.remove();
+            const message = document.createElement("p");
+            message.id = "error";
+            message.textContent = error.message;
+            document.body.appendChild(message);
+            document.documentElement.dataset.state = "error";
+          },
+        );
+      }
+    </script>
+  </body>
+</html>

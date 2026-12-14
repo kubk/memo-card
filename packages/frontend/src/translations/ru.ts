@@ -282,8 +282,6 @@ export const ru = {
   warning_telegram_outdated_description:
     "Пожалуйста обновите Телеграм для стабильной работы приложения.",
   settings_notifications: "Уведомления",
-  settings_review_notifications: "Напоминания о повторении",
-  settings_time: "Время",
   settings_review_notifications_hint:
     "Ежедневные напоминания помогают не забывать повторять карточки",
   validation_deck_title: "Название колоды обязательно",
