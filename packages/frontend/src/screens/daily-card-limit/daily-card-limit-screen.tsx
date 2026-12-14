@@ -36,7 +36,6 @@ const getChoiceLabel = (choice: DailyCardLimitChoice) => {
 export function DailyCardLimitScreen() {
   const [store] = useState(() => new DailyCardLimitStore());
   const customInputRef = useRef<HTMLInputElement>(null);
-  const shouldFocusCustom = useRef(false);
 
   useEffect(() => {
     store.load();
@@ -54,13 +53,6 @@ export function DailyCardLimitScreen() {
 
   const form = store.form;
   const choice = form?.choice.value;
-
-  useEffect(() => {
-    if (choice === "custom" && shouldFocusCustom.current) {
-      shouldFocusCustom.current = false;
-      customInputRef.current?.focus();
-    }
-  }, [choice]);
 
   if (!form) {
     return null;
@@ -90,21 +82,25 @@ export function DailyCardLimitScreen() {
               text: getChoiceLabel(item),
               onClick: () => {
                 platform.haptic("selection");
-                shouldFocusCustom.current = item === "custom";
+                if (item === "custom") {
+                  customInputRef.current?.focus();
+                } else {
+                  customInputRef.current?.blur();
+                }
                 store.setChoice(item);
               },
               right:
-                item === "custom" && isSelected ? (
+                item === "custom" ? (
                   <input
                     ref={customInputRef}
                     className={cn(
-                      "w-20 rounded-lg border-2 bg-secondary-bg px-2 py-1 text-end text-base text-text outline-hidden transition-colors",
+                      "-my-1.5 w-20 rounded-lg border-2 bg-secondary-bg px-2 py-1 text-end text-base text-text outline-hidden transition-colors",
                       store.customError
                         ? "border-danger"
                         : "border-transparent focus:border-button",
+                      !isSelected && "pointer-events-none opacity-0",
                     )}
                     inputMode="numeric"
-                    placeholder="30"
                     value={form.custom.value}
                     onInput={(event) => {
                       store.setCustom(event.currentTarget.value);
