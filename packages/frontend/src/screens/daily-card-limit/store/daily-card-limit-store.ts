@@ -8,7 +8,7 @@ import { deckListStore } from "../../../store/deck-list-store.ts";
 import { screenStore } from "../../../store/screen-store.ts";
 import { t } from "../../../translations/t.ts";
 import { notifyError, notifySuccess } from "../../shared/snackbar/snackbar.tsx";
-import { guessTimeZone } from "../../../lib/guess-time-zone.ts";
+import { getTz } from "../../../lib/platform/get-tz.ts";
 
 export const dailyCardLimitPresets = [20, 50, 100] as const;
 
@@ -105,7 +105,7 @@ export class DailyCardLimitStore {
 
     const body = {
       dailyCardLimit: this.dailyCardLimit,
-      timezone: guessTimeZone(),
+      timezone: getTz(),
     };
     const result = await this.dailyCardLimitMutation.mutateResult(body);
     if (!result.ok) {

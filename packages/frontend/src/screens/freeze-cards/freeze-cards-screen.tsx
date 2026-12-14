@@ -1,33 +1,41 @@
+import { useRef, useState } from "preact/compat";
+import { addDays } from "date-fns";
 import { Screen } from "../shared/screen.tsx";
 import { useBackButton } from "../../lib/platform/use-back-button.ts";
 import { screenStore } from "../../store/screen-store.ts";
-import { useState } from "preact/compat";
-import { Flex } from "../../ui/flex.tsx";
 import { useMainButton } from "../../lib/platform/use-main-button.ts";
-import { Input } from "../../ui/input.tsx";
-import { Chip } from "../../ui/chip.tsx";
-import { FreezeCardsStore } from "./store/freeze-cards-store.ts";
-import { FilledIcon } from "../../ui/filled-icon.tsx";
 import { useProgress } from "../../lib/platform/use-progress.tsx";
+import { platform } from "../../lib/platform/platform.ts";
 import { t } from "../../translations/t.ts";
 import { List } from "../../ui/list.tsx";
 import { LabelGroup } from "../../ui/label-group.tsx";
-import { BottomSheet } from "../../ui/bottom-sheet/bottom-sheet.tsx";
-import { SnowflakeIcon } from "lucide-react";
-import { addDays } from "date-fns";
+import { RadioBoxEmpty } from "../../ui/radio-list/radio-box-empty.tsx";
+import { RadioBoxFilled } from "../../ui/radio-list/radio-box-filled.tsx";
+import {
+  type ComeBackChoice,
+  comeBackPresets,
+  formatComeBackDate,
+  FreezeCardsStore,
+} from "./store/freeze-cards-store.ts";
 
-const formatFreezeEndDate = (freezeDays: number) => {
-  return addDays(new Date(), freezeDays + 1).toLocaleDateString(undefined, {
-    weekday: "long",
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
+const choices: ComeBackChoice[] = [...comeBackPresets, "date"];
+
+const getChoiceLabel = (choice: ComeBackChoice) => {
+  if (choice === "date") {
+    return t("freeze_pick_date");
+  }
+  if (choice === 1) {
+    return t("freeze_tomorrow");
+  }
+  if (choice === 7) {
+    return t("freeze_in_a_week");
+  }
+  return t("freeze_in_days", { days: choice });
 };
 
 export function FreezeCardsScreen() {
   const [store] = useState(() => new FreezeCardsStore());
-  const { form } = store;
+  const dateInputRef = useRef<HTMLInputElement>(null);
 
   useBackButton(() => {
     screenStore.back();
@@ -40,72 +48,70 @@ export function FreezeCardsScreen() {
   );
   useProgress(() => store.cardsFreezeMutation.isPending);
 
+  const openDatePicker = () => {
+    try {
+      dateInputRef.current?.showPicker();
+    } catch {
+      dateInputRef.current?.focus();
+    }
+  };
+
   return (
     <Screen title={t("freeze_title")}>
-      <List
-        items={[
-          {
-            text: t("how"),
-            icon: (
-              <FilledIcon
-                className="bg-tile-turquoise"
-                icon={<SnowflakeIcon className="size-4.5" />}
-              />
-            ),
-            onClick: () => {
-              store.isHowOpen.setTrue();
-            },
-          },
-        ]}
-      />
-
       <LabelGroup
-        className="self-center w-full"
-        description={
-          store.freezeDays ? (
-            <div className="text-center">
-              {t("freeze_notified")} {formatFreezeEndDate(store.freezeDays)}
-            </div>
-          ) : undefined
-        }
+        title={t("freeze_come_back")}
+        description={t("freeze_footnote")}
       >
-        <div className="self-center text-center flex flex-col gap-1 text-hint w-full text-sm">
-          <span>{t("freeze_for")}</span>
-          <Flex gap={8}>
-            {[1, 3, 5].map((days) => {
-              return (
-                <Chip
-                  key={days}
-                  fullWidth
-                  isSelected={form.freezeCardSelect.value === days}
-                  onClick={() => form.freezeCardSelect.onChange(days)}
+        <List
+          items={choices.map((choice) => {
+            const isSelected = store.choice === choice;
+            const isDate = choice === "date";
+            return {
+              icon: (
+                <span className="flex">
+                  {isSelected ? <RadioBoxFilled /> : <RadioBoxEmpty />}
+                </span>
+              ),
+              text: getChoiceLabel(choice),
+              onClick: () => {
+                platform.haptic("selection");
+                store.setChoice(choice);
+                if (isDate) {
+                  openDatePicker();
+                }
+              },
+              right: isDate ? (
+                <span
+                  className={
+                    isSelected && store.comeBackDate
+                      ? "relative text-link whitespace-nowrap"
+                      : "absolute size-0 overflow-hidden"
+                  }
                 >
-                  {t("days_count", { days: days })}
-                </Chip>
-              );
-            })}
-          </Flex>
-          <span>{t("freeze_for_or_manual")}</span>
-          <Input field={form.freezeCardInput} />
-        </div>
-      </LabelGroup>
-
-      <BottomSheet
-        title={t("how")}
-        isOpen={store.isHowOpen.value}
-        onClose={store.isHowOpen.setFalse}
-      >
-        <ul className="pl-6">
-          {[
-            t("freeze_rule_1"),
-            t("freeze_rule_2"),
-            t("freeze_rule_3"),
-            t("freeze_rule_4"),
-          ].map((item, i) => {
-            return <li key={i}>{item}</li>;
+                  {isSelected &&
+                    store.comeBackDate &&
+                    formatComeBackDate(store.comeBackDate, "short")}
+                  <input
+                    ref={dateInputRef}
+                    type="date"
+                    className="absolute inset-0 opacity-0"
+                    min={store.minDate}
+                    max={store.maxDate}
+                    value={store.pickedDate}
+                    onInput={(event) =>
+                      store.setPickedDate(event.currentTarget.value)
+                    }
+                  />
+                </span>
+              ) : (
+                <span className="text-hint whitespace-nowrap">
+                  {formatComeBackDate(addDays(new Date(), choice), "weekday")}
+                </span>
+              ),
+            };
           })}
-        </ul>
-      </BottomSheet>
+        />
+      </LabelGroup>
     </Screen>
   );
 }

@@ -323,20 +323,15 @@ export const fa = {
   teacher_stats_users: "کاربران",
   teacher_stats_yesterday: "دیروز",
   validate_positive: "لطفاً یک عدد مثبت وارد کنید",
-  validate_under_100: "لطفاً عددی کمتر از ۱۰۰ وارد کنید",
-  freeze_confirm_freeze:
-    "آیا مطمئن هستید که می‌خواهید کارت‌های خود را منجمد کنید؟ این عمل قابل برگشت نیست.",
   freeze_title: "انجماد کارت‌ها",
-  how: "چگونه کار می‌کند",
-  freeze_rule_1: "همه کارت‌های شما متوقف می‌شوند و هیچ اعلانی دریافت نخواهید کرد.",
-  freeze_rule_2:
-    "تعداد کارت‌های مرور در طول دوره انجماد افزایش نمی‌یابد؛ هنگام از سرگیری، همان تعداد کارت را خواهید دید.",
-  freeze_rule_3: "انجماد کارت‌ها قابل برگشت نیست.",
-  freeze_rule_4:
-    "اگر در طول دوره انجماد کارتی اضافه کنید، تحت تأثیر انجماد قرار نمی‌گیرد.",
-  freeze_for: "انجماد برای",
-  freeze_for_or_manual: "یا به صورت دستی وارد کنید",
-  freeze_notified: "به شما اطلاع داده خواهد شد در",
+  freeze_come_back: "کارت‌ها برمی‌گردند",
+  freeze_tomorrow: "فردا",
+  freeze_in_days: ({ days }: { days: number }) => `${days} روز دیگر`,
+  freeze_in_a_week: "یک هفته دیگر",
+  freeze_pick_date: "انتخاب تاریخ",
+  freeze_footnote: "تا آن روز یادآوری ارسال نمی‌شود. کارت‌های جدید منجمد نمی‌شوند",
+  freeze_confirm: ({ date }: { date: string }) =>
+    `تا ${date} منجمد شود؟ این کار قابل برگشت نیست`,
   settings_freeze_limit_hint:
     "مطالعه کارت‌ها را به تعویق بیندازید یا تعداد مرور روزانه را محدود کنید",
   daily_limit_title: "محدودیت روزانه",

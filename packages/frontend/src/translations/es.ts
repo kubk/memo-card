@@ -329,22 +329,17 @@ export const es = {
   teacher_stats_repeats: "Repasos",
   teacher_stats_users: "Usuarios",
   teacher_stats_yesterday: "Ayer",
-  validate_under_100: "Por favor, introduce un número menor que 100",
   validate_positive: "Por favor, introduce un número positivo",
-  freeze_confirm_freeze:
-    "¿Estás seguro de que quieres congelar tus tarjetas? Esta acción no se puede deshacer.",
-  freeze_for: "Congelar durante",
-  freeze_for_or_manual: "o escribe manualmente",
-  how: "Cómo funciona",
-  freeze_rule_1:
-    "Todas tus tarjetas se pausarán y no recibirás notificaciones.",
-  freeze_rule_2:
-    "La cantidad de tarjetas a revisar no aumentará durante el período congelado; verás el mismo número de tarjetas cuando reanudes.",
-  freeze_notified: "Recibirás una notificación",
-  freeze_rule_4:
-    "Si añades una tarjeta durante el período de congelación, no se verá afectada por la congelación.",
-  freeze_rule_3: "La congelación de tarjetas no se puede deshacer.",
   freeze_title: "Congelar tarjetas",
+  freeze_come_back: "Las tarjetas vuelven",
+  freeze_tomorrow: "Mañana",
+  freeze_in_days: ({ days }: { days: number }) => `En ${days} días`,
+  freeze_in_a_week: "En una semana",
+  freeze_pick_date: "Elegir fecha",
+  freeze_footnote:
+    "Los recordatorios se pausan hasta entonces. Las tarjetas nuevas no se congelan",
+  freeze_confirm: ({ date }: { date: string }) =>
+    `¿Congelar hasta el ${date}? No se puede deshacer`,
   settings_freeze_limit_hint:
     "Pospón el estudio de las tarjetas o limita cuántas repasas al día",
   daily_limit_title: "Límite diario",

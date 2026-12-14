@@ -311,21 +311,16 @@ export const en = {
   teacher_stats_users: "Users",
   teacher_stats_yesterday: "Yesterday",
   validate_positive: "Please enter a positive number",
-  validate_under_100: "Please enter a number less than 100",
-  freeze_confirm_freeze:
-    "Are you sure you want to freeze your cards? This action can't be undone.",
   freeze_title: "Freeze cards",
-  how: "How it works",
-  freeze_rule_1:
-    "All your cards will be paused, and you won't receive any notifications.",
-  freeze_rule_2:
-    "The amount of cards to review won't increase during the frozen period; you'll see the same number of cards when you resume.",
-  freeze_rule_3: "Freezing cards can't be undone.",
-  freeze_rule_4:
-    "If you add a card during the freeze period, it will not be affected by the freeze.",
-  freeze_for: "Freeze for",
-  freeze_for_or_manual: "or type manually",
-  freeze_notified: "You'll get notified on",
+  freeze_come_back: "Cards come back",
+  freeze_tomorrow: "Tomorrow",
+  freeze_in_days: ({ days }: { days: number }) => `In ${days} days`,
+  freeze_in_a_week: "In a week",
+  freeze_pick_date: "Pick a date",
+  freeze_footnote:
+    "Reminders pause until then. New cards you add aren't frozen",
+  freeze_confirm: ({ date }: { date: string }) =>
+    `Freeze until ${date}? You can't undo this`,
   settings_freeze_limit_hint:
     "Postpone studying cards or limit how many you review each day",
   daily_limit_title: "Daily card limit",

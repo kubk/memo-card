@@ -323,19 +323,20 @@ export const ar = {
   teacher_stats_users: "المستخدمون",
   teacher_stats_yesterday: "أمس",
   validate_positive: "يرجى إدخال رقم موجب",
-  validate_under_100: "يرجى إدخال رقم أقل من 100",
-  freeze_confirm_freeze:
-    "هل أنت متأكد أنك تريد تجميد بطاقاتك؟ لا يمكن التراجع عن هذا الإجراء.",
   freeze_title: "تجميد البطاقات",
-  how: "كيف يعمل",
-  freeze_rule_1: "سيتم إيقاف جميع بطاقاتك مؤقتًا، ولن تتلقى أي إشعارات.",
-  freeze_rule_2:
-    "لن يزيد عدد البطاقات التي يجب مراجعتها خلال فترة التجميد؛ سترى نفس عدد البطاقات عند استئناف الدراسة.",
-  freeze_rule_3: "لا يمكن التراجع عن تجميد البطاقات.",
-  freeze_rule_4: "إذا أضفت بطاقة خلال فترة التجميد، فلن تتأثر بالتجميد.",
-  freeze_for: "تجميد لمدة",
-  freeze_for_or_manual: "أو اكتب يدويًا",
-  freeze_notified: "ستتلقى إشعارًا في",
+  freeze_come_back: "تعود البطاقات",
+  freeze_tomorrow: "غدًا",
+  freeze_in_days: ({ days }: { days: number }) =>
+    selectPluralForm("ar", days, {
+      two: "بعد يومين",
+      few: `بعد ${days} أيام`,
+      other: `بعد ${days} يومًا`,
+    }),
+  freeze_in_a_week: "بعد أسبوع",
+  freeze_pick_date: "اختر تاريخًا",
+  freeze_footnote: "تتوقف التذكيرات حتى ذلك الحين. البطاقات الجديدة لا تُجمَّد",
+  freeze_confirm: ({ date }: { date: string }) =>
+    `تجميد حتى ${date}؟ لا يمكن التراجع عن ذلك`,
   settings_freeze_limit_hint:
     "أجّل دراسة البطاقات أو حدّد عدد البطاقات التي تراجعها يوميًا",
   daily_limit_title: "الحد اليومي",

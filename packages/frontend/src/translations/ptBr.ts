@@ -329,21 +329,16 @@ export const ptBr = {
   teacher_stats_users: "Usuários",
   teacher_stats_yesterday: "Ontem",
   freeze_title: "Congelar cartões",
-  freeze_rule_4:
-    "Se você adicionar um cartão durante o período de congelamento, ele não será afetado pelo congelamento.",
-  freeze_rule_3: "O congelamento de cartões é irreversível.",
-  freeze_notified: "Você receberá uma notificação",
-  freeze_rule_2:
-    "A quantidade de cartões para revisar não aumentará durante o congelamento; você verá o mesmo número de cartões quando o congelamento terminar.",
-  freeze_rule_1:
-    "Todos os seus cartões serão pausados e você não receberá notificações.",
-  how: "Como funciona",
-  freeze_for: "Congelar por",
-  freeze_for_or_manual: "ou digite manualmente",
-  freeze_confirm_freeze:
-    "Tem certeza de que deseja congelar seus cartões? Esta ação não pode ser desfeita.",
+  freeze_come_back: "Os cartões voltam",
+  freeze_tomorrow: "Amanhã",
+  freeze_in_days: ({ days }: { days: number }) => `Em ${days} dias`,
+  freeze_in_a_week: "Em uma semana",
+  freeze_pick_date: "Escolher data",
+  freeze_footnote:
+    "Os lembretes pausam até lá. Novos cartões não são congelados",
+  freeze_confirm: ({ date }: { date: string }) =>
+    `Congelar até ${date}? Não é possível desfazer`,
   validate_positive: "Por favor, insira um número positivo",
-  validate_under_100: "Por favor, insira um número menor que 100",
   settings_freeze_limit_hint:
     "Adie o estudo dos cartões ou limite quantos você revisa por dia",
   daily_limit_title: "Limite diário",

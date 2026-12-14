@@ -22,10 +22,6 @@ const modalStories = [
     label: "Sort",
   },
   {
-    id: "freeze-help",
-    label: "Freeze help",
-  },
-  {
     id: "formatting-help",
     label: "Formatting help",
   },
@@ -85,8 +81,6 @@ function ModalStory({
       return <CreateModalStory isOpen={isOpen} onClose={onClose} />;
     case "sort":
       return <SortModalStory isOpen={isOpen} onClose={onClose} />;
-    case "freeze-help":
-      return <FreezeHelpModalStory isOpen={isOpen} onClose={onClose} />;
     case "formatting-help":
       return <FormattingHelpModalStory isOpen={isOpen} onClose={onClose} />;
     case "text-color":
@@ -191,29 +185,6 @@ function SortModalStory({
           onClose();
         }}
       />
-    </BottomSheet>
-  );
-}
-
-function FreezeHelpModalStory({
-  isOpen,
-  onClose,
-}: {
-  isOpen: boolean;
-  onClose: () => void;
-}) {
-  return (
-    <BottomSheet title={t("how")} isOpen={isOpen} onClose={onClose}>
-      <ul className="pl-6">
-        {[
-          t("freeze_rule_1"),
-          t("freeze_rule_2"),
-          t("freeze_rule_3"),
-          t("freeze_rule_4"),
-        ].map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
     </BottomSheet>
   );
 }

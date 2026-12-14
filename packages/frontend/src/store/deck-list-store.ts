@@ -20,7 +20,7 @@ import { userStore } from "./user-store.ts";
 import { platform } from "../lib/platform/platform.ts";
 import { isAppStartParam } from "api";
 import { api } from "../api/trpc-api.ts";
-import { guessTimeZone } from "../lib/guess-time-zone.ts";
+import { getTz } from "../lib/platform/get-tz.ts";
 import { BrowserPlatform } from "../lib/platform/browser/browser-platform.ts";
 import { makeQuery } from "mobx-query-lite";
 import { type DeckListDeck } from "./deck-types.ts";
@@ -348,7 +348,7 @@ class DeckListStore {
 
   // The day of a daily card limit starts at midnight in the device's time zone
   async syncTimeZone(user: MyInfoResponse["user"]) {
-    const timezone = guessTimeZone();
+    const timezone = getTz();
     if (
       this.isTimeZoneSynced ||
       user.dailyCardLimit === null ||
