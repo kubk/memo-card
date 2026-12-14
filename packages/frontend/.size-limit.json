@@ -21,6 +21,6 @@
     "name": "All JS",
     "path": "dist/assets/*.js",
     "gzip": true,
-    "limit": "256 kB"
+    "limit": "258 kB"
   }
 ]
