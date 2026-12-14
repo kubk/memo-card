@@ -33,6 +33,7 @@ import {
 } from "./teacher-statistics/teacher-statistics-lazy.tsx";
 import { PlansScreen } from "./pro/plans-screen.tsx";
 import { FreezeCardsScreenLazy } from "./freeze-cards/freeze-cards-screen-lazy.tsx";
+import { DailyCardLimitScreenLazy } from "./daily-card-limit/daily-card-limit-screen-lazy.tsx";
 import { Toasts } from "./shared/snackbar/toasts.tsx";
 import { platform } from "../lib/platform/platform.ts";
 import { BrowserPlatform } from "../lib/platform/browser/browser-platform.ts";
@@ -214,6 +215,11 @@ export function App() {
           {screenStore.screen.type === "freezeCards" && (
             <SignedIn>
               <FreezeCardsScreenLazy />
+            </SignedIn>
+          )}
+          {screenStore.screen.type === "dailyCardLimit" && (
+            <SignedIn>
+              <DailyCardLimitScreenLazy />
             </SignedIn>
           )}
           {(screenStore.screen.type === "userStatistics" ||

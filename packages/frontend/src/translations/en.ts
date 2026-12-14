@@ -326,7 +326,22 @@ export const en = {
   freeze_for: "Freeze for",
   freeze_for_or_manual: "or type manually",
   freeze_notified: "You'll get notified on",
-  freeze_hint: "Postpone studying cards",
+  settings_freeze_limit_hint:
+    "Postpone studying cards or limit how many you review each day",
+  daily_limit_title: "Daily card limit",
+  daily_limit_off: "Off",
+  daily_limit_cards_per_day: "Cards per day",
+  daily_limit_none: "No limit",
+  daily_limit_cards: ({ count }: { count: number }) =>
+    selectPluralForm("en", count, {
+      one: `${count} card`,
+      other: `${count} cards`,
+    }),
+  daily_limit_custom: "Custom",
+  daily_limit_hint: "Cards to repeat come first",
+  daily_limit_reached_title: "You've reached today's limit 🎉",
+  daily_limit_reached_message:
+    "Great job! Take a rest, the other cards will wait for tomorrow",
   error_solving: "We're solving the issue",
   error_network: "Check your internet connection and try again",
   error: "Error",

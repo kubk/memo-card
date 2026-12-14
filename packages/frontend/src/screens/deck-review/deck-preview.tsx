@@ -2,6 +2,8 @@ import { usePullToRefresh } from "../../lib/react/use-pull-to-refresh.ts";
 import { usePreviewPlatformButtons } from "../shared/use-preview-platform-buttons.ts";
 import { useReviewStore } from "./store/review-store-context.tsx";
 import { screenStore } from "../../store/screen-store.ts";
+import { DailyLimitReachedHint } from "../shared/daily-limit-reached-hint.tsx";
+import { deckListStore } from "../../store/deck-list-store.ts";
 import { Hint } from "../../ui/hint.tsx";
 import { t } from "../../translations/t.ts";
 import { Button } from "../../ui/button.tsx";
@@ -132,7 +134,9 @@ export function DeckPreview(props: Props) {
       {!store.isInitialLoading &&
       deck.cardsToReview.length === 0 &&
       deck.deckCards.length > 0 ? (
-        <>
+        store.isInCollection && deckListStore.isDailyLimitReached ? (
+          <DailyLimitReachedHint />
+        ) : (
           <Hint>
             <Flex direction={"column"} gap={10} mb={4}>
               <div>{t("no_cards_to_review_in_deck")}</div>
@@ -147,7 +151,7 @@ export function DeckPreview(props: Props) {
               </Button>
             </Flex>
           </Hint>
-        </>
+        )
       ) : null}
     </Flex>
   );

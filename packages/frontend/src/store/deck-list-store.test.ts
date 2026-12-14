@@ -55,6 +55,7 @@ describe("DeckListStore", () => {
       myDecks: [],
       folders: [],
       cardsToReview: [],
+      dailyCardsLeft: null,
       publicDecks: [
         {
           id: "travel",
@@ -90,6 +91,7 @@ describe("DeckListStore", () => {
       ],
       folders: [],
       cardsToReview: [],
+      dailyCardsLeft: null,
     });
 
     expect(deckListStore.myInfo?.publicDecks[0]).toMatchObject({

@@ -20,6 +20,7 @@ import { userStore } from "./user-store.ts";
 import { platform } from "../lib/platform/platform.ts";
 import { isAppStartParam } from "api";
 import { api } from "../api/trpc-api.ts";
+import { guessTimeZone } from "../lib/guess-time-zone.ts";
 import { BrowserPlatform } from "../lib/platform/browser/browser-platform.ts";
 import { makeQuery } from "mobx-query-lite";
 import { type DeckListDeck } from "./deck-types.ts";
@@ -69,6 +70,7 @@ class DeckListStore {
       try {
         const userData = await api.me.info.query();
         userStore.setUser(userData.user, userData.plan);
+        this.syncTimeZone(userData.user);
         if (screenStore.screen.type === "browserLogin") {
           screenStore.replace({ type: "main" });
         }
@@ -84,6 +86,8 @@ class DeckListStore {
   });
 
   isStartParamHandled = false;
+
+  isTimeZoneSynced = false;
 
   itemsBeingAdded = new Set<string>();
 
@@ -187,7 +191,12 @@ class DeckListStore {
     return foldersToSearch.find((folder) => folder.folder_id === folderId);
   }
 
-  applyLibraryPatch({ decks, folders, cardsToReview }: LibraryPatch) {
+  applyLibraryPatch({
+    decks,
+    folders,
+    cardsToReview,
+    dailyCardsLeft,
+  }: LibraryPatch) {
     decks.forEach((deck) => deckDetailsStore.setDeck(deck));
 
     const myInfo = this.myInfo;
@@ -197,6 +206,7 @@ class DeckListStore {
     decks.forEach((deck) => upsertDeck(myInfo, deck));
     myInfo.folders = folders;
     myInfo.cardsToReview = cardsToReview;
+    myInfo.dailyCardsLeft = dailyCardsLeft;
     this.myInfoQuery.setData(myInfo);
   }
 
@@ -334,6 +344,37 @@ class DeckListStore {
       this.myDecks.length > 0 &&
       this.myDecks.every((deck) => deck.cardsToReview.length === 0)
     );
+  }
+
+  // The day of a daily card limit starts at midnight in the device's time zone
+  async syncTimeZone(user: MyInfoResponse["user"]) {
+    const timezone = guessTimeZone();
+    if (
+      this.isTimeZoneSynced ||
+      user.dailyCardLimit === null ||
+      user.timezone === timezone
+    ) {
+      return;
+    }
+    this.isTimeZoneSynced = true;
+    try {
+      const result = await api.userTimezone.mutate({ timezone });
+      userStore.updateSettings({ timezone: result.timezone });
+      if (result.timezone === timezone) {
+        this.myInfoQuery.invalidate();
+      }
+    } catch (error) {
+      reportHandledError("Error syncing time zone", { e: error });
+    }
+  }
+
+  // null when the user has no daily card limit
+  get dailyCardsLeft() {
+    return this.myInfo?.dailyCardsLeft ?? null;
+  }
+
+  get isDailyLimitReached() {
+    return this.dailyCardsLeft === 0;
   }
 
   get cardsToReviewCount() {

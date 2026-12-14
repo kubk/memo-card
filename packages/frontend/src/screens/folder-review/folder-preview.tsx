@@ -2,6 +2,8 @@ import { usePullToRefresh } from "../../lib/react/use-pull-to-refresh.ts";
 import { usePreviewPlatformButtons } from "../shared/use-preview-platform-buttons.ts";
 import { screenStore } from "../../store/screen-store.ts";
 import { Hint } from "../../ui/hint.tsx";
+import { deckListStore } from "../../store/deck-list-store.ts";
+import { DailyLimitReachedHint } from "../shared/daily-limit-reached-hint.tsx";
 import { t } from "../../translations/t.ts";
 import { useReviewStore } from "../deck-review/store/review-store-context.tsx";
 import { LabelGroup } from "../../ui/label-group.tsx";
@@ -119,7 +121,11 @@ export function FolderPreview(props: Props) {
       folder.cardsToReview.length === 0 &&
       !store.isInitialLoading ? (
         <div className="mt-2">
-          <Hint>{t("no_cards_to_review_in_deck")}</Hint>
+          {deckListStore.isDailyLimitReached ? (
+            <DailyLimitReachedHint />
+          ) : (
+            <Hint>{t("no_cards_to_review_in_deck")}</Hint>
+          )}
         </div>
       ) : null}
     </Flex>

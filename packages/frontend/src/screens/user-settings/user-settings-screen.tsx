@@ -31,6 +31,7 @@ import {
   BellIcon,
   ClockIcon,
   SnowflakeIcon,
+  GaugeIcon,
   MicIcon,
   HeadsetIcon,
   ShieldIcon,
@@ -114,7 +115,7 @@ export function UserSettingsScreen() {
       </LabelGroup>
 
       <div className="mt-3">
-        <LabelGroup description={t("freeze_hint")}>
+        <LabelGroup description={t("settings_freeze_limit_hint")}>
           <List
             items={[
               {
@@ -127,6 +128,24 @@ export function UserSettingsScreen() {
                 text: t("freeze_title"),
                 onClick: () => {
                   screenStore.push({ type: "freezeCards" });
+                },
+              },
+              {
+                icon: (
+                  <FilledIcon
+                    className="bg-tile-violet"
+                    icon={<GaugeIcon className="size-4.5" />}
+                  />
+                ),
+                text: t("daily_limit_title"),
+                right: (
+                  <span className="flex items-center gap-0.5 text-hint">
+                    {userStore.user?.dailyCardLimit ?? t("daily_limit_off")}
+                    <ChevronIcon direction="right" />
+                  </span>
+                ),
+                onClick: () => {
+                  screenStore.push({ type: "dailyCardLimit" });
                 },
               },
             ]}

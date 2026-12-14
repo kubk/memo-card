@@ -350,7 +350,23 @@ export const uk = {
   freeze_for: "Заморозити на",
   freeze_for_or_manual: "або введіть вручну",
   freeze_notified: "Ви отримаєте сповіщення",
-  freeze_hint: "Відкласти вивчення карток",
+  settings_freeze_limit_hint:
+    "Відкладіть вивчення карток або обмежте їх кількість на день",
+  daily_limit_title: "Ліміт на день",
+  daily_limit_off: "Вимк",
+  daily_limit_cards_per_day: "Карток на день",
+  daily_limit_none: "Без ліміту",
+  daily_limit_cards: ({ count }: { count: number }) =>
+    selectPluralForm("uk", count, {
+      one: `${count} картка`,
+      few: `${count} картки`,
+      other: `${count} карток`,
+    }),
+  daily_limit_custom: "Свій",
+  daily_limit_hint: "Спочатку йдуть картки для повторення",
+  daily_limit_reached_title: "Ліміт на сьогодні виконано 🎉",
+  daily_limit_reached_message:
+    "Чудова робота! Відпочиньте, решта карток зачекає до завтра",
   error_solving: "Ми вирішуємо проблему",
   error_network: "Перевірте підключення до інтернету та спробуйте ще раз",
   error: "Помилка",

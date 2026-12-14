@@ -9,6 +9,7 @@ import { DeckFinished } from "./deck-finished.tsx";
 import { Review } from "./review.tsx";
 import { useReviewStore } from "./store/review-store-context.tsx";
 import { WantMoreCardsButton } from "./want-more-cards-button.tsx";
+import { DailyLimitReachedHint } from "../shared/daily-limit-reached-hint.tsx";
 
 export function RepeatReviewScreen({
   idleContent,
@@ -36,6 +37,10 @@ export function RepeatReviewScreen({
 
   if (idleContent) {
     return idleContent;
+  }
+
+  if (deckListStore.isDailyLimitReached) {
+    return <DailyLimitReachedHint />;
   }
 
   return (

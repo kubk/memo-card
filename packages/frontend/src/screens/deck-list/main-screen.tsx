@@ -33,6 +33,7 @@ import { getTelegramChannelLink } from "../shared/get-telegram-channel-link.ts";
 import { getYouTubeChannelLink } from "../shared/get-youtube-channel-link.ts";
 import { GlobalSearchTrigger } from "../global-search/global-search-trigger.tsx";
 import { WeekHeatmap } from "./week-heatmap.tsx";
+import { DailyLimitReachedHint } from "../shared/daily-limit-reached-hint.tsx";
 import { usePullToRefresh } from "../../lib/react/use-pull-to-refresh.ts";
 import { ProIcon, TeacherGradientIcon } from "../../ui/pro-icon.tsx";
 
@@ -155,9 +156,12 @@ export function MainScreen() {
               </Button>
             ) : null}
 
-            {deckListStore.areAllDecksReviewed && (
-              <Hint>{t("all_decks_reviewed")}</Hint>
-            )}
+            {deckListStore.areAllDecksReviewed &&
+              (deckListStore.isDailyLimitReached ? (
+                <DailyLimitReachedHint />
+              ) : (
+                <Hint>{t("all_decks_reviewed")}</Hint>
+              ))}
           </Flex>
         </LabelGroup>
 

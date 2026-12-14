@@ -10,6 +10,7 @@ import { Flex } from "../../ui/flex.tsx";
 import { ReviewedCardsList } from "./reviewed-cards-list.tsx";
 import * as m from "motion/react-m";
 import { weekHeatmapQuery } from "../deck-list/week-heatmap.tsx";
+import { useState } from "preact/compat";
 
 type Props = {
   type: "deck" | "repeat_all";
@@ -19,6 +20,15 @@ type Props = {
 export function DeckFinished(props: Props) {
   const { type, newCardsCount } = props;
   const reviewStore = useReviewStore();
+  // Read before the session's reviews refresh the count, so the message is right at once
+  const [dailyCardsLeftBefore] = useState(() => deckListStore.dailyCardsLeft);
+  const studiedCardsCount = reviewStore.reviewedCards.filter(
+    (card) => card.outcome !== "skip",
+  ).length;
+  const isDailyLimitReached =
+    deckListStore.isDailyLimitReached ||
+    (dailyCardsLeftBefore !== null &&
+      studiedCardsCount >= dailyCardsLeftBefore);
 
   useMount(() => {
     reviewStore.submitFinished(() => {
@@ -43,9 +53,15 @@ export function DeckFinished(props: Props) {
         className="w-full flex flex-col p-6 bg-bg rounded-xl"
       >
         <span className="mb-2">
-          {type === "deck" ? t("review_deck_finished") : t("review_all_cards")}
+          {isDailyLimitReached
+            ? t("daily_limit_reached_title")
+            : type === "deck"
+              ? t("review_deck_finished")
+              : t("review_all_cards")}
         </span>
-        {type === "repeat_all" ? (
+        {isDailyLimitReached ? (
+          <p>{t("daily_limit_reached_message")}</p>
+        ) : type === "repeat_all" ? (
           <p>
             <WantMoreCardsButton newCardsCount={newCardsCount} />
           </p>

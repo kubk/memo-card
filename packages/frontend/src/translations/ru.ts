@@ -350,7 +350,23 @@ export const ru = {
     "Если вы добавите карточку в период заморозки, она не будет затронута заморозкой.",
   validate_positive: "Пожалуйста, введите положительное число",
   validate_under_100: "Пожалуйста, введите число меньше 100",
-  freeze_hint: "Отложите изучение карточек",
+  settings_freeze_limit_hint:
+    "Отложите изучение карточек или ограничьте их число в день",
+  daily_limit_title: "Лимит в день",
+  daily_limit_off: "Выкл",
+  daily_limit_cards_per_day: "Карточек в день",
+  daily_limit_none: "Без лимита",
+  daily_limit_cards: ({ count }: { count: number }) =>
+    selectPluralForm("ru", count, {
+      one: `${count} карточка`,
+      few: `${count} карточки`,
+      other: `${count} карточек`,
+    }),
+  daily_limit_custom: "Свой",
+  daily_limit_hint: "Сначала идут карточки для повторения",
+  daily_limit_reached_title: "Лимит на сегодня выполнен 🎉",
+  daily_limit_reached_message:
+    "Отличная работа! Отдохните, остальные карточки подождут до завтра",
   error_solving: "Мы решаем проблему",
   error_network: "Проверьте подключение к интернету и попробуйте снова",
   quit_without_saving: "Выйти без сохранения?",

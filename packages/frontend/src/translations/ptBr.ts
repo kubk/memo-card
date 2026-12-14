@@ -344,7 +344,22 @@ export const ptBr = {
     "Tem certeza de que deseja congelar seus cartões? Esta ação não pode ser desfeita.",
   validate_positive: "Por favor, insira um número positivo",
   validate_under_100: "Por favor, insira um número menor que 100",
-  freeze_hint: "Adie o estudo dos cartões",
+  settings_freeze_limit_hint:
+    "Adie o estudo dos cartões ou limite quantos você revisa por dia",
+  daily_limit_title: "Limite diário",
+  daily_limit_off: "Desligado",
+  daily_limit_cards_per_day: "Cartões por dia",
+  daily_limit_none: "Sem limite",
+  daily_limit_cards: ({ count }: { count: number }) =>
+    selectPluralForm("pt-br", count, {
+      one: `${count} cartão`,
+      other: `${count} cartões`,
+    }),
+  daily_limit_custom: "Personalizado",
+  daily_limit_hint: "Os cartões para repetir vêm primeiro",
+  daily_limit_reached_title: "Você atingiu o limite de hoje 🎉",
+  daily_limit_reached_message:
+    "Ótimo trabalho! Descanse, os outros cartões vão esperar até amanhã",
   quit_without_saving: "Sair sem salvar?",
 
   // Global Search

@@ -345,7 +345,22 @@ export const es = {
     "Si añades una tarjeta durante el período de congelación, no se verá afectada por la congelación.",
   freeze_rule_3: "La congelación de tarjetas no se puede deshacer.",
   freeze_title: "Congelar tarjetas",
-  freeze_hint: "Posponer el estudio de las tarjetas",
+  settings_freeze_limit_hint:
+    "Pospón el estudio de las tarjetas o limita cuántas repasas al día",
+  daily_limit_title: "Límite diario",
+  daily_limit_off: "No",
+  daily_limit_cards_per_day: "Tarjetas al día",
+  daily_limit_none: "Sin límite",
+  daily_limit_cards: ({ count }: { count: number }) =>
+    selectPluralForm("es", count, {
+      one: `${count} tarjeta`,
+      other: `${count} tarjetas`,
+    }),
+  daily_limit_custom: "Personalizado",
+  daily_limit_hint: "Primero van las tarjetas para repasar",
+  daily_limit_reached_title: "Has alcanzado el límite de hoy 🎉",
+  daily_limit_reached_message:
+    "¡Buen trabajo! Descansa, las demás tarjetas esperarán hasta mañana",
   error_solving: "Estamos resolviendo el problema",
   error_network: "Comprueba tu conexión a internet e inténtalo de nuevo",
   quit_without_saving: "¿Salir sin guardar?",
