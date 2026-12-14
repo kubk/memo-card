@@ -1,4 +1,4 @@
-import { makeAutoObservable, when } from "mobx";
+import { makeAutoObservable } from "mobx";
 import {
   BooleanField,
   formUnTouchAll,
@@ -19,22 +19,13 @@ import { LanguageShared } from "api";
 import { api } from "../../../api/trpc-api.ts";
 
 export class UserSettingsStore {
-  form?: {
+  form: {
     isSpeakingCardsEnabled: BooleanField;
     language: TextField<LanguageShared>;
   };
   userSettingsMutation = makeMutation(api.userSettings.mutate);
 
   constructor() {
-    makeAutoObservable(this, {}, { autoBind: true });
-  }
-
-  get isDirty() {
-    return this.form ? isFormDirty(this.form) : false;
-  }
-
-  async load() {
-    await when(() => !!userStore.userInfo);
     assert(userStore.userInfo);
     const userInfo = userStore.userInfo;
     this.form = {
@@ -43,10 +34,14 @@ export class UserSettingsStore {
         !!userInfo.isSpeakingCardEnabled,
       ),
     };
+    makeAutoObservable(this, {}, { autoBind: true });
+  }
+
+  get isDirty() {
+    return isFormDirty(this.form);
   }
 
   async submit() {
-    assert(this.form);
     if (!isFormValid(this.form)) {
       formTouchAll(this.form);
       return;

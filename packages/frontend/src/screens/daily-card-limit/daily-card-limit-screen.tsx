@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "preact/compat";
+import { useRef, useState } from "preact/compat";
 import { Screen } from "../shared/screen.tsx";
 import { useBackButton } from "../../lib/platform/use-back-button.ts";
 import { useMainButton } from "../../lib/platform/use-main-button.ts";
@@ -37,10 +37,6 @@ export function DailyCardLimitScreen() {
   const [store] = useState(() => new DailyCardLimitStore());
   const customInputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
-    store.load();
-  }, [store]);
-
   useBackButton(() => {
     screenStore.back();
   });
@@ -52,11 +48,7 @@ export function DailyCardLimitScreen() {
   useProgress(() => store.dailyCardLimitMutation.isPending);
 
   const form = store.form;
-  const choice = form?.choice.value;
-
-  if (!form) {
-    return null;
-  }
+  const choice = form.choice.value;
 
   const description = store.customError ? (
     <span className="text-danger">{store.customError}</span>

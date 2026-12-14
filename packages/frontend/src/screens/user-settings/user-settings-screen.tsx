@@ -1,6 +1,4 @@
 import { useUserSettingsStore } from "./store/user-settings-store-context.tsx";
-import { deckListStore } from "../../store/deck-list-store.ts";
-import { useEffect } from "preact/compat";
 import { getRemindTime } from "../notifications/remind-time.ts";
 import { useMainButton } from "../../lib/platform/use-main-button.ts";
 import { useProgress } from "../../lib/platform/use-progress.tsx";
@@ -57,12 +55,6 @@ function getFontSizeLabel(fontSize: FontSize) {
 
 export function UserSettingsScreen() {
   const userSettingsStore = useUserSettingsStore();
-  const screen = screenStore.screen;
-  assert(screen.type === "userSettings");
-
-  useEffect(() => {
-    userSettingsStore.load();
-  }, [userSettingsStore, screen.index]);
 
   useMainButton(
     t("save"),
@@ -74,10 +66,6 @@ export function UserSettingsScreen() {
     screenStore.back();
   });
   useProgress(() => userSettingsStore.userSettingsMutation.isPending);
-
-  if (!deckListStore.myInfo || !userSettingsStore.form) {
-    return null;
-  }
 
   const { isSpeakingCardsEnabled, language } = userSettingsStore.form;
 

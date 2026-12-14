@@ -1,4 +1,4 @@
-import { makeAutoObservable, when } from "mobx";
+import { makeAutoObservable } from "mobx";
 import { formTouchAll, isFormValid, TextField } from "mobx-form-lite";
 import { makeMutation } from "mobx-query-lite";
 import { assert } from "api";
@@ -26,18 +26,13 @@ const getChoice = (limit: number | null): DailyCardLimitChoice => {
 
 export class DailyCardLimitStore {
   dailyCardLimitMutation = makeMutation(api.dailyCardLimit.mutate);
-  initial?: { choice: DailyCardLimitChoice; custom: string };
-  form?: {
+  initial: { choice: DailyCardLimitChoice; custom: string };
+  form: {
     choice: TextField<DailyCardLimitChoice>;
     custom: TextField<string>;
   };
 
   constructor() {
-    makeAutoObservable(this, {}, { autoBind: true });
-  }
-
-  async load() {
-    await when(() => !!userStore.userInfo);
     assert(userStore.userInfo);
     const { dailyCardLimit } = userStore.userInfo;
     const choice = getChoice(dailyCardLimit);
@@ -49,7 +44,7 @@ export class DailyCardLimitStore {
       choice: new TextField(this.initial.choice),
       custom: new TextField(this.initial.custom, {
         validate: (value) => {
-          if (this.form?.choice.value !== "custom") {
+          if (this.form.choice.value !== "custom") {
             return;
           }
           if (!/^\d+$/.test(value) || Number(value) <= 0) {
@@ -58,10 +53,10 @@ export class DailyCardLimitStore {
         },
       }),
     };
+    makeAutoObservable(this, {}, { autoBind: true });
   }
 
   get dailyCardLimit(): number | null {
-    assert(this.form);
     const choice = this.form.choice.value;
     if (choice === "off") {
       return null;
@@ -70,9 +65,6 @@ export class DailyCardLimitStore {
   }
 
   get isDirty() {
-    if (!this.form || !this.initial) {
-      return false;
-    }
     return (
       this.form.choice.value !== this.initial.choice ||
       (this.form.choice.value === "custom" &&
@@ -81,23 +73,20 @@ export class DailyCardLimitStore {
   }
 
   get customError() {
-    const custom = this.form?.custom;
-    return custom?.isTouched ? custom.error : undefined;
+    const { custom } = this.form;
+    return custom.isTouched ? custom.error : undefined;
   }
 
   setChoice(choice: DailyCardLimitChoice) {
-    assert(this.form);
     this.form.choice.onChange(choice);
     this.form.custom.unTouch();
   }
 
   setCustom(value: string) {
-    assert(this.form);
     this.form.custom.onChange(value.replace(/\D/g, "").slice(0, 3));
   }
 
   async submit() {
-    assert(this.form);
     if (!isFormValid(this.form)) {
       formTouchAll(this.form);
       return;
