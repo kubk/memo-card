@@ -281,6 +281,7 @@ export const es = {
   warning_telegram_outdated_title: "Tu Telegram está desactualizado",
   warning_telegram_outdated_description:
     "Por favor, actualiza tu Telegram para asegurar el funcionamiento estable de esta aplicación.",
+  settings_notifications: "Notificaciones",
   settings_review_notifications: "Notificaciones de repaso",
   settings_time: "Hora",
   settings_review_notifications_hint:

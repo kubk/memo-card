@@ -280,6 +280,7 @@ export const ptBr = {
   warning_telegram_outdated_title: "Seu Telegram está desatualizado",
   warning_telegram_outdated_description:
     "Por favor, atualize seu Telegram para garantir o funcionamento estável deste aplicativo.",
+  settings_notifications: "Notificações",
   settings_review_notifications: "Notificações de revisão",
   settings_time: "Hora",
   settings_review_notifications_hint:

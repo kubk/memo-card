@@ -34,6 +34,7 @@ import {
 import { PlansScreen } from "./pro/plans-screen.tsx";
 import { FreezeCardsScreenLazy } from "./freeze-cards/freeze-cards-screen-lazy.tsx";
 import { DailyCardLimitScreenLazy } from "./daily-card-limit/daily-card-limit-screen-lazy.tsx";
+import { NotificationsScreenLazy } from "./notifications/notifications-screen-lazy.tsx";
 import { Toasts } from "./shared/snackbar/toasts.tsx";
 import { platform } from "../lib/platform/platform.ts";
 import { BrowserPlatform } from "../lib/platform/browser/browser-platform.ts";
@@ -220,6 +221,11 @@ export function App() {
           {screenStore.screen.type === "dailyCardLimit" && (
             <SignedIn>
               <DailyCardLimitScreenLazy />
+            </SignedIn>
+          )}
+          {screenStore.screen.type === "notifications" && (
+            <SignedIn>
+              <NotificationsScreenLazy />
             </SignedIn>
           )}
           {(screenStore.screen.type === "userStatistics" ||

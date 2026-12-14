@@ -7,7 +7,6 @@ import {
   isFormValid,
   TextField,
 } from "mobx-form-lite";
-import { formatTime } from "../generate-time-range.tsx";
 import { RouterInput, UserDbType } from "api";
 import { userStore } from "../../../store/user-store.ts";
 import { makeMutation } from "mobx-query-lite";
@@ -18,16 +17,10 @@ import { getUserLanguage } from "api";
 import { platform } from "../../../lib/platform/platform.ts";
 import { LanguageShared } from "api";
 import { api } from "../../../api/trpc-api.ts";
-import { parseDate } from "../../../lib/date/parse-date.ts";
-import { set } from "date-fns";
-
-const DEFAULT_TIME = "12:00";
 
 export class UserSettingsStore {
   form?: {
-    isRemindNotifyEnabled: BooleanField;
     isSpeakingCardsEnabled: BooleanField;
-    time: TextField<string>;
     language: TextField<LanguageShared>;
   };
   userSettingsMutation = makeMutation(api.userSettings.mutate);
@@ -44,20 +37,10 @@ export class UserSettingsStore {
     await when(() => !!userStore.userInfo);
     assert(userStore.userInfo);
     const userInfo = userStore.userInfo;
-    const remindDate = userInfo.lastRemindedDate
-      ? parseDate(userInfo.lastRemindedDate)
-      : null;
-
     this.form = {
-      isRemindNotifyEnabled: new BooleanField(userInfo.isRemindEnabled),
       language: new TextField(getUserLanguage(userInfo)),
       isSpeakingCardsEnabled: new BooleanField(
         !!userInfo.isSpeakingCardEnabled,
-      ),
-      time: new TextField(
-        remindDate
-          ? formatTime(remindDate.getHours(), remindDate.getMinutes())
-          : DEFAULT_TIME,
       ),
     };
   }
@@ -69,19 +52,9 @@ export class UserSettingsStore {
       return;
     }
 
-    const [hour, minute] = this.form.time.value.split(":");
-    const remindNotificationDate = set(new Date(), {
-      hours: parseInt(hour),
-      minutes: parseInt(minute),
-      seconds: 0,
-      milliseconds: 0,
-    });
-
     const body: RouterInput["userSettings"] = {
-      isRemindNotifyEnabled: this.form.isRemindNotifyEnabled.value,
       isSpeakingCardEnabled: this.form.isSpeakingCardsEnabled.value,
       language: this.form.language.isDirty ? this.form.language.value : null,
-      remindNotificationTime: remindNotificationDate.toISOString(),
     };
 
     const result = await this.userSettingsMutation.mutateResult(body);
@@ -96,8 +69,6 @@ export class UserSettingsStore {
     }
 
     const settings: Partial<UserDbType> = {
-      isRemindEnabled: body.isRemindNotifyEnabled,
-      lastRemindedDate: body.remindNotificationTime,
       isSpeakingCardEnabled: body.isSpeakingCardEnabled,
     };
 

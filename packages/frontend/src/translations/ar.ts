@@ -237,6 +237,7 @@ export const ar = {
   warning_telegram_outdated_title: "تيليجرام الخاص بك قديم",
   warning_telegram_outdated_description:
     "يرجى تحديث تيليجرام لضمان عمل هذا التطبيق بشكل مستقر.",
+  settings_notifications: "الإشعارات",
   settings_review_notifications: "إشعارات المراجعة",
   settings_time: "الوقت",
   settings_review_notifications_hint:

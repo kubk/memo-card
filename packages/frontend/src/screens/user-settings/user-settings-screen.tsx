@@ -1,14 +1,13 @@
 import { useUserSettingsStore } from "./store/user-settings-store-context.tsx";
 import { deckListStore } from "../../store/deck-list-store.ts";
 import { useEffect } from "preact/compat";
-import { generateTimeRange } from "./generate-time-range.tsx";
+import { getRemindTime } from "../notifications/remind-time.ts";
 import { useMainButton } from "../../lib/platform/use-main-button.ts";
 import { useProgress } from "../../lib/platform/use-progress.tsx";
 import { RadioSwitcher } from "../../ui/radio-switcher.tsx";
 import { DropdownOrVault } from "../../ui/dropdown-or-vault.tsx";
 import { RadioBoxEmpty } from "../../ui/radio-list/radio-box-empty.tsx";
 import { RadioBoxFilled } from "../../ui/radio-list/radio-box-filled.tsx";
-import { Select } from "../../ui/select.tsx";
 import { useBackButton } from "../../lib/platform/use-back-button.ts";
 import { screenStore } from "../../store/screen-store.ts";
 import { LabelGroup } from "../../ui/label-group.tsx";
@@ -17,7 +16,6 @@ import { Screen } from "../shared/screen.tsx";
 import { links, sharedProTitle } from "api";
 import { List } from "../../ui/list.tsx";
 import { FilledIcon } from "../../ui/filled-icon.tsx";
-import { boolNarrow } from "../../lib/typescript/bool-narrow.ts";
 import { platform } from "../../lib/platform/platform.ts";
 import { BrowserPlatform } from "../../lib/platform/browser/browser-platform.ts";
 import { userStore } from "../../store/user-store.ts";
@@ -29,7 +27,6 @@ import { notifySuccess } from "../shared/snackbar/snackbar.tsx";
 import { languageSharedToHuman, languagesShared } from "api";
 import {
   BellIcon,
-  ClockIcon,
   SnowflakeIcon,
   GaugeIcon,
   MicIcon,
@@ -46,8 +43,6 @@ import {
   fontSizes,
   fontSizeStore,
 } from "../../lib/font-size/font-size-store.ts";
-
-const timeRanges = generateTimeRange();
 
 function getFontSizeLabel(fontSize: FontSize) {
   switch (fontSize) {
@@ -84,8 +79,7 @@ export function UserSettingsScreen() {
     return null;
   }
 
-  const { isRemindNotifyEnabled, isSpeakingCardsEnabled, time, language } =
-    userSettingsStore.form;
+  const { isSpeakingCardsEnabled, language } = userSettingsStore.form;
 
   return (
     <Screen title={t("settings")}>
@@ -164,40 +158,20 @@ export function UserSettingsScreen() {
                     icon={<BellIcon className="size-4.5" />}
                   />
                 ),
+                text: t("settings_notifications"),
                 right: (
-                  <span className="relative top-0.75">
-                    <RadioSwitcher
-                      isOn={isRemindNotifyEnabled.value}
-                      onToggle={isRemindNotifyEnabled.toggle}
-                    />
+                  <span className="flex items-center gap-0.5 text-hint">
+                    {userStore.user?.isRemindEnabled
+                      ? getRemindTime(userStore.user.lastRemindedDate)
+                      : t("daily_limit_off")}
+                    <ChevronIcon direction="right" />
                   </span>
                 ),
-                text: t("settings_review_notifications"),
+                onClick: () => {
+                  screenStore.push({ type: "notifications" });
+                },
               },
-              isRemindNotifyEnabled.value
-                ? {
-                    icon: (
-                      <FilledIcon
-                        className="bg-orange"
-                        icon={<ClockIcon className="size-4.5" />}
-                      />
-                    ),
-                    text: t("settings_time"),
-                    right: (
-                      <div className="text-link">
-                        <Select
-                          value={time.value.toString()}
-                          onChange={(value) => time.onChange(value)}
-                          options={timeRanges.map((range) => ({
-                            value: range,
-                            label: range,
-                          }))}
-                        />
-                      </div>
-                    ),
-                  }
-                : null,
-            ].filter(boolNarrow)}
+            ]}
           />
         </LabelGroup>
       </div>

@@ -287,6 +287,7 @@ export const uk = {
   warning_telegram_outdated_title: "Ваш Telegram застарів",
   warning_telegram_outdated_description:
     "Будь ласка, оновіть Telegram для стабільної роботи цього додатка.",
+  settings_notifications: "Сповіщення",
   settings_review_notifications: "Нагадування про повторення",
   settings_time: "Час",
   settings_review_notifications_hint:

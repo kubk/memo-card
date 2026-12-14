@@ -237,6 +237,7 @@ export const fa = {
   warning_telegram_outdated_title: "تلگرام شما قدیمی است",
   warning_telegram_outdated_description:
     "لطفاً تلگرام خود را به‌روز کنید تا از عملکرد پایدار این برنامه اطمینان حاصل شود.",
+  settings_notifications: "اعلان‌ها",
   settings_review_notifications: "اعلان‌های مرور",
   settings_time: "زمان",
   settings_review_notifications_hint:

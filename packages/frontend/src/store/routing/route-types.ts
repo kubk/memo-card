@@ -101,6 +101,10 @@ const dailyCardLimitRouteSchema = v.object({
   type: v.literal("dailyCardLimit"),
 });
 
+const notificationsRouteSchema = v.object({
+  type: v.literal("notifications"),
+});
+
 const userStatisticsRouteSchema = v.object({
   type: v.literal("userStatistics"),
 });
@@ -162,6 +166,7 @@ export const routeSchema = v.union([
   plansRouteSchema,
   freezeCardsRouteSchema,
   dailyCardLimitRouteSchema,
+  notificationsRouteSchema,
   userStatisticsRouteSchema,
   userStatisticsDailyRouteSchema,
   teacherStatisticsRouteSchema,
