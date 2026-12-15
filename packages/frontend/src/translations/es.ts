@@ -335,8 +335,8 @@ export const es = {
   freeze_in_days: ({ days }: { days: number }) => `En ${days} días`,
   freeze_in_a_week: "En una semana",
   freeze_pick_date: "Elegir fecha",
-  freeze_footnote:
-    "Los recordatorios se pausan hasta entonces. Las tarjetas nuevas no se congelan",
+  freeze_description:
+    "¿Necesitas un descanso? Pausa los repasos y recordatorios hasta que vuelvas",
   freeze_confirm: ({ date }: { date: string }) =>
     `¿Congelar hasta el ${date}? No se puede deshacer`,
   settings_freeze_limit_hint:
@@ -351,7 +351,8 @@ export const es = {
       other: `${count} tarjetas`,
     }),
   daily_limit_custom: "Personalizado",
-  daily_limit_hint: "Primero van las tarjetas para repasar",
+  daily_limit_description:
+    "Estudia un número fijo de tarjetas al día. Las demás esperarán hasta mañana",
   daily_limit_reached_title: "Has alcanzado el límite de hoy 🎉",
   daily_limit_reached_message:
     "¡Buen trabajo! Descansa, las demás tarjetas esperarán hasta mañana",

@@ -11,6 +11,8 @@ import { LabelGroup } from "../../ui/label-group.tsx";
 import { RadioBoxEmpty } from "../../ui/radio-list/radio-box-empty.tsx";
 import { RadioBoxFilled } from "../../ui/radio-list/radio-box-filled.tsx";
 import { cn } from "../../ui/cn.ts";
+import { FeatureHeader } from "../../ui/feature-header.tsx";
+import { GaugeIcon } from "lucide-react";
 import {
   type DailyCardLimitChoice,
   dailyCardLimitPresets,
@@ -50,17 +52,22 @@ export function DailyCardLimitScreen() {
   const form = store.form;
   const choice = form.choice.value;
 
-  const description = store.customError ? (
-    <span className="text-danger">{store.customError}</span>
-  ) : choice === "off" ? undefined : (
-    t("daily_limit_hint")
-  );
-
   return (
-    <Screen title={t("daily_limit_title")}>
+    <Screen>
+      <FeatureHeader
+        icon={
+          <GaugeIcon className="size-14 text-tile-violet" strokeWidth={1.6} />
+        }
+        title={t("daily_limit_title")}
+        description={t("daily_limit_description")}
+      />
       <LabelGroup
         title={t("daily_limit_cards_per_day")}
-        description={description}
+        description={
+          store.customError ? (
+            <span className="text-danger">{store.customError}</span>
+          ) : undefined
+        }
       >
         <List
           items={choices.map((item) => {

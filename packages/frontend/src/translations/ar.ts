@@ -333,7 +333,8 @@ export const ar = {
     }),
   freeze_in_a_week: "بعد أسبوع",
   freeze_pick_date: "اختر تاريخًا",
-  freeze_footnote: "تتوقف التذكيرات حتى ذلك الحين. البطاقات الجديدة لا تُجمَّد",
+  freeze_description:
+    "تحتاج إلى استراحة؟ أوقف المراجعات والتذكيرات مؤقتًا حتى تعود",
   freeze_confirm: ({ date }: { date: string }) =>
     `تجميد حتى ${date}؟ لا يمكن التراجع عن ذلك`,
   settings_freeze_limit_hint:
@@ -344,7 +345,8 @@ export const ar = {
   daily_limit_none: "بلا حد",
   daily_limit_cards: ({ count }: { count: number }) => `${count} بطاقة`,
   daily_limit_custom: "مخصص",
-  daily_limit_hint: "تأتي بطاقات المراجعة أولًا",
+  daily_limit_description:
+    "ادرس عددًا محددًا من البطاقات يوميًا. البقية ستنتظر حتى الغد",
   daily_limit_reached_title: "لقد وصلت إلى حد اليوم 🎉",
   daily_limit_reached_message:
     "عمل رائع! خذ قسطًا من الراحة، ستنتظرك بقية البطاقات حتى الغد",

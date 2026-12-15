@@ -344,8 +344,8 @@ export const ru = {
     }),
   freeze_in_a_week: "Через неделю",
   freeze_pick_date: "Выбрать дату",
-  freeze_footnote:
-    "До этого дня напоминаний не будет. Новые карточки не замораживаются",
+  freeze_description:
+    "Нужен перерыв? Повторения и напоминания встанут на паузу до вашего возвращения",
   freeze_confirm: ({ date }: { date: string }) =>
     `Заморозить до ${date}? Это нельзя отменить`,
   validate_positive: "Пожалуйста, введите положительное число",
@@ -362,7 +362,8 @@ export const ru = {
       other: `${count} карточек`,
     }),
   daily_limit_custom: "Свой",
-  daily_limit_hint: "Сначала идут карточки для повторения",
+  daily_limit_description:
+    "Учите заданное число карточек в день. Остальные подождут до завтра",
   daily_limit_reached_title: "Лимит на сегодня выполнен 🎉",
   daily_limit_reached_message:
     "Отличная работа! Отдохните, остальные карточки подождут до завтра",

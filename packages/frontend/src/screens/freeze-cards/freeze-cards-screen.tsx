@@ -11,6 +11,8 @@ import { List } from "../../ui/list.tsx";
 import { LabelGroup } from "../../ui/label-group.tsx";
 import { RadioBoxEmpty } from "../../ui/radio-list/radio-box-empty.tsx";
 import { RadioBoxFilled } from "../../ui/radio-list/radio-box-filled.tsx";
+import { FeatureHeader } from "../../ui/feature-header.tsx";
+import { SnowflakeIcon } from "lucide-react";
 import {
   type ComeBackChoice,
   comeBackPresets,
@@ -57,11 +59,18 @@ export function FreezeCardsScreen() {
   };
 
   return (
-    <Screen title={t("freeze_title")}>
-      <LabelGroup
-        title={t("freeze_come_back")}
-        description={t("freeze_footnote")}
-      >
+    <Screen>
+      <FeatureHeader
+        icon={
+          <SnowflakeIcon
+            className="size-14 text-tile-turquoise"
+            strokeWidth={1.6}
+          />
+        }
+        title={t("freeze_title")}
+        description={t("freeze_description")}
+      />
+      <LabelGroup title={t("freeze_come_back")}>
         <List
           items={choices.map((choice) => {
             const isSelected = store.choice === choice;

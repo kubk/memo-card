@@ -333,8 +333,8 @@ export const ptBr = {
   freeze_in_days: ({ days }: { days: number }) => `Em ${days} dias`,
   freeze_in_a_week: "Em uma semana",
   freeze_pick_date: "Escolher data",
-  freeze_footnote:
-    "Os lembretes pausam até lá. Novos cartões não são congelados",
+  freeze_description:
+    "Precisa de uma pausa? Pause as revisões e os lembretes até você voltar",
   freeze_confirm: ({ date }: { date: string }) =>
     `Congelar até ${date}? Não é possível desfazer`,
   validate_positive: "Por favor, insira um número positivo",
@@ -350,7 +350,8 @@ export const ptBr = {
       other: `${count} cartões`,
     }),
   daily_limit_custom: "Personalizado",
-  daily_limit_hint: "Os cartões para repetir vêm primeiro",
+  daily_limit_description:
+    "Estude um número fixo de cartões por dia. O resto espera até amanhã",
   daily_limit_reached_title: "Você atingiu o limite de hoje 🎉",
   daily_limit_reached_message:
     "Ótimo trabalho! Descanse, os outros cartões vão esperar até amanhã",

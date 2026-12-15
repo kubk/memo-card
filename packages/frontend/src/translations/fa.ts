@@ -328,7 +328,8 @@ export const fa = {
   freeze_in_days: ({ days }: { days: number }) => `${days} روز دیگر`,
   freeze_in_a_week: "یک هفته دیگر",
   freeze_pick_date: "انتخاب تاریخ",
-  freeze_footnote: "تا آن روز یادآوری ارسال نمی‌شود. کارت‌های جدید منجمد نمی‌شوند",
+  freeze_description:
+    "به استراحت نیاز دارید؟ مرورها و یادآوری‌ها تا بازگشت شما متوقف می‌شوند",
   freeze_confirm: ({ date }: { date: string }) =>
     `تا ${date} منجمد شود؟ این کار قابل برگشت نیست`,
   settings_freeze_limit_hint:
@@ -339,7 +340,8 @@ export const fa = {
   daily_limit_none: "بدون محدودیت",
   daily_limit_cards: ({ count }: { count: number }) => `${count} کارت`,
   daily_limit_custom: "دلخواه",
-  daily_limit_hint: "اول کارت‌های مرور می‌آیند",
+  daily_limit_description:
+    "هر روز تعداد مشخصی کارت بخوانید. بقیه تا فردا منتظر می‌مانند",
   daily_limit_reached_title: "به محدودیت امروز رسیدید 🎉",
   daily_limit_reached_message:
     "عالی بود! استراحت کنید، بقیه کارت‌ها تا فردا منتظر می‌مانند",

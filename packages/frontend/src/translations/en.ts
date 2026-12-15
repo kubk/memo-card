@@ -316,8 +316,8 @@ export const en = {
   freeze_in_days: ({ days }: { days: number }) => `In ${days} days`,
   freeze_in_a_week: "In a week",
   freeze_pick_date: "Pick a date",
-  freeze_footnote:
-    "Reminders pause until then. New cards you add aren't frozen",
+  freeze_description:
+    "Need a break? Pause reviews and reminders until you're back",
   freeze_confirm: ({ date }: { date: string }) =>
     `Freeze until ${date}? You can't undo this`,
   settings_freeze_limit_hint:
@@ -332,7 +332,8 @@ export const en = {
       other: `${count} cards`,
     }),
   daily_limit_custom: "Custom",
-  daily_limit_hint: "Cards to repeat come first",
+  daily_limit_description:
+    "Study a set number of cards a day. The rest wait for tomorrow",
   daily_limit_reached_title: "You've reached today's limit 🎉",
   daily_limit_reached_message:
     "Great job! Take a rest, the other cards will wait for tomorrow",

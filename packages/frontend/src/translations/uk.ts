@@ -345,8 +345,8 @@ export const uk = {
     }),
   freeze_in_a_week: "Через тиждень",
   freeze_pick_date: "Обрати дату",
-  freeze_footnote:
-    "До цього дня нагадувань не буде. Нові картки не заморожуються",
+  freeze_description:
+    "Потрібна перерва? Повторення й нагадування стануть на паузу до вашого повернення",
   freeze_confirm: ({ date }: { date: string }) =>
     `Заморозити до ${date}? Це не можна скасувати`,
   settings_freeze_limit_hint:
@@ -362,7 +362,8 @@ export const uk = {
       other: `${count} карток`,
     }),
   daily_limit_custom: "Свій",
-  daily_limit_hint: "Спочатку йдуть картки для повторення",
+  daily_limit_description:
+    "Вчіть задану кількість карток на день. Решта зачекає до завтра",
   daily_limit_reached_title: "Ліміт на сьогодні виконано 🎉",
   daily_limit_reached_message:
     "Чудова робота! Відпочиньте, решта карток зачекає до завтра",
