@@ -45,6 +45,8 @@ export function AboutScreen() {
           >
             {t("about_github_frontend")}
           </div>
+          <br />
+          <div className="inline-block select-text">{links.supportEmail}</div>
         </div>
       </div>
     </Screen>

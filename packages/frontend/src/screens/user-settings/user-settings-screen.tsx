@@ -19,9 +19,7 @@ import { BrowserPlatform } from "../../lib/platform/browser/browser-platform.ts"
 import { userStore } from "../../store/user-store.ts";
 import { ProIcon } from "../../ui/pro-icon.tsx";
 import { ChevronIcon } from "../../ui/chevron-icon.tsx";
-import { copyToClipboard } from "../../lib/copy-to-clipboard/copy-to-clipboard.ts";
 import { assert } from "api";
-import { notifySuccess } from "../shared/snackbar/snackbar.tsx";
 import { languageSharedToHuman, languagesShared } from "api";
 import {
   BellIcon,
@@ -30,7 +28,6 @@ import {
   MicIcon,
   HeadsetIcon,
   ShieldIcon,
-  MailIcon,
   LogOutIcon,
   LanguagesIcon,
   InfoIcon,
@@ -281,34 +278,6 @@ export function UserSettingsScreen() {
                   platform.openExternalLink(links.privacyPolicyPath);
                 },
                 isLinkColor: true,
-              },
-              {
-                icon: (
-                  <FilledIcon
-                    className="bg-tile-sea"
-                    icon={<MailIcon className="size-4.5" />}
-                  />
-                ),
-                text:
-                  platform instanceof BrowserPlatform ? (
-                    <span>
-                      <a
-                        className={"reset-link text-link"}
-                        href={`mailto:${links.supportEmail}`}
-                      >
-                        {links.supportEmail}
-                      </a>
-                    </span>
-                  ) : (
-                    <span
-                      onClick={() => {
-                        copyToClipboard(links.supportEmail);
-                        notifySuccess(t("share_link_copied"));
-                      }}
-                    >
-                      {links.supportEmail}
-                    </span>
-                  ),
               },
               {
                 icon: (
