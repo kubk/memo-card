@@ -58,6 +58,7 @@ type DeckFormType = {
   cards: CardFormType[];
   speakingCardsLocale: TextField<SpeakLanguage | null>;
   speakingCardsField: TextField<DeckSpeakField | null>;
+  speakingCardsFrontAfterAnswer: BooleanField;
   folderId?: string;
 };
 
@@ -164,6 +165,7 @@ const createUpdateForm = (id: string, deck: MyDeck): DeckFormType => {
     description: new TextField(deck.description ?? ""),
     speakingCardsLocale: new TextField(deck.speakLocale),
     speakingCardsField: new TextField(deck.speakField),
+    speakingCardsFrontAfterAnswer: new BooleanField(deck.speakFrontAfterAnswer),
     cards: deck.deckCards.map((card) => createCardForm(card)),
   };
 };
@@ -211,6 +213,7 @@ export class DeckFormStore {
         cards: [],
         speakingCardsLocale: new TextField<SpeakLanguage | null>(null),
         speakingCardsField: new TextField<DeckSpeakField | null>(null),
+        speakingCardsFrontAfterAnswer: new BooleanField(false),
         folderId: screen.folderId,
       };
     }
@@ -284,19 +287,21 @@ export class DeckFormStore {
     return Boolean(speakingCardsLocale.value && speakingCardsField.value);
   }
 
-  toggleSpeakingCards() {
+  // No language turns voice off, so the deck forgets its speak side and timing
+  setVoiceLanguage(language: SpeakLanguage | null) {
     if (!this.deckForm) return;
 
-    const { speakingCardsLocale, speakingCardsField } = this.deckForm;
+    const {
+      speakingCardsLocale,
+      speakingCardsField,
+      speakingCardsFrontAfterAnswer,
+    } = this.deckForm;
 
-    if (this.isSpeakingCardsEnabled) {
-      speakingCardsLocale.onChange(null);
+    speakingCardsLocale.onChange(language);
+    if (!language) {
       speakingCardsField.onChange(null);
+      speakingCardsFrontAfterAnswer.setValue(false);
       return;
-    }
-
-    if (!speakingCardsLocale.value) {
-      speakingCardsLocale.onChange(SpeakLanguage.USEnglish);
     }
     if (!speakingCardsField.value) {
       speakingCardsField.onChange("front");
@@ -387,6 +392,7 @@ export class DeckFormStore {
       description: this.deckForm.description.value,
       speakLocale: this.deckForm.speakingCardsLocale.value,
       speakField: this.deckForm.speakingCardsField.value,
+      speakFrontAfterAnswer: this.deckForm.speakingCardsFrontAfterAnswer.value,
       folderId: this.deckForm.folderId,
     });
 

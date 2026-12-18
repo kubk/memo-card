@@ -49,6 +49,7 @@ export class CardUnderReviewStore implements LimitedCardUnderReviewStore {
   deckName?: string;
   voicePlayer?: VoicePlayer;
   deckSpeakField: DeckWithCardsDbType["speakField"] = null;
+  speakFrontAfterAnswer = false;
   answerType!: DeckCardDbType["answerType"];
   answers: CardAnswer[] = [];
   answer?: CardAnswer;
@@ -90,6 +91,7 @@ export class CardUnderReviewStore implements LimitedCardUnderReviewStore {
     this.example = card.example;
     this.answers = card.answers || [];
     this.deckSpeakField = card.options?.speakField || deck.speakField;
+    this.speakFrontAfterAnswer = deck.speakFrontAfterAnswer;
     this.voicePlayer = createCardVoicePlayer(card, deck);
   }
 

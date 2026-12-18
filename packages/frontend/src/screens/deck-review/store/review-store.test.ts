@@ -61,6 +61,7 @@ const createDeckWithCards = (cards: DeckCardDbTypeWithType[]) => {
     deckCards: cards,
     cardsToReview: cards,
     speakField: null,
+    speakFrontAfterAnswer: false,
     speakLocale: null,
     authorId: 1,
     isPublic: false,
@@ -116,11 +117,13 @@ vi.mock(import("../../../lib/voice-playback/speak.ts"), () =>
   import("../../../lib/voice-playback/speak.mock.ts").then((m) => m.mock()),
 );
 
+const userStoreMock = vi.hoisted(() => ({
+  isSkipReview: { value: false },
+  isSpeakingCardsEnabled: false,
+}));
 vi.mock("../../../store/user-store.ts", () => {
   return {
-    userStore: {
-      isSkipReview: { value: false },
-    },
+    userStore: userStoreMock,
   };
 });
 
@@ -144,6 +147,7 @@ const cardToSnapshot = (card: CardUnderReviewStore) => ({
 describe("card form store", () => {
   afterEach(() => {
     vi.clearAllMocks();
+    userStoreMock.isSpeakingCardsEnabled = false;
   });
 
   it("waits for in-flight silent progress before final submit", async () => {
@@ -275,6 +279,37 @@ describe("card form store", () => {
     reviewStore.changeState("good");
     expect(queue).toHaveBeenCalledTimes(7);
   });
+
+  it.each([
+    { speakFrontAfterAnswer: false, playsOnShow: 1, playsOnOpen: 0 },
+    { speakFrontAfterAnswer: true, playsOnShow: 0, playsOnOpen: 1 },
+  ])(
+    "plays front audio when the card appears unless the deck waits for Show answer ($speakFrontAfterAnswer)",
+    ({ speakFrontAfterAnswer, playsOnShow, playsOnOpen }) => {
+      userStoreMock.isSpeakingCardsEnabled = true;
+      vi.spyOn(voicePlayerCallbackQueue, "add").mockImplementation(() => {});
+      const play = vi
+        .spyOn(HTMLMediaElement.prototype, "play")
+        .mockResolvedValue(undefined);
+      const reviewStore = new ReviewStore();
+      reviewStore.startDeckReview({
+        ...createDeckWithCards([
+          {
+            ...createMockCardWithReview(1, "merci", "thanks", "new"),
+            options: {
+              voice: "https://media.test/merci.mp3",
+              speakField: "front",
+            },
+          },
+        ]),
+        speakFrontAfterAnswer,
+      });
+      expect(play).toHaveBeenCalledTimes(playsOnShow);
+
+      reviewStore.open();
+      expect(play).toHaveBeenCalledTimes(playsOnShow + playsOnOpen);
+    },
+  );
 
   it("test silent progress send", async () => {
     reviewCardsReviewMock.mockResolvedValueOnce(() => Promise.resolve());

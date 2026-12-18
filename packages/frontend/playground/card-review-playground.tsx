@@ -89,6 +89,7 @@ export function CardReviewPlayground() {
     isOpened: opened,
     deckSpeakField:
       side === "none" ? null : side === "listening" ? "front" : side,
+    speakFrontAfterAnswer: false,
   });
 
   const selectAudioSide = (value: string) => {

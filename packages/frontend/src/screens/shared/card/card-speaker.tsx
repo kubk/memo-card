@@ -8,21 +8,31 @@ type Props = {
   card: LimitedCardUnderReviewStore;
   type: "front" | "back";
   isLarge?: boolean;
+  // Keeps the hidden speaker's space, so text does not move when it appears
+  reserveSpace?: boolean;
 };
 
 export function CardSpeaker(props: Props) {
-  const { card, type, isLarge } = props;
-  if (!card.isCardSpeakerVisible(type)) {
+  const { card, type, isLarge, reserveSpace } = props;
+  const isVisible = card.isCardSpeakerVisible(type);
+  if (!isVisible && !reserveSpace) {
     return null;
   }
   // Prevent rapid clicks from queueing overlapping speech.
+  const speak = throttle(card.speak, 500);
   return (
     <button
       type="button"
-      onClick={throttle(card.speak, 500)}
+      // The settings preview opens the card on tap, which a speaker tap should not do
+      onClick={(event) => {
+        event.stopPropagation();
+        speak();
+      }}
+      disabled={!isVisible}
       className={cn(
         "card-speaker cursor-pointer touch-manipulation transition-[scale] duration-200 ease-out active:scale-90",
         isLarge ? "mx-auto mt-4 flex" : "ms-2 inline-flex align-middle",
+        !isVisible && "invisible",
       )}
     >
       <SpeakerIcon

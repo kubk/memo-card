@@ -239,6 +239,7 @@ export const ru = {
   speaking_cards_enable: "Включить озвучку",
   speaking_cards: "Озвучка карточек",
   voice_language: "Язык озвучки",
+  speak_front_after_answer: "Озвучка после ответа",
   speaking_card: "Озвучка",
   card_voice_recording: "Аудиозапись",
   card_voiceover_deck_hint: "Настройте язык озвучки в [link:настройках колоды]",
@@ -352,7 +353,7 @@ export const ru = {
   settings_freeze_limit_hint:
     "Отложите изучение карточек или ограничьте их число в день",
   daily_limit_title: "Лимит в день",
-  daily_limit_off: "Выкл",
+  off: "Выключено",
   daily_limit_cards_per_day: "Карточек в день",
   daily_limit_none: "Без лимита",
   daily_limit_cards: ({ count }: { count: number }) =>

@@ -111,6 +111,10 @@ export class CardFormStore {
     return this.deck?.speakField ?? null;
   }
 
+  get speakingCardsFrontAfterAnswer() {
+    return this.deck?.speakFrontAfterAnswer ?? false;
+  }
+
   get isSpeakingCardsEnabled() {
     return Boolean(this.speakingCardsLocale && this.speakingCardsField);
   }

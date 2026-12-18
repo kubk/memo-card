@@ -195,6 +195,7 @@ export const ar = {
   speaking_cards_enable: "تفعيل الصوت",
   speaking_cards: "بطاقات ناطقة",
   voice_language: "لغة الصوت",
+  speak_front_after_answer: "التشغيل بعد «عرض الإجابة»",
   speaking_card: "الصوت",
   card_voice_recording: "تسجيل صوتي",
   card_voiceover_deck_hint: "اضبط لغة الصوت في [link:إعدادات المجموعة]",
@@ -340,7 +341,7 @@ export const ar = {
   settings_freeze_limit_hint:
     "أجّل دراسة البطاقات أو حدّد عدد البطاقات التي تراجعها يوميًا",
   daily_limit_title: "الحد اليومي",
-  daily_limit_off: "إيقاف",
+  off: "إيقاف",
   daily_limit_cards_per_day: "بطاقات في اليوم",
   daily_limit_none: "بلا حد",
   daily_limit_cards: ({ count }: { count: number }) => `${count} بطاقة`,

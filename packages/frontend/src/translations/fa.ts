@@ -191,6 +191,7 @@ export const fa = {
   speaking_cards_enable: "فعال کردن صدا",
   speaking_cards: "کارت‌های گفتاری",
   voice_language: "زبان صدا",
+  speak_front_after_answer: "پخش پس از «نمایش پاسخ»",
   speaking_card: "صدا",
   card_voice_recording: "فایل صوتی",
   card_voiceover_deck_hint: "زبان صدا را در [link:تنظیمات دسته] تنظیم کنید",
@@ -335,7 +336,7 @@ export const fa = {
   settings_freeze_limit_hint:
     "مطالعه کارت‌ها را به تعویق بیندازید یا تعداد مرور روزانه را محدود کنید",
   daily_limit_title: "محدودیت روزانه",
-  daily_limit_off: "خاموش",
+  off: "خاموش",
   daily_limit_cards_per_day: "کارت در روز",
   daily_limit_none: "بدون محدودیت",
   daily_limit_cards: ({ count }: { count: number }) => `${count} کارت`,

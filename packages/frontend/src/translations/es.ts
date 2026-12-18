@@ -241,6 +241,7 @@ export const es = {
   speaking_cards_enable: "Activar la voz",
   speaking_cards: "Tarjetas habladas",
   voice_language: "Idioma de voz",
+  speak_front_after_answer: "Voz tras la respuesta",
   speaking_card: "Voz",
   card_voice_recording: "Grabación de audio",
   card_voiceover_deck_hint:
@@ -342,7 +343,7 @@ export const es = {
   settings_freeze_limit_hint:
     "Pospón el estudio de las tarjetas o limita cuántas repasas al día",
   daily_limit_title: "Límite diario",
-  daily_limit_off: "No",
+  off: "Desactivado",
   daily_limit_cards_per_day: "Tarjetas al día",
   daily_limit_none: "Sin límite",
   daily_limit_cards: ({ count }: { count: number }) =>

@@ -58,6 +58,7 @@ const publicDeck = {
   isPublic: true,
   speakLocale: null,
   speakField: null,
+  speakFrontAfterAnswer: false,
   deckCards: [],
   deckCategory: { name: "Travel", logo: "🇬🇧" },
 };

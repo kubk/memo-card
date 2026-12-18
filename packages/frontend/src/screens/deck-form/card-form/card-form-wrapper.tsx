@@ -19,6 +19,8 @@ export function CardFormWrapper() {
           cardForm,
           speakingCardsLocale: cardFormStore.speakingCardsLocale,
           speakingCardsField: cardFormStore.speakingCardsField,
+          speakingCardsFrontAfterAnswer:
+            cardFormStore.speakingCardsFrontAfterAnswer,
         }}
         onBack={() => cardFormStore.cardInnerScreen.onChange(null)}
       />

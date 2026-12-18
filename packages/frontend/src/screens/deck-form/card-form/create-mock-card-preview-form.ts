@@ -8,7 +8,7 @@ type CardPreviewType = Omit<DeckCardDbType, "id" | "createdAt" | "deckId">;
 
 type DeckPreviewType = Pick<
   DeckWithCardsWithReviewType,
-  "speakLocale" | "speakField"
+  "speakLocale" | "speakField" | "speakFrontAfterAnswer"
 >;
 
 export const createMockCardPreviewForm = (
@@ -18,6 +18,7 @@ export const createMockCardPreviewForm = (
   return {
     speakingCardsLocale: deck?.speakLocale ?? null,
     speakingCardsField: deck?.speakField ?? null,
+    speakingCardsFrontAfterAnswer: deck?.speakFrontAfterAnswer ?? false,
     cardForm: {
       front: new TextField<string>(card.front),
       back: new TextField<string>(card.back),

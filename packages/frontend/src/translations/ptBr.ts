@@ -240,6 +240,7 @@ export const ptBr = {
   speaking_cards_enable: "Ativar a voz",
   speaking_cards: "Cartões com voz",
   voice_language: "Idioma da voz",
+  speak_front_after_answer: "Voz após a resposta",
   speaking_card: "Voz",
   card_voice_recording: "Gravação de áudio",
   card_voiceover_deck_hint:
@@ -341,7 +342,7 @@ export const ptBr = {
   settings_freeze_limit_hint:
     "Adie o estudo dos cartões ou limite quantos você revisa por dia",
   daily_limit_title: "Limite diário",
-  daily_limit_off: "Desligado",
+  off: "Desligado",
   daily_limit_cards_per_day: "Cartões por dia",
   daily_limit_none: "Sem limite",
   daily_limit_cards: ({ count }: { count: number }) =>

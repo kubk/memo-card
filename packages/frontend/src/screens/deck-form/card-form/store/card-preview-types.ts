@@ -11,4 +11,5 @@ export type CardPreviewFormData = {
   cardForm: CardFormType | null;
   speakingCardsLocale: SpeakLanguage | null;
   speakingCardsField: DeckWithCardsDbType["speakField"];
+  speakingCardsFrontAfterAnswer: boolean;
 };

@@ -245,6 +245,7 @@ export const uk = {
   speaking_cards_enable: "Увімкнути озвучення",
   speaking_cards: "Картки з озвучкою",
   voice_language: "Мова озвучки",
+  speak_front_after_answer: "Озвучка після відповіді",
   speaking_card: "Озвучення",
   card_voice_recording: "Аудіозапис",
   card_voiceover_deck_hint:
@@ -352,7 +353,7 @@ export const uk = {
   settings_freeze_limit_hint:
     "Відкладіть вивчення карток або обмежте їх кількість на день",
   daily_limit_title: "Ліміт на день",
-  daily_limit_off: "Вимк",
+  off: "Вимкнено",
   daily_limit_cards_per_day: "Карток на день",
   daily_limit_none: "Без ліміту",
   daily_limit_cards: ({ count }: { count: number }) =>

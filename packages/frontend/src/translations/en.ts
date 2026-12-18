@@ -170,6 +170,7 @@ export const en = {
   speaking_cards_enable: "Enable voice",
   speaking_cards: "Speaking cards",
   voice_language: "Voice language",
+  speak_front_after_answer: "Play after Show answer",
   speaking_card: "Voice",
   card_voice_recording: "Audio recording",
   card_voiceover_deck_hint: "Configure voice language in [link:deck settings]",
@@ -323,7 +324,7 @@ export const en = {
   settings_freeze_limit_hint:
     "Postpone studying cards or limit how many you review each day",
   daily_limit_title: "Daily card limit",
-  daily_limit_off: "Off",
+  off: "Off",
   daily_limit_cards_per_day: "Cards per day",
   daily_limit_none: "No limit",
   daily_limit_cards: ({ count }: { count: number }) =>

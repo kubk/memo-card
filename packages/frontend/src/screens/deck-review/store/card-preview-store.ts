@@ -17,6 +17,7 @@ import {
   isCardSpeakerVisible,
   speakCard,
   speakCardOnOpen,
+  speakCardOnShow,
 } from "./card-speaking.ts";
 
 type CardAnswer = NonNullable<DeckCardDbType["answers"]>[number];
@@ -44,6 +45,7 @@ export class CardPreviewStore implements LimitedCardUnderReviewStore {
 
   voicePlayer?: VoicePlayer;
   deckSpeakField: DeckWithCardsDbType["speakField"] = null;
+  speakFrontAfterAnswer: boolean;
 
   isOpened = false;
 
@@ -85,6 +87,7 @@ export class CardPreviewStore implements LimitedCardUnderReviewStore {
       form.options.value?.speakField ??
       cardFormStore.speakingCardsField ??
       null;
+    this.speakFrontAfterAnswer = cardFormStore.speakingCardsFrontAfterAnswer;
 
     const voicePlayer = createVoicePlayer(
       {
@@ -117,14 +120,15 @@ export class CardPreviewStore implements LimitedCardUnderReviewStore {
 
   open() {
     this.isOpened = true;
-
-    if (this.answerType === "remember") {
-      speakCardOnOpen(this);
-    }
+    speakCardOnOpen(this);
   }
 
   speak() {
     speakCard(this.voicePlayer);
+  }
+
+  speakOnShow() {
+    speakCardOnShow(this);
   }
 
   isCardSpeakerVisible(side: "front" | "back") {

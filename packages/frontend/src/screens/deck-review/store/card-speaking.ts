@@ -6,6 +6,7 @@ type SpeakingCard = {
   voicePlayer?: VoicePlayer;
   isOpened: boolean;
   deckSpeakField: DeckWithCardsDbType["speakField"];
+  speakFrontAfterAnswer: boolean;
 };
 
 export function speakCard(
@@ -19,11 +20,15 @@ export function speakCard(
   voicePlayer?.play();
 }
 
+function isSpokenOnShow(card: SpeakingCard) {
+  return card.deckSpeakField === "front" && !card.speakFrontAfterAnswer;
+}
+
 export function speakCardOnShow(
   card: SpeakingCard,
   isEnabled = userStore.isSpeakingCardsEnabled,
 ) {
-  if (card.deckSpeakField === "front") {
+  if (isSpokenOnShow(card)) {
     speakCard(card.voicePlayer, isEnabled);
   }
 }
@@ -32,7 +37,7 @@ export function speakCardOnOpen(
   card: SpeakingCard,
   isEnabled = userStore.isSpeakingCardsEnabled,
 ) {
-  if (card.deckSpeakField !== "front") {
+  if (!isSpokenOnShow(card)) {
     speakCard(card.voicePlayer, isEnabled);
   }
 }
@@ -46,5 +51,7 @@ export function isCardSpeakerVisible(
     return false;
   }
 
-  return side === card.deckSpeakField && (card.isOpened || side === "front");
+  return (
+    side === card.deckSpeakField && (card.isOpened || isSpokenOnShow(card))
+  );
 }

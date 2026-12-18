@@ -119,7 +119,7 @@ export function UserSettingsScreen() {
                 text: t("daily_limit_title"),
                 right: (
                   <span className="flex items-center gap-0.5 text-hint">
-                    {userStore.user?.dailyCardLimit ?? t("daily_limit_off")}
+                    {userStore.user?.dailyCardLimit ?? t("off")}
                     <ChevronIcon direction="right" />
                   </span>
                 ),
@@ -148,7 +148,7 @@ export function UserSettingsScreen() {
                   <span className="flex items-center gap-0.5 text-hint">
                     {userStore.user?.isRemindEnabled
                       ? getRemindTime(userStore.user.lastRemindedDate)
-                      : t("daily_limit_off")}
+                      : t("off")}
                     <ChevronIcon direction="right" />
                   </span>
                 ),

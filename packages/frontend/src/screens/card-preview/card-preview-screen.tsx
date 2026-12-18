@@ -58,7 +58,12 @@ export function CardPreviewScreen() {
   // The preview copies the card into a form, so refreshed content remounts it
   return (
     <LoadedCardPreview
-      key={JSON.stringify([card, deck.speakLocale, deck.speakField])}
+      key={JSON.stringify([
+        card,
+        deck.speakLocale,
+        deck.speakField,
+        deck.speakFrontAfterAnswer,
+      ])}
       card={card}
       deck={deck}
     />

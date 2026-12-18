@@ -191,6 +191,7 @@ describe("deck form store", () => {
         "folderId": undefined,
         "id": "1",
         "speakField": undefined,
+        "speakFrontAfterAnswer": undefined,
         "speakLocale": undefined,
         "title": "Updated Title",
       }
