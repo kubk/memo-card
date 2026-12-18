@@ -1,0 +1,35 @@
+/* Hex palette colours for Chrome before 111, which cannot parse oklch. Add a colour here when the app starts using it.
+   Colours used only with an opacity modifier, like bg-sky-900/60, get a hex fallback from Tailwind and need no line */
+@supports not (color: oklch(0% 0 0)) {
+  :root {
+    --color-amber-100: #fef3c6;
+    --color-amber-200: #fee685;
+    --color-amber-800: #953d00;
+    --color-gray-100: #f3f4f6;
+    --color-gray-200: #e5e7eb;
+    --color-gray-300: #d1d5dc;
+    --color-gray-400: #99a1af;
+    --color-gray-500: #6a7282;
+    --color-gray-700: #364153;
+    --color-gray-800: #1e2939;
+    --color-green-100: #dcfce7;
+    --color-green-200: #b9f8cf;
+    --color-green-300: #7bf1a8;
+    --color-green-700: #008138;
+    --color-green-800: #016630;
+    --color-rose-200: #ffccd3;
+    --color-rose-300: #ffa2ae;
+    --color-rose-50: #fff1f2;
+    --color-rose-700: #c20039;
+    --color-sky-100: #dff2fe;
+    --color-sky-200: #b8e6fe;
+    --color-sky-300: #77d4ff;
+    --color-sky-700: #0069a4;
+    --color-sky-800: #005986;
+    --color-slate-200: #e2e8f0;
+    --color-slate-300: #cad5e2;
+    --color-slate-700: #314158;
+    --color-yellow-300: #ffe02a;
+    --color-yellow-700: #a36100;
+  }
+}

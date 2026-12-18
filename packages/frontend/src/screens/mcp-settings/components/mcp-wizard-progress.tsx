@@ -10,7 +10,7 @@ export function McpWizardProgress() {
         {MCP_WIZARD_STEPS.map((step) => (
           <button
             className={`relative h-1.5 rounded-full transition-colors duration-200 before:absolute before:-inset-y-2 before:inset-x-0 ${
-              step <= store.step ? "bg-button" : "bg-[#767680]/30"
+              step <= store.step ? "bg-button" : "bg-[#7676804d]"
             }`}
             key={step}
             onClick={() => store.goToStep(step)}

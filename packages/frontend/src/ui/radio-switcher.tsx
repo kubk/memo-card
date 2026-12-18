@@ -16,7 +16,7 @@ export function RadioSwitcher(props: Props) {
       }}
       className={cn(
         "inline-flex items-center rounded-[2.375rem] px-2 h-6.5 w-10 cursor-pointer relative whitespace-nowrap transition-colors duration-200 mb-0",
-        "bg-[#767680]/30",
+        "bg-[#7676804d]",
         isOn && "bg-success",
       )}
     >

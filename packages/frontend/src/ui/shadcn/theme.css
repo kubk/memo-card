@@ -37,6 +37,12 @@
   --ring: hsl(204 100% 59%);
 }
 
+/* Not inline: with a literal value Tailwind turns /NN into oklab, which Chrome before 111 cannot parse, while a variable gets a hex fallback */
+@theme {
+  --color-danger: #fc2025;
+  --color-heatmap: #25ab3a;
+}
+
 @theme inline {
   --font-sans:
     "Twemoji Country Flags", -apple-system, Inter, system-ui, Avenir, Helvetica,
@@ -53,16 +59,10 @@
   --color-secondary-bg: var(--tg-theme-secondary-bg-color);
   --color-disabled: var(--memo-text-color-disabled);
   --color-success: #2ecb47;
-  --color-danger: #fc2025;
   --color-review-repeat: var(--memo-color-review-repeat);
   --color-review-new: var(--memo-color-review-new);
-  --color-heatmap: oklch(0.65 0.19 145);
   --color-danger-darkened: #e60308;
   --color-orange: #ff9f0a;
-  --color-orange-100: oklch(0.954 0.038 75.164);
-  --color-orange-700: oklch(0.553 0.195 38.402);
-  --color-slate-100: oklch(0.968 0.007 247.896);
-  --color-slate-700: oklch(0.372 0.044 257.287);
   --color-separator-dark: rgb(33 48 64);
   --color-divider: rgba(0, 0, 0, 0.05);
   --color-icon-pink: #c72ab9;

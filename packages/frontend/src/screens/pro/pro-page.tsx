@@ -272,7 +272,7 @@ function ChatConversation() {
             className={`h-1.5 rounded-full transition-all ${
               index === selectedIndex
                 ? "w-5 bg-button"
-                : "w-1.5 bg-[#52615c]/25"
+                : "w-1.5 bg-[#52615c40]"
             }`}
             key={item.promptKey}
             onClick={() => selectSlide(index)}
@@ -396,7 +396,7 @@ function PhoneFrame({
             title="ChatGPT"
             type="button"
           >
-            <ChatGptIcon className="size-9 brightness-0" />
+            <ChatGptIcon className="size-9" />
           </button>
           <div className="flex h-11 items-center gap-1 rounded-full bg-white px-2 shadow-[0_0.625rem_1.75rem_rgba(0,0,0,0.12)]">
             <button
@@ -503,7 +503,7 @@ function ChatGptActions() {
 
 function ChatGptIcon({ className }: { className: string }) {
   return (
-    <img alt="" className={className} src="/img/pro/openai-blossom-white.svg" />
+    <img alt="" className={className} src="/img/pro/openai-blossom-black.svg" />
   );
 }
 

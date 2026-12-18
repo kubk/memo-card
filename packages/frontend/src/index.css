@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./ui/shadcn/theme.css";
+@import "./ui/oklch-fallback.css";
 @import "./ui/safe-area.css";
 
 /* The playground has its own stylesheet, so its classes stay out of the app's */
@@ -140,5 +141,33 @@
   [dir="rtl"] {
     direction: rtl;
     text-align: right;
+  }
+}
+
+/* Chrome before 111 has no color-mix, so Tailwind falls back to the solid button colour and hides text-button labels.
+   The colours are --tg-theme-button-color from ui/theme.tsx with the alpha applied */
+@supports not (color: color-mix(in lab, red, red)) {
+  .bg-button\/20 {
+    background-color: #2481cc33;
+  }
+
+  .bg-button\/40 {
+    background-color: #2481cc66;
+  }
+
+  .text-button\/20 {
+    color: #2481cc33;
+  }
+
+  .dark .bg-button\/20 {
+    background-color: #2ea6ff33;
+  }
+
+  .dark .bg-button\/40 {
+    background-color: #2ea6ff66;
+  }
+
+  .dark .text-button\/20 {
+    color: #2ea6ff33;
   }
 }
