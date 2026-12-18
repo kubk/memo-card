@@ -2,10 +2,14 @@ import { type ButtonHTMLAttributes, type ReactNode } from "preact/compat";
 import { reset } from "./reset.ts";
 import { cn } from "./cn.ts";
 
-type ButtonVariant = "main" | "outline" | "danger";
+type ButtonVariant = "main" | "mainButton" | "outline" | "danger";
 
+// Only primary buttons are pills, like Telegram's main button; the rest keep 12px corners
 const variantClassNames: Record<ButtonVariant, string> = {
-  main: "bg-button text-button-text focus:shadow-button-focus active:bg-button-darkened",
+  main: "rounded-full bg-button text-button-text focus:shadow-button-focus active:bg-button-darkened",
+  // Telegram's own main button blue, which differs from the theme's button color
+  mainButton:
+    "rounded-full bg-main-button text-white focus:shadow-button-focus active:bg-main-button-darkened",
   outline: "bg-button/20 text-button focus:shadow-button-focus",
   danger:
     "bg-danger text-button-text focus:shadow-danger-focus active:bg-danger-darkened",

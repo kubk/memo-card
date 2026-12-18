@@ -684,6 +684,9 @@ function ButtonPlayground() {
           <Button disabled={disabled} large={large} variant="main">
             Main
           </Button>
+          <Button disabled={disabled} large={large} variant="mainButton">
+            Main button
+          </Button>
           <Button disabled={disabled} large={large} variant="outline">
             Outline
           </Button>

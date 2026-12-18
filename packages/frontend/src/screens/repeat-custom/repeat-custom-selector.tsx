@@ -160,7 +160,12 @@ export function RepeatCustomSelector({ onClick, store }: Props) {
         <>
           {platform instanceof TelegramPlatform && <div className="h-16" />}
           <div className="fixed bottom-safe-control inset-x-0 z-main-button mx-auto box-border w-full max-w-2xl px-4 md:px-0">
-            <Button large className="shadow-lg" onClick={onClick}>
+            <Button
+              large
+              variant="mainButton"
+              className="shadow-lg"
+              onClick={onClick}
+            >
               {t("review_cards_label", {
                 count: store.customCardsToReviewCount,
               })}

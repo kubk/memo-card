@@ -62,6 +62,8 @@
   --color-review-repeat: var(--memo-color-review-repeat);
   --color-review-new: var(--memo-color-review-new);
   --color-danger-darkened: #e60308;
+  --color-main-button: var(--memo-main-button);
+  --color-main-button-darkened: var(--memo-main-button-darkened);
   --color-orange: #ff9f0a;
   --color-separator-dark: rgb(33 48 64);
   --color-divider: rgba(0, 0, 0, 0.05);

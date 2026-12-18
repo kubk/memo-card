@@ -6,6 +6,9 @@ export const cssVariablesLight = {
   "--tg-theme-button-color": "#2481cc",
   "--memo-action-tile-active": "#5f687317",
   "--memo-button-color-darkened": "#1c66a1",
+  // Telegram's main button, measured from its iOS screenshots; pressed is 20% darker
+  "--memo-main-button": "#0088fe",
+  "--memo-main-button-darkened": "#006dcb",
   "--memo-color-review-repeat": "#f59e0b",
   "--memo-color-review-new": "#22c55e",
   "--tg-theme-bg-color": "#ffffff",
@@ -21,6 +24,8 @@ export const cssVariablesDark = {
   "--tg-theme-button-color": "#2ea6ff",
   "--memo-action-tile-active": "#2ea6ff33",
   "--memo-button-color-darkened": "#0090fa",
+  "--memo-main-button": "#3f88f7",
+  "--memo-main-button-darkened": "#326dc6",
   "--memo-color-review-repeat": "#fde047",
   "--memo-color-review-new": "#86efac",
   "--tg-theme-bg-color": "#18222d",

@@ -32,6 +32,7 @@ export function BrowserMainButton() {
     >
       <Button
         large
+        variant="mainButton"
         className="shadow-lg"
         disabled={platform.isMainButtonLoading.value}
         onClick={mainButtonInfo.onClick}
