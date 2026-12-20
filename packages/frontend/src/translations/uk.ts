@@ -144,7 +144,6 @@ export const uk = {
   payment_cancel_subscription_confirm:
     "Скасувати підписку? Доступ залишиться до кінця оплаченого періоду",
   payment_cancel_subscription_error: "Не вдалося скасувати підписку",
-  payment_description: "Розблокуйте більше можливостей",
   payment_title: "Оплата",
   payment_choose_duration: "Тривалість",
   payment_method_usd: "Банківська картка",

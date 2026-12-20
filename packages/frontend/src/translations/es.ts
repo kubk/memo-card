@@ -139,7 +139,6 @@ export const es = {
   payment_cancel_subscription_confirm:
     "¿Cancelar la suscripción? Mantendrás el acceso hasta que termine el período pagado",
   payment_cancel_subscription_error: "No se pudo cancelar la suscripción",
-  payment_description: "Desbloquea más funciones",
   payment_title: "Pago",
   payment_choose_duration: "Elige la duración",
   payment_method_usd: "Tarjeta de crédito",

@@ -255,7 +255,6 @@ export const ar = {
   html_row: "صف",
   settings_contact_support: "الدعم في تيليجرام",
   settings_support_hint: "إذا كان لديك أي مشاكل أو أسئلة أو اقتراحات",
-  payment_description: "افتح المزيد من الميزات",
   payment_title: "الدفع",
   payment_choose_duration: "المدة",
   payment_choose_subscription: "الاشتراك",

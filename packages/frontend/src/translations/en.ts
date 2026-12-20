@@ -241,7 +241,6 @@ export const en = {
   html_row: "Row",
   settings_contact_support: "Telegram support",
   settings_support_hint: "If you have any issues, questions or suggestions",
-  payment_description: "Unlock more features ",
   payment_title: "Payment",
   payment_choose_duration: "Duration",
   payment_choose_subscription: "Subscription",

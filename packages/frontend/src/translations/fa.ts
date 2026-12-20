@@ -251,7 +251,6 @@ export const fa = {
   share_link_copied: "لینک در کلیپ‌بورد کپی شد",
   settings_contact_support: "پشتیبانی تلگرام",
   settings_support_hint: "اگر مشکل، سؤال یا پیشنهادی دارید",
-  payment_description: "دسترسی به امکانات بیشتر",
   payment_title: "پرداخت",
   payment_choose_duration: "مدت",
   payment_choose_subscription: "اشتراک",

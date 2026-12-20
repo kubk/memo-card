@@ -128,7 +128,6 @@ export const ptBr = {
     "Tem certeza de que deseja ocultar este cartão para sempre? Você nunca mais o verá",
   next: "Próximo",
   payment_tos_and_pp_agree: "Ao comprar, você concorda com os ",
-  payment_description: "Desbloqueie mais recursos",
   payment_title: "Pagamento",
   payment_paid_until: "Pago até",
   payment_until_date: "Até [date]",

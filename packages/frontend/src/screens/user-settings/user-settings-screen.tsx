@@ -75,7 +75,7 @@ export function UserSettingsScreen() {
               {t("payment_paid_until")}: {userStore.paidUntil}
             </span>
           ) : (
-            t("payment_description")
+            t("proTitle")
           )
         }
       >
