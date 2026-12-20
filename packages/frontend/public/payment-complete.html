@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>MemoCard</title>
+    <link rel="icon" href="/favicon.png" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #ffffff;
+        --secondary-bg: #efeff3;
+        --text: #000000;
+        --hint: #999999;
+        --success: #31b545;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #18222d;
+          --secondary-bg: #131415;
+          --text: #ffffff;
+          --hint: #b1c3d5;
+          --success: #4cd964;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--secondary-bg);
+        color: var(--text);
+        font:
+          16px/1.5 -apple-system,
+          Inter,
+          system-ui,
+          Avenir,
+          Helvetica,
+          Arial,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        padding: 24px 16px;
+      }
+
+      main {
+        width: 100%;
+        max-width: 430px;
+        background: var(--bg);
+        border-radius: 20px;
+        padding: 32px 24px;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.05);
+        text-align: center;
+        overflow-wrap: anywhere;
+      }
+
+      .check {
+        display: block;
+        margin: 0 auto 20px;
+        color: var(--success);
+      }
+
+      h1 {
+        font-size: 26px;
+        line-height: 1.25;
+        margin: 0 0 12px;
+      }
+
+      p {
+        margin: 0 0 16px;
+      }
+
+      .hint {
+        color: var(--hint);
+        font-size: 14px;
+        margin: 0;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 28px;
+        color: var(--hint);
+        font-size: 14px;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <svg
+        class="check"
+        width="64"
+        height="64"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="10" />
+        <path d="m8 12 2.5 2.5L16 9" />
+      </svg>
+      <h1 data-text="title">Payment complete</h1>
+      <p data-text="message">
+        We sent you a message in Telegram, open it to connect ChatGPT
+      </p>
+      <p class="hint" data-text="hint">You can close this page</p>
+      <div class="brand">
+        <img src="/img/logo.png" width="24" height="24" alt="" />
+        <span dir="ltr">MemoCard</span>
+      </div>
+    </main>
+    <script>
+      const texts = {
+        en: {
+          title: "Payment complete",
+          message:
+            "We sent you a message in Telegram, open it to connect ChatGPT",
+          hint: "You can close this page",
+        },
+        ru: {
+          title: "Оплата прошла",
+          message:
+            "Мы отправили вам сообщение в Telegram, откройте его, чтобы подключить ChatGPT",
+          hint: "Эту страницу можно закрыть",
+        },
+        es: {
+          title: "Pago completado",
+          message:
+            "Te enviamos un mensaje en Telegram, ábrelo para conectar ChatGPT",
+          hint: "Puedes cerrar esta página",
+        },
+        "pt-br": {
+          title: "Pagamento concluído",
+          message:
+            "Enviamos uma mensagem no Telegram, abra-a para conectar o ChatGPT",
+          hint: "Você pode fechar esta página",
+        },
+        uk: {
+          title: "Оплату виконано",
+          message:
+            "Ми надіслали вам повідомлення в Telegram, відкрийте його, щоб підключити ChatGPT",
+          hint: "Цю сторінку можна закрити",
+        },
+        ar: {
+          title: "تم الدفع",
+          message: "أرسلنا إليك رسالة في Telegram، افتحها لربط ChatGPT",
+          hint: "يمكنك إغلاق هذه الصفحة",
+        },
+        fa: {
+          title: "پرداخت انجام شد",
+          message:
+            "پیامی در Telegram برایتان فرستادیم، آن را باز کنید تا ChatGPT را وصل کنید",
+          hint: "می‌توانید این صفحه را ببندید",
+        },
+      };
+
+      // Same matching as matchLanguage in packages/api/src/shared/language/language-shared.ts
+      const matchLanguage = (language) => {
+        const normalized = (language || "")
+          .trim()
+          .toLowerCase()
+          .replaceAll("_", "-");
+        if (texts[normalized]) return normalized;
+        const base = normalized.split("-")[0];
+        if (base === "pt") return "pt-br";
+        return texts[base] ? base : null;
+      };
+
+      const language =
+        [
+          new URLSearchParams(location.search).get("lang"),
+          ...navigator.languages,
+        ]
+          .map(matchLanguage)
+          .find(Boolean) || "en";
+
+      document.documentElement.lang = language;
+      document.documentElement.dir =
+        language === "ar" || language === "fa" ? "rtl" : "ltr";
+      for (const element of document.querySelectorAll("[data-text]")) {
+        element.textContent = texts[language][element.dataset.text];
+      }
+      document.title = `${texts[language].title} · MemoCard`;
+    </script>
+  </body>
+</html>
