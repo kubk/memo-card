@@ -6,6 +6,7 @@ import { ChatGptScreen } from "../src/screens/mcp-settings/chat-gpt-screen.tsx";
 import { ChatGptStore } from "../src/screens/mcp-settings/store/chat-gpt-store.ts";
 import { ProPage } from "../src/screens/pro/pro-page.tsx";
 import { BrowserMainButton } from "../src/screens/shared/browser-platform/browser-main-button.tsx";
+import { Toasts } from "../src/screens/shared/snackbar/toasts.tsx";
 import { Tabs, TabsList, TabsTrigger } from "../src/ui/shadcn/tabs.tsx";
 import { PropGroup, RadioProp } from "./ui/prop-controls.tsx";
 import { PropsPanel } from "./ui/props-panel.tsx";
@@ -150,6 +151,7 @@ export function ProPagePlayground() {
         />
       )}
       <BrowserMainButton />
+      <Toasts />
       <PropsPanel>
         <PropGroup label="State">
           <RadioProp

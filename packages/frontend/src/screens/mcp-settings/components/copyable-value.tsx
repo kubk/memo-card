@@ -2,6 +2,8 @@ import { CheckIcon } from "lucide-react";
 import { useEffect, useState } from "preact/compat";
 import { copyToClipboard } from "../../../lib/copy-to-clipboard/copy-to-clipboard.ts";
 import { platform } from "../../../lib/platform/platform.ts";
+import { t } from "../../../translations/t.ts";
+import { notifySuccess } from "../../shared/snackbar/snackbar.tsx";
 
 export function CopyableValue({
   className,
@@ -35,6 +37,7 @@ export function CopyableValue({
       onClick={async () => {
         await copyToClipboard(value);
         platform.haptic("success");
+        notifySuccess(t("copied"));
         setCopyVersion((version) => version + 1);
       }}
     >
