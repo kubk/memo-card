@@ -10,10 +10,11 @@ type Props = {
   title?: string;
   subtitle?: ReactNode;
   headerRight?: ReactNode;
+  centered?: boolean;
 };
 
 export function Screen(props: Props) {
-  const { children, title, subtitle, headerRight } = props;
+  const { children, title, subtitle, headerRight, centered } = props;
 
   const isTelegram = platform instanceof TelegramPlatform;
   const isTelegramMobile = isTelegram && platform.isMobile;
@@ -22,8 +23,20 @@ export function Screen(props: Props) {
     <div
       className={cn(
         "flex flex-col gap-2 relative",
-        platform instanceof BrowserPlatform ? "mb-20" : "mb-4",
-        isTelegram && "pb-1",
+        // Padding rather than margin keeps a full-height screen from overflowing its scroll container
+        centered
+          ? cn(
+              "box-border min-h-full",
+              platform instanceof BrowserPlatform
+                ? "pb-20"
+                : isTelegram
+                  ? "pb-5"
+                  : "pb-4",
+            )
+          : cn(
+              platform instanceof BrowserPlatform ? "mb-20" : "mb-4",
+              isTelegram && "pb-1",
+            ),
       )}
     >
       <div
@@ -52,7 +65,13 @@ export function Screen(props: Props) {
         ) : null}
         {subtitle}
       </div>
-      <div className={cn("flex flex-col gap-2", !isTelegram && "py-1")}>
+      <div
+        className={cn(
+          "flex flex-col gap-2",
+          !isTelegram && "py-1",
+          centered && "flex-1 justify-center",
+        )}
+      >
         {children}
       </div>
     </div>

@@ -44,7 +44,7 @@ export function ChatGptScreen({ store }: { store: ChatGptStore }) {
   }
 
   return (
-    <Screen>
+    <Screen centered>
       {store.isConnected ? (
         <>
           <FeatureHeader
