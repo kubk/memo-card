@@ -45,36 +45,34 @@ export function ChatGptScreen({ store }: { store: ChatGptStore }) {
 
   return (
     <Screen>
-      <div className="flex min-h-[calc(var(--app-viewport-height)_-_7.5rem)] flex-col justify-center">
-        {store.isConnected ? (
-          <>
-            <FeatureHeader
-              icon={
-                <CheckIcon className="size-14 text-success" strokeWidth={1.6} />
-              }
-              title={t("configuredTitle")}
-              description={t("tryAgentTitle")}
-            />
-            <div className="flex flex-col gap-2">
-              <CopyableValue value={t("decksCountPrompt")} />
-              <CopyableValue value={t("createCardsPrompt")} />
-            </div>
-            {store.isSubscriptionVisible && (
-              <div className="mt-4">
-                <ChatGptSubscription store={store} />
-              </div>
-            )}
-          </>
-        ) : (
+      {store.isConnected ? (
+        <>
           <FeatureHeader
             icon={
-              <BotIcon className="size-14 text-tile-violet" strokeWidth={1.6} />
+              <CheckIcon className="size-14 text-success" strokeWidth={1.6} />
             }
-            title={t("introTitle")}
-            description={t("introDescription")}
+            title={t("configuredTitle")}
+            description={t("tryAgentTitle")}
           />
-        )}
-      </div>
+          <div className="flex flex-col gap-2">
+            <CopyableValue value={t("decksCountPrompt")} />
+            <CopyableValue value={t("createCardsPrompt")} />
+          </div>
+          {store.isSubscriptionVisible && (
+            <div className="mt-4">
+              <ChatGptSubscription store={store} />
+            </div>
+          )}
+        </>
+      ) : (
+        <FeatureHeader
+          icon={
+            <BotIcon className="size-14 text-tile-violet" strokeWidth={1.6} />
+          }
+          title={t("introTitle")}
+          description={t("introDescription")}
+        />
+      )}
     </Screen>
   );
 }
