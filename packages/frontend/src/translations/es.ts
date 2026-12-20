@@ -463,7 +463,7 @@ export const es = {
   proOrganizeDetail: "Todas las tarjetas conservaron su historial de repaso",
   introTitle: "Conecta ChatGPT a Memo Card",
   introDescription:
-    "ChatGPT creará mazos, añadirá ejemplos y corregirá tus tarjetas. Añade Memo Card allí e inicia sesión con Telegram",
+    "ChatGPT creará mazos, añadirá ejemplos y corregirá tus tarjetas. Añade el plugin de MemoCard e inicia sesión con Telegram",
   openChatGpt: "Abrir ChatGPT",
   tryAgentTitle: "Pregúntale a ChatGPT",
   decksCountPrompt: "¿Cuántos mazos tengo en Memo Card?",

@@ -473,7 +473,7 @@ export const uk = {
   proOrganizeDetail: "Історію повторень усіх карток збережено",
   introTitle: "Підключіть ChatGPT до Memo Card",
   introDescription:
-    "ChatGPT створюватиме колоди, додаватиме приклади й виправлятиме картки. Додайте там Memo Card і увійдіть через Telegram",
+    "ChatGPT створюватиме колоди, додаватиме приклади й виправлятиме картки. Додайте плагін MemoCard і увійдіть через Telegram",
   openChatGpt: "Відкрити ChatGPT",
   tryAgentTitle: "Запитайте ChatGPT",
   decksCountPrompt: "Скільки в мене колод у Memo Card?",

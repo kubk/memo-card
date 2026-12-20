@@ -459,7 +459,7 @@ export const ar = {
   proOrganizeDetail: "احتفظت كل بطاقة بسجل مراجعتها",
   introTitle: "اربط ChatGPT بـ Memo Card",
   introDescription:
-    "سينشئ ChatGPT المجموعات ويضيف الأمثلة ويصحح بطاقاتك. أضف Memo Card هناك وسجّل الدخول عبر تيليجرام",
+    "سينشئ ChatGPT المجموعات ويضيف الأمثلة ويصحح بطاقاتك. أضف إضافة MemoCard وسجّل الدخول عبر تيليجرام",
   openChatGpt: "افتح ChatGPT",
   tryAgentTitle: "اسأل ChatGPT",
   decksCountPrompt: "كم عدد مجموعاتي في Memo Card؟",

@@ -460,7 +460,7 @@ export const ptBr = {
   proOrganizeDetail: "Todos os cartões mantiveram o histórico de revisão",
   introTitle: "Conecte o ChatGPT ao Memo Card",
   introDescription:
-    "O ChatGPT vai criar baralhos, adicionar exemplos e corrigir seus cartões. Adicione o Memo Card lá e entre com o Telegram",
+    "O ChatGPT vai criar baralhos, adicionar exemplos e corrigir seus cartões. Adicione o plugin MemoCard e entre com o Telegram",
   openChatGpt: "Abrir o ChatGPT",
   tryAgentTitle: "Pergunte ao ChatGPT",
   decksCountPrompt: "Quantos baralhos tenho no Memo Card?",

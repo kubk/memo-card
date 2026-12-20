@@ -453,7 +453,7 @@ export const fa = {
   proOrganizeDetail: "سابقهٔ مرور همهٔ کارت‌ها حفظ شد",
   introTitle: "ChatGPT را به Memo Card متصل کنید",
   introDescription:
-    "ChatGPT دسته می\u200cسازد، مثال اضافه می\u200cکند و کارت\u200cهایتان را اصلاح می\u200cکند. Memo Card را آنجا اضافه کنید و با تلگرام وارد شوید",
+    "ChatGPT دسته می\u200cسازد، مثال اضافه می\u200cکند و کارت\u200cهایتان را اصلاح می\u200cکند. افزونهٔ MemoCard را اضافه کنید و با تلگرام وارد شوید",
   openChatGpt: "باز کردن ChatGPT",
   tryAgentTitle: "از ChatGPT بپرسید",
   decksCountPrompt: "چند دسته در Memo Card دارم؟",

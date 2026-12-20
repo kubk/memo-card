@@ -446,7 +446,7 @@ export const en = {
   proOrganizeDetail: "Every card kept its review history",
   introTitle: "Connect ChatGPT to Memo Card",
   introDescription:
-    "ChatGPT will create decks, add examples and fix your cards. Add Memo Card there and sign in with Telegram",
+    "ChatGPT will create decks, add examples and fix your cards. Add the MemoCard plugin and sign in with Telegram",
   openChatGpt: "Open ChatGPT",
   tryAgentTitle: "Ask ChatGPT",
   decksCountPrompt: "How many decks do I have in Memo Card?",
