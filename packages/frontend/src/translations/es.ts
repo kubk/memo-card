@@ -461,12 +461,12 @@ export const es = {
   proOrganizePrompt: "Organiza mis mazos de idiomas en carpetas",
   proOrganizeResponse: "Listo — los organicé en 3 carpetas",
   proOrganizeDetail: "Todas las tarjetas conservaron su historial de repaso",
-  introTitle: "Conecta ChatGPT a Memo Card",
+  introTitle: "Conecta ChatGPT a MemoCard",
   introDescription:
     "ChatGPT creará mazos, añadirá ejemplos y corregirá tus tarjetas. Añade el plugin de MemoCard e inicia sesión con Telegram",
   openChatGpt: "Abrir ChatGPT",
   tryAgentTitle: "Pregúntale a ChatGPT",
-  decksCountPrompt: "¿Cuántos mazos tengo en Memo Card?",
-  createCardsPrompt: "Generar 10 tarjetas con capitales del mundo en Memo Card",
+  decksCountPrompt: "¿Cuántos mazos tengo en MemoCard?",
+  createCardsPrompt: "Generar 10 tarjetas con capitales del mundo en MemoCard",
   configuredTitle: "ChatGPT está conectado",
 } as const;

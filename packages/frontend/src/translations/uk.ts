@@ -471,12 +471,12 @@ export const uk = {
   proOrganizePrompt: "Розклади мої мовні колоди за папками",
   proOrganizeResponse: "Готово — розподілено за 3 папками",
   proOrganizeDetail: "Історію повторень усіх карток збережено",
-  introTitle: "Підключіть ChatGPT до Memo Card",
+  introTitle: "Підключіть ChatGPT до MemoCard",
   introDescription:
     "ChatGPT створюватиме колоди, додаватиме приклади й виправлятиме картки. Додайте плагін MemoCard і увійдіть через Telegram",
   openChatGpt: "Відкрити ChatGPT",
   tryAgentTitle: "Запитайте ChatGPT",
-  decksCountPrompt: "Скільки в мене колод у Memo Card?",
-  createCardsPrompt: "Згенеруй у Memo Card 10 карток зі столицями світу",
+  decksCountPrompt: "Скільки в мене колод у MemoCard?",
+  createCardsPrompt: "Згенеруй у MemoCard 10 карток зі столицями світу",
   configuredTitle: "ChatGPT підключено",
 } as const;

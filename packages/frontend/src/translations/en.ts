@@ -444,14 +444,14 @@ export const en = {
   proOrganizePrompt: "Organize my language decks into folders",
   proOrganizeResponse: "Done — I organized them into 3 folders",
   proOrganizeDetail: "Every card kept its review history",
-  introTitle: "Connect ChatGPT to Memo Card",
+  introTitle: "Connect ChatGPT to MemoCard",
   introDescription:
     "ChatGPT will create decks, add examples and fix your cards. Add the MemoCard plugin and sign in with Telegram",
   openChatGpt: "Open ChatGPT",
   tryAgentTitle: "Ask ChatGPT",
-  decksCountPrompt: "How many decks do I have in Memo Card?",
+  decksCountPrompt: "How many decks do I have in MemoCard?",
   createCardsPrompt:
-    "Generate 10 cards with capitals of the world in Memo Card",
+    "Generate 10 cards with capitals of the world in MemoCard",
   configuredTitle: "ChatGPT is connected",
 } as const;
 

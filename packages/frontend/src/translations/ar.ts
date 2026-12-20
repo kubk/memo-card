@@ -457,12 +457,12 @@ export const ar = {
   proOrganizePrompt: "نظّم مجموعات اللغات في مجلدات",
   proOrganizeResponse: "تم — نظّمتها في 3 مجلدات",
   proOrganizeDetail: "احتفظت كل بطاقة بسجل مراجعتها",
-  introTitle: "اربط ChatGPT بـ Memo Card",
+  introTitle: "اربط ChatGPT بـ MemoCard",
   introDescription:
     "سينشئ ChatGPT المجموعات ويضيف الأمثلة ويصحح بطاقاتك. أضف إضافة MemoCard وسجّل الدخول عبر تيليجرام",
   openChatGpt: "افتح ChatGPT",
   tryAgentTitle: "اسأل ChatGPT",
-  decksCountPrompt: "كم عدد مجموعاتي في Memo Card؟",
-  createCardsPrompt: "إنشاء 10 بطاقات بعواصم العالم في Memo Card",
+  decksCountPrompt: "كم عدد مجموعاتي في MemoCard؟",
+  createCardsPrompt: "إنشاء 10 بطاقات بعواصم العالم في MemoCard",
   configuredTitle: "ChatGPT متصل",
 } as const;

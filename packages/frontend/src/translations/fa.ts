@@ -451,12 +451,12 @@ export const fa = {
   proOrganizePrompt: "دسته‌های زبانم را در پوشه‌ها مرتب کن",
   proOrganizeResponse: "انجام شد — آن‌ها را در ۳ پوشه مرتب کردم",
   proOrganizeDetail: "سابقهٔ مرور همهٔ کارت‌ها حفظ شد",
-  introTitle: "ChatGPT را به Memo Card متصل کنید",
+  introTitle: "ChatGPT را به MemoCard متصل کنید",
   introDescription:
     "ChatGPT دسته می\u200cسازد، مثال اضافه می\u200cکند و کارت\u200cهایتان را اصلاح می\u200cکند. افزونهٔ MemoCard را اضافه کنید و با تلگرام وارد شوید",
   openChatGpt: "باز کردن ChatGPT",
   tryAgentTitle: "از ChatGPT بپرسید",
-  decksCountPrompt: "چند دسته در Memo Card دارم؟",
-  createCardsPrompt: "ساخت 10 کارت با پایتخت‌های جهان در Memo Card",
+  decksCountPrompt: "چند دسته در MemoCard دارم؟",
+  createCardsPrompt: "ساخت 10 کارت با پایتخت‌های جهان در MemoCard",
   configuredTitle: "ChatGPT متصل است",
 } as const;

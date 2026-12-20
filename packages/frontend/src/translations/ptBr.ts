@@ -458,12 +458,12 @@ export const ptBr = {
   proOrganizePrompt: "Organize meus baralhos de idiomas em pastas",
   proOrganizeResponse: "Pronto — organizei tudo em 3 pastas",
   proOrganizeDetail: "Todos os cartões mantiveram o histórico de revisão",
-  introTitle: "Conecte o ChatGPT ao Memo Card",
+  introTitle: "Conecte o ChatGPT ao MemoCard",
   introDescription:
     "O ChatGPT vai criar baralhos, adicionar exemplos e corrigir seus cartões. Adicione o plugin MemoCard e entre com o Telegram",
   openChatGpt: "Abrir o ChatGPT",
   tryAgentTitle: "Pergunte ao ChatGPT",
-  decksCountPrompt: "Quantos baralhos tenho no Memo Card?",
-  createCardsPrompt: "Gerar 10 cartões com capitais do mundo no Memo Card",
+  decksCountPrompt: "Quantos baralhos tenho no MemoCard?",
+  createCardsPrompt: "Gerar 10 cartões com capitais do mundo no MemoCard",
   configuredTitle: "O ChatGPT está conectado",
 } as const;
