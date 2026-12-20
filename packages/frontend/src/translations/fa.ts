@@ -454,23 +454,10 @@ export const fa = {
   proOrganizeDetail: "سابقهٔ مرور همهٔ کارت‌ها حفظ شد",
   introTitle: "ChatGPT را به Memo Card متصل کنید",
   introDescription:
-    "ChatGPT می‌تواند کارت‌ها را در MemoCard ایجاد و به‌روزرسانی کند",
-  startButton: "شروع",
-  openChatGptTitle: "ChatGPT را باز کنید",
-  addedButton: "اضافه شد",
+    "ChatGPT دسته می\u200cسازد، مثال اضافه می\u200cکند و کارت\u200cهایتان را اصلاح می\u200cکند. Memo Card را آنجا اضافه کنید و با تلگرام وارد شوید",
+  openChatGpt: "باز کردن ChatGPT",
   tryAgentTitle: "از ChatGPT بپرسید",
   decksCountPrompt: "چند دسته در Memo Card دارم؟",
-  createCardsPrompt: "ساخت 10 کارت با پایتخت‌های جهان",
-  createLanguageCardsPrompt:
-    "ساخت 6 کارت با کلمات فارسی و فرانسوی مرتبط با میوه‌ها",
-  doneButton: "انجام شد",
+  createCardsPrompt: "ساخت 10 کارت با پایتخت‌های جهان در Memo Card",
   configuredTitle: "ChatGPT متصل است",
-  instruction:
-    "در مرورگر [link:افزونه‌های ChatGPT] را باز کنید، روی «افزودن» و سپس «ایجاد برنامهٔ MCP» بزنید و وارد کنید:",
-  nameLabel: "نام",
-  descriptionValue: "مدیریت پوشه‌ها، دسته‌ها و کارت‌های Memo Card",
-  serverUrlLabel: "نشانی URL سرور",
-  authenticationLabel: "احراز هویت",
-  authenticationInstruction: "«بدون احراز هویت» را انتخاب کنید",
-  guideLink: "راهنما",
 } as const;

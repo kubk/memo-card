@@ -463,23 +463,11 @@ export const es = {
   proOrganizeResponse: "Listo — los organicé en 3 carpetas",
   proOrganizeDetail: "Todas las tarjetas conservaron su historial de repaso",
   introTitle: "Conecta ChatGPT a Memo Card",
-  introDescription: "ChatGPT podrá crear y actualizar tarjetas en MemoCard",
-  startButton: "Empezar",
-  openChatGptTitle: "Abre ChatGPT",
-  addedButton: "Añadido",
+  introDescription:
+    "ChatGPT creará mazos, añadirá ejemplos y corregirá tus tarjetas. Añade Memo Card allí e inicia sesión con Telegram",
+  openChatGpt: "Abrir ChatGPT",
   tryAgentTitle: "Pregúntale a ChatGPT",
   decksCountPrompt: "¿Cuántos mazos tengo en Memo Card?",
-  createCardsPrompt: "Generar 10 tarjetas con capitales del mundo",
-  createLanguageCardsPrompt:
-    "Genera 6 tarjetas con palabras en español y francés relacionadas con frutas",
-  doneButton: "Listo",
+  createCardsPrompt: "Generar 10 tarjetas con capitales del mundo en Memo Card",
   configuredTitle: "ChatGPT está conectado",
-  instruction:
-    "Abre [link:los plugins de ChatGPT] en el navegador, pulsa «Añadir» y luego «Crear aplicación MCP» e introduce:",
-  nameLabel: "Nombre",
-  descriptionValue: "Gestión de carpetas, mazos y tarjetas de Memo Card",
-  serverUrlLabel: "URL del servidor",
-  authenticationLabel: "Autenticación",
-  authenticationInstruction: "Selecciona «Sin autenticación»",
-  guideLink: "Guía",
 } as const;

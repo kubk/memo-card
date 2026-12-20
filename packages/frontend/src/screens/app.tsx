@@ -26,7 +26,8 @@ import {
 } from "./user-statistics/user-statistics-screen.tsx";
 import { UserSettingsStoreProvider } from "./user-settings/store/user-settings-store-context.tsx";
 import { UserSettingsScreen } from "./user-settings/user-settings-screen.tsx";
-import { McpSettingsWizard } from "./mcp-settings/mcp-settings-wizard.tsx";
+import { ChatGptScreen } from "./mcp-settings/chat-gpt-screen.tsx";
+import { ChatGptStore } from "./mcp-settings/store/chat-gpt-store.ts";
 import {
   TeacherStatisticsLazy,
   TeacherStatisticsListLazy,
@@ -56,7 +57,6 @@ import { CopyItemModalContainer } from "./shared/copy-item-modal.tsx";
 import { BottomNavigation } from "../ui/bottom-navigation.tsx";
 import { LeaderboardScreen } from "./leaderboard/leaderboard-screen.tsx";
 import { SharedDeckNotFoundScreen } from "./error-screen/shared-deck-not-found-screen.tsx";
-import { McpWizardStore } from "./mcp-settings/store/mcp-wizard-store.ts";
 
 export function App() {
   useRestoreFullScreenExpand();
@@ -193,7 +193,7 @@ export function App() {
           )}
           {screenStore.screen.type === "mcpSettings" && (
             <SignedIn>
-              <McpSettingsWizardRoute />
+              <ChatGptRoute />
             </SignedIn>
           )}
           {screenStore.screen.type === "deckCatalog" && (
@@ -207,7 +207,7 @@ export function App() {
           {screenStore.screen.type === "plans" && (
             <SignedIn>
               {screenStore.screen.planType === "pro" && userStore.isPaid ? (
-                <McpSettingsWizardRoute />
+                <ChatGptRoute />
               ) : (
                 <PlansScreen />
               )}
@@ -273,7 +273,7 @@ export function App() {
   );
 }
 
-function McpSettingsWizardRoute() {
-  const [store] = useState(() => new McpWizardStore());
-  return <McpSettingsWizard store={store} />;
+function ChatGptRoute() {
+  const [store] = useState(() => new ChatGptStore());
+  return <ChatGptScreen store={store} />;
 }

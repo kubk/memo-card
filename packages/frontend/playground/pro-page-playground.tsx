@@ -2,20 +2,21 @@ import { useState } from "preact/compat";
 import { type RouterOutput } from "api";
 import { makeMutation, makeQuery } from "mobx-query-lite";
 import { formatPaidUntil } from "../src/screens/pro/format-paid-until.tsx";
-import { McpSettingsWizard } from "../src/screens/mcp-settings/mcp-settings-wizard.tsx";
-import { McpWizardStore } from "../src/screens/mcp-settings/store/mcp-wizard-store.ts";
+import { ChatGptScreen } from "../src/screens/mcp-settings/chat-gpt-screen.tsx";
+import { ChatGptStore } from "../src/screens/mcp-settings/store/chat-gpt-store.ts";
 import { ProPage } from "../src/screens/pro/pro-page.tsx";
 import { BrowserMainButton } from "../src/screens/shared/browser-platform/browser-main-button.tsx";
 import { Tabs, TabsList, TabsTrigger } from "../src/ui/shadcn/tabs.tsx";
 import { PropGroup, RadioProp } from "./ui/prop-controls.tsx";
 import { PropsPanel } from "./ui/props-panel.tsx";
 
-const MCP_TOKEN =
-  "mcp_0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+const PLUGIN_URL =
+  "https://chatgpt.com/plugins/plugin_asdk_app_6abcc5247498819197fc962c9543368a";
 
 const PRO_PAGE_STATES = [
   { id: "unpaid", label: "Unpaid" },
   { id: "paid-not-connected", label: "Paid and not connected" },
+  { id: "paid-just-connected", label: "Paid and just connected" },
   { id: "paid-connected", label: "Paid and connected" },
 ] as const;
 
@@ -26,8 +27,9 @@ const BILLING_TYPES = [
 ] as const;
 type BillingType = (typeof BILLING_TYPES)[number]["id"];
 
-let fakeMcpTokenQueryId = 0;
+let fakeQueryId = 0;
 type ActivePlanResponse = RouterOutput["activePlan"];
+type ConnectionsResponse = RouterOutput["mcpOAuth"]["connections"];
 
 function isProPageState(value: string): value is ProPageState {
   return PRO_PAGE_STATES.some((state) => state.id === value);
@@ -37,19 +39,22 @@ function isBillingType(value: string): value is BillingType {
   return BILLING_TYPES.some((type) => type.id === value);
 }
 
-function createFakeMcpWizardStore(
-  state: ProPageState,
-  billingType: BillingType,
-) {
-  const status: "new" | "used" = state === "paid-connected" ? "used" : "new";
-  const tokenQuery = makeQuery(
+function createFakeChatGptStore(state: ProPageState, billingType: BillingType) {
+  const connections: ConnectionsResponse = {
+    pluginUrl: PLUGIN_URL,
+    connections:
+      state === "paid-connected" || state === "paid-just-connected"
+        ? [{ id: "grant", name: "ChatGPT", createdAt: 1797744000 }]
+        : [],
+  };
+  const connectionsQuery = makeQuery<ConnectionsResponse>(
     {
-      key: `playground-mcp-token-${fakeMcpTokenQueryId++}`,
-      query: async () => ({ token: MCP_TOKEN, status }),
+      key: `playground-chatgpt-connections-${fakeQueryId++}`,
+      query: async () => connections,
     },
     { staleTime: Infinity },
   );
-  tokenQuery.setData({ token: MCP_TOKEN, status });
+  connectionsQuery.setData(connections);
 
   let fakePlan: ActivePlanResponse["plan"] =
     state === "unpaid"
@@ -58,13 +63,11 @@ function createFakeMcpWizardStore(
           type: "pro",
           until_date: "2027-03-29T00:00:00.000Z",
           subscription:
-            state === "paid-connected" && billingType === "subscription"
-              ? { willRenew: true }
-              : null,
+            billingType === "subscription" ? { willRenew: true } : null,
         };
   const activePlanQuery = makeQuery<ActivePlanResponse>(
     {
-      key: `playground-active-plan-${fakeMcpTokenQueryId++}`,
+      key: `playground-active-plan-${fakeQueryId++}`,
       query: async () => ({ plan: fakePlan }),
     },
     { staleTime: Infinity },
@@ -84,8 +87,8 @@ function createFakeMcpWizardStore(
     },
   };
 
-  return new McpWizardStore(
-    tokenQuery,
+  const store = new ChatGptStore(
+    connectionsQuery,
     fakeUserStore,
     makeMutation(async () => {
       if (fakePlan?.subscription) {
@@ -95,17 +98,19 @@ function createFakeMcpWizardStore(
       return { plan: fakePlan };
     }),
   );
+  store.isConnectingHere = state === "paid-just-connected";
+  return store;
 }
 
 export function ProPagePlayground() {
   const [preview, setPreview] = useState<{
     state: ProPageState;
     billingType: BillingType;
-    store: McpWizardStore;
+    store: ChatGptStore;
   }>(() => ({
     state: "paid-connected",
     billingType: "subscription",
-    store: createFakeMcpWizardStore("paid-connected", "subscription"),
+    store: createFakeChatGptStore("paid-connected", "subscription"),
   }));
 
   const changeState = (value: string) => {
@@ -116,7 +121,7 @@ export function ProPagePlayground() {
     setPreview({
       state: value,
       billingType: preview.billingType,
-      store: createFakeMcpWizardStore(value, preview.billingType),
+      store: createFakeChatGptStore(value, preview.billingType),
     });
   };
 
@@ -128,7 +133,7 @@ export function ProPagePlayground() {
     setPreview({
       state: preview.state,
       billingType: value,
-      store: createFakeMcpWizardStore(preview.state, value),
+      store: createFakeChatGptStore(preview.state, value),
     });
   };
 
@@ -139,7 +144,7 @@ export function ProPagePlayground() {
           <ProPage />
         </div>
       ) : (
-        <McpSettingsWizard
+        <ChatGptScreen
           key={`${preview.state}-${preview.billingType}`}
           store={preview.store}
         />

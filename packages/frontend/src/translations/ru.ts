@@ -472,23 +472,11 @@ export const ru = {
   proOrganizeResponse: "Готово — распределил их по 3 папкам",
   proOrganizeDetail: "История повторений всех карточек сохранена",
   introTitle: "Подключите ChatGPT к Memo Card",
-  introDescription: "ChatGPT сможет создавать и обновлять карточки в MemoCard",
-  startButton: "Начать",
-  openChatGptTitle: "Откройте ChatGPT",
-  addedButton: "Добавлено",
+  introDescription:
+    "ChatGPT будет создавать колоды, добавлять примеры и исправлять карточки. Добавьте там Memo Card и войдите через Telegram",
+  openChatGpt: "Открыть ChatGPT",
   tryAgentTitle: "Спросите ChatGPT",
   decksCountPrompt: "Сколько у меня колод в Memo Card?",
-  createCardsPrompt: "Сгенерируй 10 карточек со столицами мира",
-  createLanguageCardsPrompt:
-    "Сгенерируй 6 карточек с русскими и французскими словами на тему фруктов",
-  doneButton: "Готово",
+  createCardsPrompt: "Сгенерируй в Memo Card 10 карточек со столицами мира",
   configuredTitle: "ChatGPT подключён",
-  instruction:
-    "Откройте [link:плагины ChatGPT] в браузере, нажмите «Добавить», затем «Создать MCP-приложение» и укажите:",
-  nameLabel: "Название",
-  descriptionValue: "Управление папками, колодами и карточками Memo Card",
-  serverUrlLabel: "URL сервера",
-  authenticationLabel: "Авторизация",
-  authenticationInstruction: "Выберите «Без авторизации»",
-  guideLink: "Инструкция",
 } as const;

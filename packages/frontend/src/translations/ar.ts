@@ -459,23 +459,11 @@ export const ar = {
   proOrganizeResponse: "تم — نظّمتها في 3 مجلدات",
   proOrganizeDetail: "احتفظت كل بطاقة بسجل مراجعتها",
   introTitle: "اربط ChatGPT بـ Memo Card",
-  introDescription: "سيتمكن ChatGPT من إنشاء البطاقات وتحديثها في MemoCard",
-  startButton: "ابدأ",
-  openChatGptTitle: "افتح ChatGPT",
-  addedButton: "تمت الإضافة",
+  introDescription:
+    "سينشئ ChatGPT المجموعات ويضيف الأمثلة ويصحح بطاقاتك. أضف Memo Card هناك وسجّل الدخول عبر تيليجرام",
+  openChatGpt: "افتح ChatGPT",
   tryAgentTitle: "اسأل ChatGPT",
   decksCountPrompt: "كم عدد مجموعاتي في Memo Card؟",
-  createCardsPrompt: "إنشاء 10 بطاقات بعواصم العالم",
-  createLanguageCardsPrompt:
-    "إنشاء 6 بطاقات بكلمات عربية وفرنسية تتعلق بالفواكه",
-  doneButton: "تم",
+  createCardsPrompt: "إنشاء 10 بطاقات بعواصم العالم في Memo Card",
   configuredTitle: "ChatGPT متصل",
-  instruction:
-    "افتح [link:إضافات ChatGPT] في المتصفح، واضغط على «إضافة»، ثم اختر «إنشاء تطبيق MCP» وأدخل:",
-  nameLabel: "الاسم",
-  descriptionValue: "إدارة مجلدات Memo Card ومجموعاته وبطاقاته",
-  serverUrlLabel: "عنوان URL للخادم",
-  authenticationLabel: "المصادقة",
-  authenticationInstruction: "اختر «بلا مصادقة»",
-  guideLink: "الدليل",
 } as const;

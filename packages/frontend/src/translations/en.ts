@@ -446,25 +446,14 @@ export const en = {
   proOrganizeResponse: "Done — I organized them into 3 folders",
   proOrganizeDetail: "Every card kept its review history",
   introTitle: "Connect ChatGPT to Memo Card",
-  introDescription: "ChatGPT can create and update cards in MemoCard",
-  startButton: "Start",
-  openChatGptTitle: "Open ChatGPT",
-  addedButton: "Added",
+  introDescription:
+    "ChatGPT will create decks, add examples and fix your cards. Add Memo Card there and sign in with Telegram",
+  openChatGpt: "Open ChatGPT",
   tryAgentTitle: "Ask ChatGPT",
   decksCountPrompt: "How many decks do I have in Memo Card?",
-  createCardsPrompt: "Generate 10 cards with capitals of the world",
-  createLanguageCardsPrompt:
-    "Generate 6 cards with English French words related to fruits",
-  doneButton: "Done",
+  createCardsPrompt:
+    "Generate 10 cards with capitals of the world in Memo Card",
   configuredTitle: "ChatGPT is connected",
-  instruction:
-    "Open [link:ChatGPT plugins] in the browser, click «Add», then «Create MCP App» and enter:",
-  nameLabel: "Name",
-  descriptionValue: "Manage Memo Card folders, decks, and cards",
-  serverUrlLabel: "Server URL",
-  authenticationLabel: "Authentication",
-  authenticationInstruction: "Select “No Auth”",
-  guideLink: "Guide",
 } as const;
 
 export type Translation = typeof en;
