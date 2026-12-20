@@ -195,7 +195,7 @@ export const ar = {
   speaking_cards_enable: "تفعيل الصوت",
   speaking_cards: "بطاقات ناطقة",
   voice_language: "لغة الصوت",
-  speak_front_after_answer: "التشغيل بعد «عرض الإجابة»",
+  speak_front_after_answer: "التشغيل بعد إظهار الإجابة",
   speaking_card: "الصوت",
   card_voice_recording: "تسجيل صوتي",
   card_voiceover_deck_hint: "اضبط لغة الصوت في [link:إعدادات المجموعة]",

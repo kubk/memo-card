@@ -191,7 +191,7 @@ export const fa = {
   speaking_cards_enable: "فعال کردن صدا",
   speaking_cards: "کارت‌های گفتاری",
   voice_language: "زبان صدا",
-  speak_front_after_answer: "پخش پس از «نمایش پاسخ»",
+  speak_front_after_answer: "پخش پس از نمایش پاسخ",
   speaking_card: "صدا",
   card_voice_recording: "فایل صوتی",
   card_voiceover_deck_hint: "زبان صدا را در [link:تنظیمات دسته] تنظیم کنید",

@@ -170,7 +170,7 @@ export const en = {
   speaking_cards_enable: "Enable voice",
   speaking_cards: "Speaking cards",
   voice_language: "Voice language",
-  speak_front_after_answer: "Play after Show answer",
+  speak_front_after_answer: "Play after card opened",
   speaking_card: "Voice",
   card_voice_recording: "Audio recording",
   card_voiceover_deck_hint: "Configure voice language in [link:deck settings]",
