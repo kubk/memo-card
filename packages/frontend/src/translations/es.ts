@@ -132,7 +132,6 @@ export const es = {
   privacy_policy: "Política de privacidad",
   payment_and: " y ",
   payment_tos: "Términos de servicio",
-  payment_paid_until: "Pagado hasta",
   payment_until_date: "Hasta [date]",
   payment_renews_on: "Se renueva el [date]",
   payment_cancel_subscription: "Cancelar suscripción",

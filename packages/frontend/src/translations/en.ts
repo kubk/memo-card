@@ -247,7 +247,6 @@ export const en = {
   payment_choose_method: "Payment method",
   payment_method_usd: "Bank card",
   payment_method_stars: "Telegram stars",
-  payment_paid_until: "Paid until",
   payment_until_date: "Until [date]",
   payment_renews_on: "Renews on [date]",
   payment_cancel_subscription: "Cancel subscription",

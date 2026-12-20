@@ -137,7 +137,6 @@ export const uk = {
   privacy_policy: "Політика конфіденційності",
   payment_and: " та ",
   payment_tos: "Умовами використання",
-  payment_paid_until: "Оплачено до",
   payment_until_date: "До [date]",
   payment_renews_on: "Наступне продовження [date]",
   payment_cancel_subscription: "Скасувати підписку",

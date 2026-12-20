@@ -257,7 +257,6 @@ export const fa = {
   payment_choose_method: "روش پرداخت",
   payment_method_usd: "کارت بانکی",
   payment_method_stars: "ستاره‌های تلگرام",
-  payment_paid_until: "پرداخت شده تا",
   payment_until_date: "تا [date]",
   payment_renews_on: "تمدید در [date]",
   payment_cancel_subscription: "لغو اشتراک",

@@ -129,7 +129,6 @@ export const ptBr = {
   next: "Próximo",
   payment_tos_and_pp_agree: "Ao comprar, você concorda com os ",
   payment_title: "Pagamento",
-  payment_paid_until: "Pago até",
   payment_until_date: "Até [date]",
   payment_renews_on: "Renova em [date]",
   payment_cancel_subscription: "Cancelar assinatura",

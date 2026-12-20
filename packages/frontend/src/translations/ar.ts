@@ -261,7 +261,6 @@ export const ar = {
   payment_choose_method: "طريقة الدفع",
   payment_method_usd: "بطاقة بنكية",
   payment_method_stars: "نجوم تيليجرام",
-  payment_paid_until: "مدفوع حتى",
   payment_until_date: "حتى [date]",
   payment_renews_on: "يتجدد في [date]",
   payment_cancel_subscription: "إلغاء الاشتراك",

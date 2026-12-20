@@ -68,17 +68,7 @@ export function UserSettingsScreen() {
 
   return (
     <Screen title={t("settings")}>
-      <LabelGroup
-        description={
-          userStore.paidUntil ? (
-            <span>
-              {t("payment_paid_until")}: {userStore.paidUntil}
-            </span>
-          ) : (
-            t("proTitle")
-          )
-        }
-      >
+      <LabelGroup description={t("proTitle")}>
         <List
           items={[
             {

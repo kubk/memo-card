@@ -136,7 +136,6 @@ export const ru = {
   payment_tos_and_pp_agree: "При покупке вы соглашаетесь с ",
   payment_tos: "Условиями использования",
   payment_title: "Оплата",
-  payment_paid_until: "Оплачено до",
   payment_until_date: "До [date]",
   payment_renews_on: "Продление [date]",
   payment_cancel_subscription: "Отменить подписку",
