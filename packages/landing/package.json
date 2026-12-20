@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "test": "echo 1",
     "format": "oxfmt --write \"**/*.{ts,tsx}\"",
-    "typecheck": "pnpm exec tsrs --noEmit",
+    "typecheck": "tsrs --noEmit --incremental",
     "lint": "oxlint --format=agent ."
   },
   "dependencies": {

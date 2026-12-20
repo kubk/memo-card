@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "typecheck": "pnpm exec tsrs -b --noEmit",
+    "typecheck": "tsrs -p tsconfig.app.json --noEmit --incremental && tsrs -p tsconfig.node.json --noEmit --incremental",
     "lint": "oxlint --format=agent . && stylelint \"src/**/*.css\"",
     "test": "pnpm exec vitest run --environment jsdom --typecheck",
     "build": "vite build",

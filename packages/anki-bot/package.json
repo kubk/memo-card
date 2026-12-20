@@ -6,7 +6,7 @@
   "scripts": {
     "deploy": "wrangler deploy",
     "db:migrate": "wrangler d1 migrations apply anki-bot-db --remote",
-    "typecheck": "pnpm exec tsrs --noEmit",
+    "typecheck": "tsrs --noEmit --incremental",
     "lint": "oxlint --format=agent .",
     "test": "echo 1",
     "cf-typegen": "wrangler types"
