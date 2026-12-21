@@ -26,6 +26,7 @@ type Props = {
   onReviewCardWithAnswers: () => void;
   cardOpenedRow?: React.ReactNode;
   cardFooter?: React.ReactNode;
+  cardTopRight?: React.ReactNode;
 };
 
 export function CardReviewWithControls(props: Props) {
@@ -39,13 +40,14 @@ export function CardReviewWithControls(props: Props) {
     onReviewCardWithAnswers,
     cardOpenedRow,
     cardFooter,
+    cardTopRight,
   } = props;
   const bottomControlsClassName = "flex w-full";
 
   return (
     <>
       <div className="flex w-full flex-1 flex-col justify-center py-2">
-        {card && <Card card={card} />}
+        {card && <Card card={card} topRight={cardTopRight} />}
         {cardFooter ? <div className="mt-3">{cardFooter}</div> : null}
       </div>
       <div className="sticky bottom-[var(--app-route-bottom-inset)] z-10 bg-secondary-bg pb-[var(--app-bottom-control-gap)] pt-2">

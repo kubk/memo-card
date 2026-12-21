@@ -5,6 +5,7 @@ import { CardFieldView } from "./card-field-view.tsx";
 import { t } from "../../../translations/t.ts";
 import { assert } from "api";
 import { cn } from "../../../ui/cn.ts";
+import { type ReactNode } from "preact/compat";
 import { removeAllTags } from "../../../lib/sanitize-html/remove-all-tags.ts";
 
 export const IDK_ID = "idk";
@@ -41,19 +42,22 @@ export type LimitedCardUnderReviewStore = Pick<
 
 type Props = {
   card: LimitedCardUnderReviewStore;
+  topRight?: ReactNode;
 };
 
 export function Card(props: Props) {
-  const { card } = props;
+  const { card, topRight } = props;
 
   return (
     <div
       className={cn(
+        "relative",
         card.answerType === "remember"
           ? "min-h-[calc(var(--app-viewport-height)_-_var(--app-safe-area-top)_-_var(--app-route-bottom-inset)_-_var(--app-top-offset)_-_16rem)] w-full box-border rounded-xl text-text flex items-center justify-center p-2.5 bg-bg overflow-x-auto"
           : "text-text",
       )}
     >
+      {topRight}
       <span className="text-center font-semibold text-text">
         <div className="card-field-with-speaker break-words mt-1">
           <CardFieldView text={card.front} />

@@ -24,21 +24,11 @@ export function CardPreview(props: Props) {
   return (
     <ReviewScreenLayout
       header={
-        <div className="flex min-h-6 items-center justify-between px-3 pt-3">
-          <div className="flex items-center gap-3">
-            {platform instanceof BrowserPlatform && (
-              <BrowserBackButton className="ml-2" />
-            )}
+        platform instanceof BrowserPlatform && (
+          <div className="-mt-1">
+            <BrowserBackButton className="ml-2" />
           </div>
-          {cardPreviewStore.isOpened && (
-            <RotateCcwIcon
-              className="size-6 cursor-pointer"
-              onClick={() => {
-                cardPreviewStore.revert();
-              }}
-            />
-          )}
-        </div>
+        )
       }
     >
       <CardReviewWithControls
@@ -50,6 +40,19 @@ export function CardPreview(props: Props) {
           cardPreviewStore.open();
         }}
         cardOpenedRow={<BackBottomButton onClick={onBack} />}
+        cardTopRight={
+          cardPreviewStore.isOpened && (
+            <button
+              type="button"
+              className="absolute top-1.5 end-1.5 flex size-10 cursor-pointer items-center justify-center text-hint"
+              onClick={() => {
+                cardPreviewStore.revert();
+              }}
+            >
+              <RotateCcwIcon className="size-5" />
+            </button>
+          )
+        }
         card={cardPreviewStore}
         onReviewCardWithAnswers={() => {}}
       />
