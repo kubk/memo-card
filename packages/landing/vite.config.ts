@@ -2,40 +2,21 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import tailwindcss from "@tailwindcss/vite";
 import viteReact from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+import { links } from "../api/src/shared/links/links";
+import { getAlternates, translatedPages } from "./src/shared/landingPaths";
 
-const siteUrl = "https://memocard.org";
-const languages = ["en", "ru", "es", "pt-br", "uk"];
-
-const languagePath = (language: string, page: string) =>
-  (language === "en" ? "" : `/${language}`) + page || "/";
-
-// Every translation is listed with all of its alternates, as Google requires
-const translatedPages = (page: string) =>
-  languages.map((language) => ({
-    path: languagePath(language, page),
-    sitemap: {
-      ...(page === "" && { changefreq: "daily" as const, priority: 0.7 }),
-      alternateRefs: [
-        ...languages.map((alternate) => ({
-          href: `${siteUrl}${languagePath(alternate, page)}`,
-          hreflang: alternate,
-        })),
-        {
-          href: `${siteUrl}${languagePath("en", page)}`,
-          hreflang: "x-default",
-        },
-      ],
+const prerenderedPages = translatedPages.flatMap(
+  ({ page, path, markdownPath }) => [
+    {
+      path,
+      sitemap: {
+        ...(page === "home" && { changefreq: "daily" as const, priority: 0.7 }),
+        alternateRefs: getAlternates(page),
+      },
     },
-  }));
-
-const markdownPages = (page: string) =>
-  languages.map((language) => {
-    const path = languagePath(language, page);
-    return {
-      path: path === "/" ? "/index.md" : `${path}.md`,
-      sitemap: { exclude: true },
-    };
-  });
+    { path: markdownPath, sitemap: { exclude: true } },
+  ],
+);
 
 export default defineConfig({
   resolve: { tsconfigPaths: true },
@@ -52,15 +33,12 @@ export default defineConfig({
         autoStaticPathsDiscovery: false,
       },
       pages: [
-        ...["", "/connect-to-chatgpt", "/connect-to-claude"].flatMap((page) => [
-          ...translatedPages(page),
-          ...markdownPages(page),
-        ]),
+        ...prerenderedPages,
         { path: "/404", sitemap: { exclude: true } },
       ],
       sitemap: {
         enabled: true,
-        host: siteUrl,
+        host: links.landing,
       },
     }),
     tailwindcss(),

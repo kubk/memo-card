@@ -1,5 +1,10 @@
-import { LandingLanguage, landingLanguages, links } from "api";
-import { getLandingPath, getMarkdownPath, LandingPage } from "./landingPaths";
+import { LandingLanguage, links } from "api";
+import {
+  getAlternates,
+  getLandingUrl,
+  getMarkdownPath,
+  type LandingPage,
+} from "./landingPaths";
 import { getTranslation } from "./translations";
 
 // Crawlers (X, Telegram, Slack) need an absolute image URL. Rename the file
@@ -32,7 +37,7 @@ export function getShareMeta({
     { property: "og:description", content: description },
     {
       property: "og:url",
-      content: `${links.landing}${getLandingPath(language, page)}`,
+      content: getLandingUrl(language, page),
     },
     { property: "og:site_name", content: "MemoCard" },
     { property: "og:type", content: "website" },
@@ -53,26 +58,18 @@ export function getShareMeta({
 // Each translation is its own canonical page; pointing them all at the home
 // page makes Google drop them as duplicates
 export function getSeoLinks(language: LandingLanguage, page: LandingPage) {
-  const url = (language: LandingLanguage) =>
-    `${links.landing}${getLandingPath(language, page)}`;
-
   return [
-    { rel: "canonical", href: url(language) },
+    { rel: "canonical", href: getLandingUrl(language, page) },
     {
       rel: "alternate",
       type: "text/markdown",
       href: getMarkdownPath(language, page),
     },
-    ...landingLanguages.map((language) => ({
+    ...getAlternates(page).map(({ hreflang, href }) => ({
       rel: "alternate",
-      hrefLang: language,
-      href: url(language),
+      hrefLang: hreflang,
+      href,
     })),
-    {
-      rel: "alternate",
-      hrefLang: "x-default",
-      href: url(LandingLanguage.en),
-    },
   ];
 }
 
