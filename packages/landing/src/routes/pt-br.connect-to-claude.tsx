@@ -5,7 +5,7 @@ import {
   getConnectToClaudeHead,
 } from "@/components/landing-page/connectToClaudePage";
 
-export const Route = createFileRoute("/pt-br_/connect-to-claude")({
+export const Route = createFileRoute("/pt-br/connect-to-claude")({
   staticData: { language: LandingLanguage.ptBr },
   head: () => getConnectToClaudeHead(LandingLanguage.ptBr),
   component: () => <ConnectToClaudePage language={LandingLanguage.ptBr} />,

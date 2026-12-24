@@ -39,6 +39,8 @@ export default defineConfig({
         failOnError: true,
         // All pages are listed below; crawling only added #pricing anchors to the sitemap
         crawlLinks: false,
+        // Discovery would add /es/ next to /es, duplicating the page
+        autoStaticPathsDiscovery: false,
       },
       pages: [
         ...translatedPages(""),

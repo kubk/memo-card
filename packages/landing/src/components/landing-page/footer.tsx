@@ -11,11 +11,11 @@ export function Footer({
 }) {
   const privacyPolicyHref =
     language === LandingLanguage.ru
-      ? links.appBrowser + links.privacyPolicyRuPath
+      ? links.privacyPolicyRu
       : links.privacyPolicy;
   const termsOfServiceHref =
     language === LandingLanguage.ru
-      ? links.appBrowser + links.tosRuPath
+      ? links.termsOfServiceRu
       : links.termsOfService;
 
   const footerLinkGroups = [

@@ -12,14 +12,14 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as R404RouteImport } from './routes/404'
 import { Route as ConnectToClaudeRouteImport } from './routes/connect-to-claude'
-import { Route as EsRouteImport } from './routes/es'
-import { Route as PtBrRouteImport } from './routes/pt-br'
-import { Route as RuRouteImport } from './routes/ru'
-import { Route as UkRouteImport } from './routes/uk'
-import { Route as EsConnectToClaudeRouteImport } from './routes/es_.connect-to-claude'
-import { Route as PtBrConnectToClaudeRouteImport } from './routes/pt-br_.connect-to-claude'
-import { Route as RuConnectToClaudeRouteImport } from './routes/ru_.connect-to-claude'
-import { Route as UkConnectToClaudeRouteImport } from './routes/uk_.connect-to-claude'
+import { Route as EsIndexRouteImport } from './routes/es.index'
+import { Route as EsConnectToClaudeRouteImport } from './routes/es.connect-to-claude'
+import { Route as PtBrIndexRouteImport } from './routes/pt-br.index'
+import { Route as PtBrConnectToClaudeRouteImport } from './routes/pt-br.connect-to-claude'
+import { Route as RuIndexRouteImport } from './routes/ru.index'
+import { Route as RuConnectToClaudeRouteImport } from './routes/ru.connect-to-claude'
+import { Route as UkIndexRouteImport } from './routes/uk.index'
+import { Route as UkConnectToClaudeRouteImport } from './routes/uk.connect-to-claude'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -36,43 +36,43 @@ const ConnectToClaudeRoute = ConnectToClaudeRouteImport.update({
   path: '/connect-to-claude',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EsRoute = EsRouteImport.update({
-  id: '/es',
-  path: '/es',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PtBrRoute = PtBrRouteImport.update({
-  id: '/pt-br',
-  path: '/pt-br',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RuRoute = RuRouteImport.update({
-  id: '/ru',
-  path: '/ru',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const UkRoute = UkRouteImport.update({
-  id: '/uk',
-  path: '/uk',
+const EsIndexRoute = EsIndexRouteImport.update({
+  id: '/es/',
+  path: '/es/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EsConnectToClaudeRoute = EsConnectToClaudeRouteImport.update({
-  id: '/es_/connect-to-claude',
+  id: '/es/connect-to-claude',
   path: '/es/connect-to-claude',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PtBrIndexRoute = PtBrIndexRouteImport.update({
+  id: '/pt-br/',
+  path: '/pt-br/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PtBrConnectToClaudeRoute = PtBrConnectToClaudeRouteImport.update({
-  id: '/pt-br_/connect-to-claude',
+  id: '/pt-br/connect-to-claude',
   path: '/pt-br/connect-to-claude',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RuIndexRoute = RuIndexRouteImport.update({
+  id: '/ru/',
+  path: '/ru/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RuConnectToClaudeRoute = RuConnectToClaudeRouteImport.update({
-  id: '/ru_/connect-to-claude',
+  id: '/ru/connect-to-claude',
   path: '/ru/connect-to-claude',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UkIndexRoute = UkIndexRouteImport.update({
+  id: '/uk/',
+  path: '/uk/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UkConnectToClaudeRoute = UkConnectToClaudeRouteImport.update({
-  id: '/uk_/connect-to-claude',
+  id: '/uk/connect-to-claude',
   path: '/uk/connect-to-claude',
   getParentRoute: () => rootRouteImport,
 } as any)
@@ -81,41 +81,41 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/404': typeof R404Route
   '/connect-to-claude': typeof ConnectToClaudeRoute
-  '/es': typeof EsRoute
-  '/pt-br': typeof PtBrRoute
-  '/ru': typeof RuRoute
-  '/uk': typeof UkRoute
   '/es/connect-to-claude': typeof EsConnectToClaudeRoute
   '/pt-br/connect-to-claude': typeof PtBrConnectToClaudeRoute
   '/ru/connect-to-claude': typeof RuConnectToClaudeRoute
   '/uk/connect-to-claude': typeof UkConnectToClaudeRoute
+  '/es/': typeof EsIndexRoute
+  '/pt-br/': typeof PtBrIndexRoute
+  '/ru/': typeof RuIndexRoute
+  '/uk/': typeof UkIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/404': typeof R404Route
   '/connect-to-claude': typeof ConnectToClaudeRoute
-  '/es': typeof EsRoute
-  '/pt-br': typeof PtBrRoute
-  '/ru': typeof RuRoute
-  '/uk': typeof UkRoute
   '/es/connect-to-claude': typeof EsConnectToClaudeRoute
   '/pt-br/connect-to-claude': typeof PtBrConnectToClaudeRoute
   '/ru/connect-to-claude': typeof RuConnectToClaudeRoute
   '/uk/connect-to-claude': typeof UkConnectToClaudeRoute
+  '/es': typeof EsIndexRoute
+  '/pt-br': typeof PtBrIndexRoute
+  '/ru': typeof RuIndexRoute
+  '/uk': typeof UkIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/404': typeof R404Route
   '/connect-to-claude': typeof ConnectToClaudeRoute
-  '/es': typeof EsRoute
-  '/pt-br': typeof PtBrRoute
-  '/ru': typeof RuRoute
-  '/uk': typeof UkRoute
-  '/es_/connect-to-claude': typeof EsConnectToClaudeRoute
-  '/pt-br_/connect-to-claude': typeof PtBrConnectToClaudeRoute
-  '/ru_/connect-to-claude': typeof RuConnectToClaudeRoute
-  '/uk_/connect-to-claude': typeof UkConnectToClaudeRoute
+  '/es/connect-to-claude': typeof EsConnectToClaudeRoute
+  '/pt-br/connect-to-claude': typeof PtBrConnectToClaudeRoute
+  '/ru/connect-to-claude': typeof RuConnectToClaudeRoute
+  '/uk/connect-to-claude': typeof UkConnectToClaudeRoute
+  '/es/': typeof EsIndexRoute
+  '/pt-br/': typeof PtBrIndexRoute
+  '/ru/': typeof RuIndexRoute
+  '/uk/': typeof UkIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -123,54 +123,54 @@ export interface FileRouteTypes {
     | '/'
     | '/404'
     | '/connect-to-claude'
-    | '/es'
-    | '/pt-br'
-    | '/ru'
-    | '/uk'
     | '/es/connect-to-claude'
     | '/pt-br/connect-to-claude'
     | '/ru/connect-to-claude'
     | '/uk/connect-to-claude'
+    | '/es/'
+    | '/pt-br/'
+    | '/ru/'
+    | '/uk/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/404'
     | '/connect-to-claude'
-    | '/es'
-    | '/pt-br'
-    | '/ru'
-    | '/uk'
     | '/es/connect-to-claude'
     | '/pt-br/connect-to-claude'
     | '/ru/connect-to-claude'
     | '/uk/connect-to-claude'
+    | '/es'
+    | '/pt-br'
+    | '/ru'
+    | '/uk'
   id:
     | '__root__'
     | '/'
     | '/404'
     | '/connect-to-claude'
-    | '/es'
-    | '/pt-br'
-    | '/ru'
-    | '/uk'
-    | '/es_/connect-to-claude'
-    | '/pt-br_/connect-to-claude'
-    | '/ru_/connect-to-claude'
-    | '/uk_/connect-to-claude'
+    | '/es/connect-to-claude'
+    | '/pt-br/connect-to-claude'
+    | '/ru/connect-to-claude'
+    | '/uk/connect-to-claude'
+    | '/es/'
+    | '/pt-br/'
+    | '/ru/'
+    | '/uk/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   R404Route: typeof R404Route
   ConnectToClaudeRoute: typeof ConnectToClaudeRoute
-  EsRoute: typeof EsRoute
-  PtBrRoute: typeof PtBrRoute
-  RuRoute: typeof RuRoute
-  UkRoute: typeof UkRoute
   EsConnectToClaudeRoute: typeof EsConnectToClaudeRoute
   PtBrConnectToClaudeRoute: typeof PtBrConnectToClaudeRoute
   RuConnectToClaudeRoute: typeof RuConnectToClaudeRoute
   UkConnectToClaudeRoute: typeof UkConnectToClaudeRoute
+  EsIndexRoute: typeof EsIndexRoute
+  PtBrIndexRoute: typeof PtBrIndexRoute
+  RuIndexRoute: typeof RuIndexRoute
+  UkIndexRoute: typeof UkIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -196,57 +196,57 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ConnectToClaudeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/es': {
-      id: '/es'
+    '/es/': {
+      id: '/es/'
       path: '/es'
-      fullPath: '/es'
-      preLoaderRoute: typeof EsRouteImport
+      fullPath: '/es/'
+      preLoaderRoute: typeof EsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/pt-br': {
-      id: '/pt-br'
-      path: '/pt-br'
-      fullPath: '/pt-br'
-      preLoaderRoute: typeof PtBrRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ru': {
-      id: '/ru'
-      path: '/ru'
-      fullPath: '/ru'
-      preLoaderRoute: typeof RuRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/uk': {
-      id: '/uk'
-      path: '/uk'
-      fullPath: '/uk'
-      preLoaderRoute: typeof UkRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/es_/connect-to-claude': {
-      id: '/es_/connect-to-claude'
+    '/es/connect-to-claude': {
+      id: '/es/connect-to-claude'
       path: '/es/connect-to-claude'
       fullPath: '/es/connect-to-claude'
       preLoaderRoute: typeof EsConnectToClaudeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/pt-br_/connect-to-claude': {
-      id: '/pt-br_/connect-to-claude'
+    '/pt-br/': {
+      id: '/pt-br/'
+      path: '/pt-br'
+      fullPath: '/pt-br/'
+      preLoaderRoute: typeof PtBrIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pt-br/connect-to-claude': {
+      id: '/pt-br/connect-to-claude'
       path: '/pt-br/connect-to-claude'
       fullPath: '/pt-br/connect-to-claude'
       preLoaderRoute: typeof PtBrConnectToClaudeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/ru_/connect-to-claude': {
-      id: '/ru_/connect-to-claude'
+    '/ru/': {
+      id: '/ru/'
+      path: '/ru'
+      fullPath: '/ru/'
+      preLoaderRoute: typeof RuIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ru/connect-to-claude': {
+      id: '/ru/connect-to-claude'
       path: '/ru/connect-to-claude'
       fullPath: '/ru/connect-to-claude'
       preLoaderRoute: typeof RuConnectToClaudeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/uk_/connect-to-claude': {
-      id: '/uk_/connect-to-claude'
+    '/uk/': {
+      id: '/uk/'
+      path: '/uk'
+      fullPath: '/uk/'
+      preLoaderRoute: typeof UkIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/uk/connect-to-claude': {
+      id: '/uk/connect-to-claude'
       path: '/uk/connect-to-claude'
       fullPath: '/uk/connect-to-claude'
       preLoaderRoute: typeof UkConnectToClaudeRouteImport
@@ -259,14 +259,14 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   R404Route: R404Route,
   ConnectToClaudeRoute: ConnectToClaudeRoute,
-  EsRoute: EsRoute,
-  PtBrRoute: PtBrRoute,
-  RuRoute: RuRoute,
-  UkRoute: UkRoute,
   EsConnectToClaudeRoute: EsConnectToClaudeRoute,
   PtBrConnectToClaudeRoute: PtBrConnectToClaudeRoute,
   RuConnectToClaudeRoute: RuConnectToClaudeRoute,
   UkConnectToClaudeRoute: UkConnectToClaudeRoute,
+  EsIndexRoute: EsIndexRoute,
+  PtBrIndexRoute: PtBrIndexRoute,
+  RuIndexRoute: RuIndexRoute,
+  UkIndexRoute: UkIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

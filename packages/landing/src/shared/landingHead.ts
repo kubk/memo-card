@@ -77,6 +77,7 @@ export function getLandingHead(language: LandingLanguage) {
   return {
     links: getSeoLinks(language, "home"),
     meta: [
+      { title: meta.title },
       { name: "description", content: meta.description },
       { name: "keywords", content: meta.keywords.join(",") },
       ...getShareMeta({

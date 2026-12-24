@@ -3,6 +3,7 @@ import { LandingLanguage } from "api";
 
 const en = {
   meta: {
+    title: "MemoCard: Flashcards with Spaced Repetition",
     keywords: [
       "memocard",
       "anki alternative",
@@ -102,6 +103,7 @@ export type Translation = typeof en;
 
 const ru: Translation = {
   meta: {
+    title: "MemoCard: карточки с интервальным повторением",
     keywords: [
       "memocard",
       "anki альтернатива",
@@ -198,6 +200,7 @@ const ru: Translation = {
 
 const es: Translation = {
   meta: {
+    title: "MemoCard: tarjetas con repetición espaciada",
     keywords: [
       "memocard",
       "alternativa a anki",
@@ -296,6 +299,7 @@ const es: Translation = {
 
 const ptBr: Translation = {
   meta: {
+    title: "MemoCard: flashcards com repetição espaçada",
     keywords: [
       "memocard",
       "alternativa ao anki",
@@ -394,6 +398,7 @@ const ptBr: Translation = {
 
 const uk: Translation = {
   meta: {
+    title: "MemoCard: картки з інтервальним повторенням",
     keywords: [
       "memocard",
       "альтернатива anki",
