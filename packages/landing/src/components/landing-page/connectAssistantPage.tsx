@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { LandingLanguage, links } from "api";
 import { getSeoLinks, getShareMeta } from "@/shared/landingHead";
-import type { AssistantPage } from "@/shared/landingPaths";
+import { type AssistantPage, getLandingPath } from "@/shared/landingPaths";
 import { getTranslation } from "@/shared/translations";
 import { Footer } from "./footer";
 import { Header } from "./header";
@@ -9,7 +9,8 @@ import { Header } from "./header";
 const en = (assistant: string) => ({
   metaDescription: `Create, improve and organize MemoCard flashcards from ${assistant}`,
   title: `Connect MemoCard to ${assistant}`,
-  intro: `Ask ${assistant} to create, improve and organize flashcards in your MemoCard library, then study them in MemoCard on the web or in Telegram`,
+  intro: `${assistant} creates, improves and organizes flashcards in your MemoCard library. Study them on the web or in Telegram`,
+  usingAssistant: `Using ${assistant}?`,
   requirementsTitle: "Requirements",
   requirements: "A MemoCard account with MemoCard Pro",
   connectTitle: "Connect",
@@ -45,7 +46,8 @@ type AssistantTranslation = ReturnType<typeof en>;
 const ru = (assistant: string): AssistantTranslation => ({
   metaDescription: `Создавайте, улучшайте и упорядочивайте карточки MemoCard через ${assistant}`,
   title: `Подключите MemoCard к ${assistant}`,
-  intro: `Просите ${assistant} создавать, улучшать и упорядочивать карточки в вашей библиотеке MemoCard, а учите их в MemoCard в браузере или в Telegram`,
+  intro: `${assistant} создаст, улучшит и упорядочит карточки в вашей библиотеке MemoCard. Учите их в браузере или в Telegram`,
+  usingAssistant: `Пользуетесь ${assistant}?`,
   requirementsTitle: "Что нужно",
   requirements: "Аккаунт MemoCard с MemoCard Pro",
   connectTitle: "Подключение",
@@ -80,7 +82,8 @@ const ru = (assistant: string): AssistantTranslation => ({
 const es = (assistant: string): AssistantTranslation => ({
   metaDescription: `Crea, mejora y organiza tarjetas de MemoCard desde ${assistant}`,
   title: `Conecta MemoCard con ${assistant}`,
-  intro: `Pide a ${assistant} que cree, mejore y organice tarjetas en tu biblioteca de MemoCard, y estúdialas en MemoCard en la web o en Telegram`,
+  intro: `${assistant} crea, mejora y organiza tarjetas en tu biblioteca de MemoCard. Estúdialas en la web o en Telegram`,
+  usingAssistant: `¿Usas ${assistant}?`,
   requirementsTitle: "Requisitos",
   requirements: "Una cuenta de MemoCard con MemoCard Pro",
   connectTitle: "Conexión",
@@ -115,7 +118,8 @@ const es = (assistant: string): AssistantTranslation => ({
 const ptBr = (assistant: string): AssistantTranslation => ({
   metaDescription: `Crie, melhore e organize cartões do MemoCard pelo ${assistant}`,
   title: `Conecte o MemoCard ao ${assistant}`,
-  intro: `Peça ao ${assistant} para criar, melhorar e organizar cartões na sua biblioteca do MemoCard e estude-os no MemoCard na web ou no Telegram`,
+  intro: `O ${assistant} cria, melhora e organiza cartões na sua biblioteca do MemoCard. Estude-os na web ou no Telegram`,
+  usingAssistant: `Usa o ${assistant}?`,
   requirementsTitle: "Requisitos",
   requirements: "Uma conta do MemoCard com MemoCard Pro",
   connectTitle: "Conexão",
@@ -150,7 +154,8 @@ const ptBr = (assistant: string): AssistantTranslation => ({
 const uk = (assistant: string): AssistantTranslation => ({
   metaDescription: `Створюйте, покращуйте та впорядковуйте картки MemoCard через ${assistant}`,
   title: `Підключіть MemoCard до ${assistant}`,
-  intro: `Просіть ${assistant} створювати, покращувати та впорядковувати картки у вашій бібліотеці MemoCard, а вивчайте їх у MemoCard у браузері або в Telegram`,
+  intro: `${assistant} створить, покращить і впорядкує картки у вашій бібліотеці MemoCard. Вивчайте їх у браузері або в Telegram`,
+  usingAssistant: `Користуєтеся ${assistant}?`,
   requirementsTitle: "Що потрібно",
   requirements: "Акаунт MemoCard з MemoCard Pro",
   connectTitle: "Підключення",
@@ -193,9 +198,31 @@ const translations: Record<
   [LandingLanguage.uk]: uk,
 };
 
-const assistants: Record<AssistantPage, { name: string; pluginUrl: string }> = {
-  connectToChatGpt: { name: "ChatGPT", pluginUrl: links.chatGptPlugin },
-  connectToClaude: { name: "Claude", pluginUrl: links.claudePlugin },
+const assistants: Record<
+  AssistantPage,
+  {
+    name: string;
+    pluginUrl: string;
+    icon: string;
+    iconClassName: string;
+    otherPage: AssistantPage;
+  }
+> = {
+  connectToChatGpt: {
+    name: "ChatGPT",
+    pluginUrl: links.chatGptPlugin,
+    icon: "/img/pro/openai-blossom-white.svg",
+    // The blossom file has wide empty margins around the logo
+    iconClassName: "size-12 -m-3",
+    otherPage: "connectToClaude",
+  },
+  connectToClaude: {
+    name: "Claude",
+    pluginUrl: links.claudePlugin,
+    icon: "/img/pro/claude-white.svg",
+    iconClassName: "size-6",
+    otherPage: "connectToChatGpt",
+  },
 };
 
 export function getConnectAssistantHead(
@@ -234,8 +261,9 @@ export function ConnectAssistantPage({
   language: LandingLanguage;
   page: AssistantPage;
 }) {
-  const { name, pluginUrl } = assistants[page];
+  const { name, pluginUrl, icon, iconClassName, otherPage } = assistants[page];
   const translation = translations[language](name);
+  const otherTranslation = translations[language](assistants[otherPage].name);
   const landingTranslation = getTranslation(language);
 
   return (
@@ -249,10 +277,20 @@ export function ConnectAssistantPage({
         <p>{translation.intro}</p>
         <a
           href={pluginUrl}
-          className="mt-6 inline-flex rounded-2xl bg-linear-to-r from-blue-500 to-blue-600 px-6 py-3 font-semibold text-white shadow-md transition duration-300 hover:from-blue-600 hover:to-blue-700"
+          className="mt-6 inline-flex items-center gap-3 rounded-2xl bg-linear-to-r from-blue-500 to-blue-600 px-6 py-3 font-semibold text-white shadow-md transition duration-300 hover:from-blue-600 hover:to-blue-700"
         >
+          <img src={icon} alt="" className={iconClassName} />
           {translation.openPlugin}
         </a>
+        <p className="mt-4 text-base text-gray-600">
+          {otherTranslation.usingAssistant}{" "}
+          <a
+            href={getLandingPath(language, otherPage)}
+            className="text-blue-600 hover:underline"
+          >
+            {otherTranslation.title}
+          </a>
+        </p>
 
         <Section title={translation.requirementsTitle}>
           <p>{translation.requirements}</p>
