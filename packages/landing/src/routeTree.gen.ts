@@ -11,14 +11,19 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as R404RouteImport } from './routes/404'
+import { Route as ConnectToChatgptRouteImport } from './routes/connect-to-chatgpt'
 import { Route as ConnectToClaudeRouteImport } from './routes/connect-to-claude'
 import { Route as EsIndexRouteImport } from './routes/es.index'
+import { Route as EsConnectToChatgptRouteImport } from './routes/es.connect-to-chatgpt'
 import { Route as EsConnectToClaudeRouteImport } from './routes/es.connect-to-claude'
 import { Route as PtBrIndexRouteImport } from './routes/pt-br.index'
+import { Route as PtBrConnectToChatgptRouteImport } from './routes/pt-br.connect-to-chatgpt'
 import { Route as PtBrConnectToClaudeRouteImport } from './routes/pt-br.connect-to-claude'
 import { Route as RuIndexRouteImport } from './routes/ru.index'
+import { Route as RuConnectToChatgptRouteImport } from './routes/ru.connect-to-chatgpt'
 import { Route as RuConnectToClaudeRouteImport } from './routes/ru.connect-to-claude'
 import { Route as UkIndexRouteImport } from './routes/uk.index'
+import { Route as UkConnectToChatgptRouteImport } from './routes/uk.connect-to-chatgpt'
 import { Route as UkConnectToClaudeRouteImport } from './routes/uk.connect-to-claude'
 
 const IndexRoute = IndexRouteImport.update({
@@ -31,6 +36,11 @@ const R404Route = R404RouteImport.update({
   path: '/404',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConnectToChatgptRoute = ConnectToChatgptRouteImport.update({
+  id: '/connect-to-chatgpt',
+  path: '/connect-to-chatgpt',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ConnectToClaudeRoute = ConnectToClaudeRouteImport.update({
   id: '/connect-to-claude',
   path: '/connect-to-claude',
@@ -39,6 +49,11 @@ const ConnectToClaudeRoute = ConnectToClaudeRouteImport.update({
 const EsIndexRoute = EsIndexRouteImport.update({
   id: '/es/',
   path: '/es/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsConnectToChatgptRoute = EsConnectToChatgptRouteImport.update({
+  id: '/es/connect-to-chatgpt',
+  path: '/es/connect-to-chatgpt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EsConnectToClaudeRoute = EsConnectToClaudeRouteImport.update({
@@ -51,6 +66,11 @@ const PtBrIndexRoute = PtBrIndexRouteImport.update({
   path: '/pt-br/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PtBrConnectToChatgptRoute = PtBrConnectToChatgptRouteImport.update({
+  id: '/pt-br/connect-to-chatgpt',
+  path: '/pt-br/connect-to-chatgpt',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PtBrConnectToClaudeRoute = PtBrConnectToClaudeRouteImport.update({
   id: '/pt-br/connect-to-claude',
   path: '/pt-br/connect-to-claude',
@@ -59,6 +79,11 @@ const PtBrConnectToClaudeRoute = PtBrConnectToClaudeRouteImport.update({
 const RuIndexRoute = RuIndexRouteImport.update({
   id: '/ru/',
   path: '/ru/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RuConnectToChatgptRoute = RuConnectToChatgptRouteImport.update({
+  id: '/ru/connect-to-chatgpt',
+  path: '/ru/connect-to-chatgpt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RuConnectToClaudeRoute = RuConnectToClaudeRouteImport.update({
@@ -71,6 +96,11 @@ const UkIndexRoute = UkIndexRouteImport.update({
   path: '/uk/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UkConnectToChatgptRoute = UkConnectToChatgptRouteImport.update({
+  id: '/uk/connect-to-chatgpt',
+  path: '/uk/connect-to-chatgpt',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UkConnectToClaudeRoute = UkConnectToClaudeRouteImport.update({
   id: '/uk/connect-to-claude',
   path: '/uk/connect-to-claude',
@@ -80,10 +110,15 @@ const UkConnectToClaudeRoute = UkConnectToClaudeRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/404': typeof R404Route
+  '/connect-to-chatgpt': typeof ConnectToChatgptRoute
   '/connect-to-claude': typeof ConnectToClaudeRoute
+  '/es/connect-to-chatgpt': typeof EsConnectToChatgptRoute
   '/es/connect-to-claude': typeof EsConnectToClaudeRoute
+  '/pt-br/connect-to-chatgpt': typeof PtBrConnectToChatgptRoute
   '/pt-br/connect-to-claude': typeof PtBrConnectToClaudeRoute
+  '/ru/connect-to-chatgpt': typeof RuConnectToChatgptRoute
   '/ru/connect-to-claude': typeof RuConnectToClaudeRoute
+  '/uk/connect-to-chatgpt': typeof UkConnectToChatgptRoute
   '/uk/connect-to-claude': typeof UkConnectToClaudeRoute
   '/es/': typeof EsIndexRoute
   '/pt-br/': typeof PtBrIndexRoute
@@ -93,10 +128,15 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/404': typeof R404Route
+  '/connect-to-chatgpt': typeof ConnectToChatgptRoute
   '/connect-to-claude': typeof ConnectToClaudeRoute
+  '/es/connect-to-chatgpt': typeof EsConnectToChatgptRoute
   '/es/connect-to-claude': typeof EsConnectToClaudeRoute
+  '/pt-br/connect-to-chatgpt': typeof PtBrConnectToChatgptRoute
   '/pt-br/connect-to-claude': typeof PtBrConnectToClaudeRoute
+  '/ru/connect-to-chatgpt': typeof RuConnectToChatgptRoute
   '/ru/connect-to-claude': typeof RuConnectToClaudeRoute
+  '/uk/connect-to-chatgpt': typeof UkConnectToChatgptRoute
   '/uk/connect-to-claude': typeof UkConnectToClaudeRoute
   '/es': typeof EsIndexRoute
   '/pt-br': typeof PtBrIndexRoute
@@ -107,10 +147,15 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/404': typeof R404Route
+  '/connect-to-chatgpt': typeof ConnectToChatgptRoute
   '/connect-to-claude': typeof ConnectToClaudeRoute
+  '/es/connect-to-chatgpt': typeof EsConnectToChatgptRoute
   '/es/connect-to-claude': typeof EsConnectToClaudeRoute
+  '/pt-br/connect-to-chatgpt': typeof PtBrConnectToChatgptRoute
   '/pt-br/connect-to-claude': typeof PtBrConnectToClaudeRoute
+  '/ru/connect-to-chatgpt': typeof RuConnectToChatgptRoute
   '/ru/connect-to-claude': typeof RuConnectToClaudeRoute
+  '/uk/connect-to-chatgpt': typeof UkConnectToChatgptRoute
   '/uk/connect-to-claude': typeof UkConnectToClaudeRoute
   '/es/': typeof EsIndexRoute
   '/pt-br/': typeof PtBrIndexRoute
@@ -122,10 +167,15 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/404'
+    | '/connect-to-chatgpt'
     | '/connect-to-claude'
+    | '/es/connect-to-chatgpt'
     | '/es/connect-to-claude'
+    | '/pt-br/connect-to-chatgpt'
     | '/pt-br/connect-to-claude'
+    | '/ru/connect-to-chatgpt'
     | '/ru/connect-to-claude'
+    | '/uk/connect-to-chatgpt'
     | '/uk/connect-to-claude'
     | '/es/'
     | '/pt-br/'
@@ -135,10 +185,15 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/404'
+    | '/connect-to-chatgpt'
     | '/connect-to-claude'
+    | '/es/connect-to-chatgpt'
     | '/es/connect-to-claude'
+    | '/pt-br/connect-to-chatgpt'
     | '/pt-br/connect-to-claude'
+    | '/ru/connect-to-chatgpt'
     | '/ru/connect-to-claude'
+    | '/uk/connect-to-chatgpt'
     | '/uk/connect-to-claude'
     | '/es'
     | '/pt-br'
@@ -148,10 +203,15 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/404'
+    | '/connect-to-chatgpt'
     | '/connect-to-claude'
+    | '/es/connect-to-chatgpt'
     | '/es/connect-to-claude'
+    | '/pt-br/connect-to-chatgpt'
     | '/pt-br/connect-to-claude'
+    | '/ru/connect-to-chatgpt'
     | '/ru/connect-to-claude'
+    | '/uk/connect-to-chatgpt'
     | '/uk/connect-to-claude'
     | '/es/'
     | '/pt-br/'
@@ -162,10 +222,15 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   R404Route: typeof R404Route
+  ConnectToChatgptRoute: typeof ConnectToChatgptRoute
   ConnectToClaudeRoute: typeof ConnectToClaudeRoute
+  EsConnectToChatgptRoute: typeof EsConnectToChatgptRoute
   EsConnectToClaudeRoute: typeof EsConnectToClaudeRoute
+  PtBrConnectToChatgptRoute: typeof PtBrConnectToChatgptRoute
   PtBrConnectToClaudeRoute: typeof PtBrConnectToClaudeRoute
+  RuConnectToChatgptRoute: typeof RuConnectToChatgptRoute
   RuConnectToClaudeRoute: typeof RuConnectToClaudeRoute
+  UkConnectToChatgptRoute: typeof UkConnectToChatgptRoute
   UkConnectToClaudeRoute: typeof UkConnectToClaudeRoute
   EsIndexRoute: typeof EsIndexRoute
   PtBrIndexRoute: typeof PtBrIndexRoute
@@ -189,6 +254,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof R404RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/connect-to-chatgpt': {
+      id: '/connect-to-chatgpt'
+      path: '/connect-to-chatgpt'
+      fullPath: '/connect-to-chatgpt'
+      preLoaderRoute: typeof ConnectToChatgptRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/connect-to-claude': {
       id: '/connect-to-claude'
       path: '/connect-to-claude'
@@ -201,6 +273,13 @@ declare module '@tanstack/react-router' {
       path: '/es'
       fullPath: '/es/'
       preLoaderRoute: typeof EsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es/connect-to-chatgpt': {
+      id: '/es/connect-to-chatgpt'
+      path: '/es/connect-to-chatgpt'
+      fullPath: '/es/connect-to-chatgpt'
+      preLoaderRoute: typeof EsConnectToChatgptRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/es/connect-to-claude': {
@@ -217,6 +296,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PtBrIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pt-br/connect-to-chatgpt': {
+      id: '/pt-br/connect-to-chatgpt'
+      path: '/pt-br/connect-to-chatgpt'
+      fullPath: '/pt-br/connect-to-chatgpt'
+      preLoaderRoute: typeof PtBrConnectToChatgptRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pt-br/connect-to-claude': {
       id: '/pt-br/connect-to-claude'
       path: '/pt-br/connect-to-claude'
@@ -229,6 +315,13 @@ declare module '@tanstack/react-router' {
       path: '/ru'
       fullPath: '/ru/'
       preLoaderRoute: typeof RuIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ru/connect-to-chatgpt': {
+      id: '/ru/connect-to-chatgpt'
+      path: '/ru/connect-to-chatgpt'
+      fullPath: '/ru/connect-to-chatgpt'
+      preLoaderRoute: typeof RuConnectToChatgptRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ru/connect-to-claude': {
@@ -245,6 +338,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UkIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/uk/connect-to-chatgpt': {
+      id: '/uk/connect-to-chatgpt'
+      path: '/uk/connect-to-chatgpt'
+      fullPath: '/uk/connect-to-chatgpt'
+      preLoaderRoute: typeof UkConnectToChatgptRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/uk/connect-to-claude': {
       id: '/uk/connect-to-claude'
       path: '/uk/connect-to-claude'
@@ -258,10 +358,15 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   R404Route: R404Route,
+  ConnectToChatgptRoute: ConnectToChatgptRoute,
   ConnectToClaudeRoute: ConnectToClaudeRoute,
+  EsConnectToChatgptRoute: EsConnectToChatgptRoute,
   EsConnectToClaudeRoute: EsConnectToClaudeRoute,
+  PtBrConnectToChatgptRoute: PtBrConnectToChatgptRoute,
   PtBrConnectToClaudeRoute: PtBrConnectToClaudeRoute,
+  RuConnectToChatgptRoute: RuConnectToChatgptRoute,
   RuConnectToClaudeRoute: RuConnectToClaudeRoute,
+  UkConnectToChatgptRoute: UkConnectToChatgptRoute,
   UkConnectToClaudeRoute: UkConnectToClaudeRoute,
   EsIndexRoute: EsIndexRoute,
   PtBrIndexRoute: PtBrIndexRoute,

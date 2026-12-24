@@ -15,6 +15,8 @@ const en = {
   },
   footer: {
     links: {
+      connectChatGpt: "Connect ChatGPT",
+      connectClaude: "Connect Claude",
       tgSupport: "Telegram Support",
       runInBrowser: "Run in browser",
       runInTelegram: "Run in Telegram",
@@ -134,6 +136,8 @@ const ru: Translation = {
   },
   footer: {
     links: {
+      connectChatGpt: "Подключить ChatGPT",
+      connectClaude: "Подключить Claude",
       tgSupport: "Поддержка в Telegram",
       runInTelegram: "Запустить в Telegram",
       runInBrowser: "Запустить в браузере",
@@ -233,6 +237,8 @@ const es: Translation = {
   },
   footer: {
     links: {
+      connectChatGpt: "Conectar ChatGPT",
+      connectClaude: "Conectar Claude",
       tgSupport: "Soporte de Telegram",
       runInTelegram: "Ejecutar en Telegram",
       runInBrowser: "Ejecutar en el navegador",
@@ -323,6 +329,8 @@ const ptBr: Translation = {
   },
   footer: {
     links: {
+      connectChatGpt: "Conectar o ChatGPT",
+      connectClaude: "Conectar o Claude",
       tgSupport: "Suporte no Telegram",
       runInTelegram: "Executar no Telegram",
       runInBrowser: "Executar no navegador",
@@ -422,6 +430,8 @@ const uk: Translation = {
   },
   footer: {
     links: {
+      connectChatGpt: "Підключити ChatGPT",
+      connectClaude: "Підключити Claude",
       tgSupport: "Підтримка в Telegram",
       runInTelegram: "Запустити в Telegram",
       runInBrowser: "Запустити в браузері",

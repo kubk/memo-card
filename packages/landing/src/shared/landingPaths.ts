@@ -1,8 +1,15 @@
 import { LandingLanguage } from "api";
 
-export type LandingPage = "home" | "connectToClaude";
+export type AssistantPage = "connectToChatGpt" | "connectToClaude";
+export type LandingPage = "home" | AssistantPage;
+
+const pagePaths: Record<LandingPage, string> = {
+  home: "",
+  connectToChatGpt: "/connect-to-chatgpt",
+  connectToClaude: "/connect-to-claude",
+};
 
 export function getLandingPath(language: LandingLanguage, page: LandingPage) {
   const prefix = language === LandingLanguage.en ? "" : `/${language}`;
-  return page === "home" ? prefix || "/" : `${prefix}/connect-to-claude`;
+  return prefix + pagePaths[page] || "/";
 }

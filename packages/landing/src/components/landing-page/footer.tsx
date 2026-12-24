@@ -1,5 +1,6 @@
-import { ExternalLink, Github, Mail, Youtube } from "lucide-react";
+import { Bot, ExternalLink, Github, Mail, Youtube } from "lucide-react";
 import { LandingLanguage, links } from "api";
+import { getLandingPath } from "@/shared/landingPaths";
 import { Translation } from "@/shared/translations";
 
 export function Footer({
@@ -46,6 +47,16 @@ export function Footer({
           icon: ExternalLink,
           text: translation.footer.links.runInTelegram,
           href: links.appTelegram,
+        },
+        {
+          icon: Bot,
+          text: translation.footer.links.connectChatGpt,
+          href: getLandingPath(language, "connectToChatGpt"),
+        },
+        {
+          icon: Bot,
+          text: translation.footer.links.connectClaude,
+          href: getLandingPath(language, "connectToClaude"),
         },
       ],
     },

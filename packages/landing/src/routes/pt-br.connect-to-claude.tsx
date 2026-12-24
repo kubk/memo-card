@@ -1,12 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LandingLanguage } from "api";
 import {
-  ConnectToClaudePage,
-  getConnectToClaudeHead,
-} from "@/components/landing-page/connectToClaudePage";
+  ConnectAssistantPage,
+  getConnectAssistantHead,
+} from "@/components/landing-page/connectAssistantPage";
 
 export const Route = createFileRoute("/pt-br/connect-to-claude")({
   staticData: { language: LandingLanguage.ptBr },
-  head: () => getConnectToClaudeHead(LandingLanguage.ptBr),
-  component: () => <ConnectToClaudePage language={LandingLanguage.ptBr} />,
+  head: () => getConnectAssistantHead(LandingLanguage.ptBr, "connectToClaude"),
+  component: () => (
+    <ConnectAssistantPage
+      language={LandingLanguage.ptBr}
+      page="connectToClaude"
+    />
+  ),
 });

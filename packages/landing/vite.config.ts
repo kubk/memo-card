@@ -44,6 +44,7 @@ export default defineConfig({
       },
       pages: [
         ...translatedPages(""),
+        ...translatedPages("/connect-to-chatgpt"),
         ...translatedPages("/connect-to-claude"),
         { path: "/404", sitemap: { exclude: true } },
       ],
