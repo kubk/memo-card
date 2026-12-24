@@ -1,15 +1,12 @@
 import { Bot, ExternalLink, Github, Mail, Youtube } from "lucide-react";
 import { LandingLanguage, links } from "api";
 import { getLandingPath } from "@/shared/landingPaths";
-import { Translation } from "@/shared/translations";
+import { getTranslation, Translation } from "@/shared/translations";
 
-export function Footer({
-  language,
-  translation,
-}: {
-  language: LandingLanguage;
-  translation: Translation;
-}) {
+function getFooterLinkGroups(
+  language: LandingLanguage,
+  translation: Translation,
+) {
   const privacyPolicyHref =
     language === LandingLanguage.ru
       ? links.privacyPolicyRu
@@ -19,7 +16,7 @@ export function Footer({
       ? links.termsOfServiceRu
       : links.termsOfService;
 
-  const footerLinkGroups = [
+  return [
     {
       title: translation.footer.groupTitles.support,
       links: [
@@ -101,13 +98,34 @@ export function Footer({
       ],
     },
   ];
+}
 
+export function getFooterMarkdown(language: LandingLanguage) {
+  return getFooterLinkGroups(language, getTranslation(language))
+    .map(
+      (group) =>
+        `## ${group.title}\n\n${group.links
+          .map(
+            (link) => `- [${link.text}](${new URL(link.href, links.landing)})`,
+          )
+          .join("\n")}`,
+    )
+    .join("\n\n");
+}
+
+export function Footer({
+  language,
+  translation,
+}: {
+  language: LandingLanguage;
+  translation: Translation;
+}) {
   return (
     <footer className="bg-gray-50 py-12">
       <div className="container mx-auto px-4 max-w-(--breakpoint-lg) lg:max-w-5xl xl:max-w-6xl">
         <div>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            {footerLinkGroups.map((group) => (
+            {getFooterLinkGroups(language, translation).map((group) => (
               <div key={group.title}>
                 <h4 className="font-semibold mb-2">{group.title}</h4>
                 <ul className="space-y-2">

@@ -1,0 +1,35 @@
+# MemoCard
+
+> Flashcard app for learning languages and other subjects with spaced repetition, on the web and in Telegram
+
+## Pages
+
+- [MemoCard](https://memocard.org/index.md): features, MemoCard Pro and links to the app
+- [Connect MemoCard to ChatGPT](https://memocard.org/connect-to-chatgpt.md): requirements, setup steps, example prompts and what ChatGPT can do with your cards
+- [Connect MemoCard to Claude](https://memocard.org/connect-to-claude.md): requirements, setup steps, example prompts and what Claude can do with your cards
+
+## Translations
+
+- [MemoCard in Russian](https://memocard.org/ru.md)
+- [MemoCard in Spanish](https://memocard.org/es.md)
+- [MemoCard in Portuguese](https://memocard.org/pt-br.md)
+- [MemoCard in Ukrainian](https://memocard.org/uk.md)
+- [Connect to ChatGPT in Russian](https://memocard.org/ru/connect-to-chatgpt.md)
+- [Connect to Claude in Russian](https://memocard.org/ru/connect-to-claude.md)
+- [Connect to ChatGPT in Spanish](https://memocard.org/es/connect-to-chatgpt.md)
+- [Connect to Claude in Spanish](https://memocard.org/es/connect-to-claude.md)
+- [Connect to ChatGPT in Portuguese](https://memocard.org/pt-br/connect-to-chatgpt.md)
+- [Connect to Claude in Portuguese](https://memocard.org/pt-br/connect-to-claude.md)
+- [Connect to ChatGPT in Ukrainian](https://memocard.org/uk/connect-to-chatgpt.md)
+- [Connect to Claude in Ukrainian](https://memocard.org/uk/connect-to-claude.md)
+
+## App
+
+- [MemoCard in the browser](https://app.memocard.org): the web app
+- [MemoCard in Telegram](https://t.me/memo_card_bot): the Telegram bot and mini app
+- [GitHub](https://github.com/kubk/memo-card): source code
+
+## Optional
+
+- [Privacy Policy](https://app.memocard.org/privacy-policy)
+- [Terms of Service](https://app.memocard.org/terms-of-service)

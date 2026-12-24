@@ -28,6 +28,15 @@ const translatedPages = (page: string) =>
     },
   }));
 
+const markdownPages = (page: string) =>
+  languages.map((language) => {
+    const path = languagePath(language, page);
+    return {
+      path: path === "/" ? "/index.md" : `${path}.md`,
+      sitemap: { exclude: true },
+    };
+  });
+
 export default defineConfig({
   resolve: { tsconfigPaths: true },
   server: { port: 8080 },
@@ -43,9 +52,10 @@ export default defineConfig({
         autoStaticPathsDiscovery: false,
       },
       pages: [
-        ...translatedPages(""),
-        ...translatedPages("/connect-to-chatgpt"),
-        ...translatedPages("/connect-to-claude"),
+        ...["", "/connect-to-chatgpt", "/connect-to-claude"].flatMap((page) => [
+          ...translatedPages(page),
+          ...markdownPages(page),
+        ]),
         { path: "/404", sitemap: { exclude: true } },
       ],
       sitemap: {

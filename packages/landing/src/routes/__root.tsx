@@ -29,6 +29,7 @@ export const Route = createRootRoute({
       },
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/icon.png", sizes: "27x33", type: "image/png" },
+      { rel: "describedby", href: "/llms.txt" },
     ],
     scripts: import.meta.env.PROD
       ? [

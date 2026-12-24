@@ -266,6 +266,7 @@ const BENEFITS = [
   },
 ] as const;
 
+const proPlanUrl = `${links.appBrowser}/?type=plans&planType=pro`;
 const AUTO_ADVANCE_MS = 4500;
 const graphemeSegmenter = new Intl.Segmenter(undefined, {
   granularity: "grapheme",
@@ -273,6 +274,21 @@ const graphemeSegmenter = new Intl.Segmenter(undefined, {
 
 const splitGraphemes = (text: string) =>
   Array.from(graphemeSegmenter.segment(text), ({ segment }) => segment);
+
+export function getProPlanMarkdown(language: LandingLanguage) {
+  const translation = translations[language];
+
+  return `## ${translation.sectionTitle}
+
+${translation.sectionDescription}
+
+${BENEFITS.map(
+  (benefit) =>
+    `- ${translation[benefit.titleKey]}: ${translation[benefit.descriptionKey]}`,
+).join("\n")}
+
+[${translation.upgradePro}](${proPlanUrl})`;
+}
 
 export function ProPlanSection({ language }: { language: LandingLanguage }) {
   const translation = translations[language];
@@ -342,7 +358,7 @@ export function ProPlanSection({ language }: { language: LandingLanguage }) {
 
               <a
                 className="mt-auto flex min-h-14 items-center justify-center rounded-2xl bg-linear-to-r from-blue-600 via-blue-500 to-blue-600 px-5 py-3 text-center text-[17px] font-semibold text-white shadow-md transition duration-300 hover:from-blue-700 hover:via-blue-600 hover:to-blue-700 active:scale-[0.99]"
-                href={`${links.appBrowser}/?type=plans&planType=pro`}
+                href={proPlanUrl}
               >
                 {translation.upgradePro}
               </a>

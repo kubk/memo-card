@@ -3,7 +3,7 @@ import { LandingLanguage, links } from "api";
 import { getSeoLinks, getShareMeta } from "@/shared/landingHead";
 import { type AssistantPage, getLandingPath } from "@/shared/landingPaths";
 import { getTranslation } from "@/shared/translations";
-import { Footer } from "./footer";
+import { Footer, getFooterMarkdown } from "./footer";
 import { Header } from "./header";
 
 const en = (assistant: string) => ({
@@ -243,6 +243,52 @@ export function getConnectAssistantHead(
       }),
     ],
   };
+}
+
+export function getConnectAssistantMarkdown(
+  language: LandingLanguage,
+  page: AssistantPage,
+) {
+  const { name, pluginUrl, otherPage } = assistants[page];
+  const translation = translations[language](name);
+  const otherTranslation = translations[language](assistants[otherPage].name);
+  const bulletList = (items: string[]) =>
+    items.map((item) => `- ${item}`).join("\n");
+
+  return `# ${translation.title}
+
+${translation.intro}
+
+[${translation.openPlugin}](${pluginUrl})
+
+${otherTranslation.usingAssistant} [${otherTranslation.title}](${links.landing}${getLandingPath(language, otherPage)})
+
+## ${translation.requirementsTitle}
+
+${translation.requirements}
+
+## ${translation.connectTitle}
+
+${translation.connectSteps.map((step, index) => `${index + 1}. ${step}`).join("\n")}
+${page === "connectToChatGpt" ? `\n${translation.appHelp}\n` : ""}
+## ${translation.capabilitiesTitle}
+
+${bulletList(translation.capabilities)}
+
+## ${translation.examplesTitle}
+
+${bulletList(translation.examples)}
+
+## ${translation.disconnectTitle}
+
+${translation.disconnect}
+
+## ${translation.privacyTitle}
+
+${translation.privacy}
+
+${getFooterMarkdown(language)}
+`;
 }
 
 function Section({ title, children }: { title: string; children: ReactNode }) {

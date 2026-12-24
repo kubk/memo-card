@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as R404RouteImport } from './routes/404'
 import { Route as ConnectToChatgptRouteImport } from './routes/connect-to-chatgpt'
 import { Route as ConnectToClaudeRouteImport } from './routes/connect-to-claude'
+import { Route as Char123Char125DotmdRouteImport } from './routes/{$}[.]md'
 import { Route as EsIndexRouteImport } from './routes/es.index'
 import { Route as EsConnectToChatgptRouteImport } from './routes/es.connect-to-chatgpt'
 import { Route as EsConnectToClaudeRouteImport } from './routes/es.connect-to-claude'
@@ -44,6 +45,11 @@ const ConnectToChatgptRoute = ConnectToChatgptRouteImport.update({
 const ConnectToClaudeRoute = ConnectToClaudeRouteImport.update({
   id: '/connect-to-claude',
   path: '/connect-to-claude',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Char123Char125DotmdRoute = Char123Char125DotmdRouteImport.update({
+  id: '/{$}.md',
+  path: '/{$}.md',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EsIndexRoute = EsIndexRouteImport.update({
@@ -112,6 +118,7 @@ export interface FileRoutesByFullPath {
   '/404': typeof R404Route
   '/connect-to-chatgpt': typeof ConnectToChatgptRoute
   '/connect-to-claude': typeof ConnectToClaudeRoute
+  '/{$}.md': typeof Char123Char125DotmdRoute
   '/es/connect-to-chatgpt': typeof EsConnectToChatgptRoute
   '/es/connect-to-claude': typeof EsConnectToClaudeRoute
   '/pt-br/connect-to-chatgpt': typeof PtBrConnectToChatgptRoute
@@ -130,6 +137,7 @@ export interface FileRoutesByTo {
   '/404': typeof R404Route
   '/connect-to-chatgpt': typeof ConnectToChatgptRoute
   '/connect-to-claude': typeof ConnectToClaudeRoute
+  '/{$}.md': typeof Char123Char125DotmdRoute
   '/es/connect-to-chatgpt': typeof EsConnectToChatgptRoute
   '/es/connect-to-claude': typeof EsConnectToClaudeRoute
   '/pt-br/connect-to-chatgpt': typeof PtBrConnectToChatgptRoute
@@ -149,6 +157,7 @@ export interface FileRoutesById {
   '/404': typeof R404Route
   '/connect-to-chatgpt': typeof ConnectToChatgptRoute
   '/connect-to-claude': typeof ConnectToClaudeRoute
+  '/{$}.md': typeof Char123Char125DotmdRoute
   '/es/connect-to-chatgpt': typeof EsConnectToChatgptRoute
   '/es/connect-to-claude': typeof EsConnectToClaudeRoute
   '/pt-br/connect-to-chatgpt': typeof PtBrConnectToChatgptRoute
@@ -169,6 +178,7 @@ export interface FileRouteTypes {
     | '/404'
     | '/connect-to-chatgpt'
     | '/connect-to-claude'
+    | '/{$}.md'
     | '/es/connect-to-chatgpt'
     | '/es/connect-to-claude'
     | '/pt-br/connect-to-chatgpt'
@@ -187,6 +197,7 @@ export interface FileRouteTypes {
     | '/404'
     | '/connect-to-chatgpt'
     | '/connect-to-claude'
+    | '/{$}.md'
     | '/es/connect-to-chatgpt'
     | '/es/connect-to-claude'
     | '/pt-br/connect-to-chatgpt'
@@ -205,6 +216,7 @@ export interface FileRouteTypes {
     | '/404'
     | '/connect-to-chatgpt'
     | '/connect-to-claude'
+    | '/{$}.md'
     | '/es/connect-to-chatgpt'
     | '/es/connect-to-claude'
     | '/pt-br/connect-to-chatgpt'
@@ -224,6 +236,7 @@ export interface RootRouteChildren {
   R404Route: typeof R404Route
   ConnectToChatgptRoute: typeof ConnectToChatgptRoute
   ConnectToClaudeRoute: typeof ConnectToClaudeRoute
+  Char123Char125DotmdRoute: typeof Char123Char125DotmdRoute
   EsConnectToChatgptRoute: typeof EsConnectToChatgptRoute
   EsConnectToClaudeRoute: typeof EsConnectToClaudeRoute
   PtBrConnectToChatgptRoute: typeof PtBrConnectToChatgptRoute
@@ -266,6 +279,13 @@ declare module '@tanstack/react-router' {
       path: '/connect-to-claude'
       fullPath: '/connect-to-claude'
       preLoaderRoute: typeof ConnectToClaudeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/{$}.md': {
+      id: '/{$}.md'
+      path: '/{$}.md'
+      fullPath: '/{$}.md'
+      preLoaderRoute: typeof Char123Char125DotmdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/es/': {
@@ -360,6 +380,7 @@ const rootRouteChildren: RootRouteChildren = {
   R404Route: R404Route,
   ConnectToChatgptRoute: ConnectToChatgptRoute,
   ConnectToClaudeRoute: ConnectToClaudeRoute,
+  Char123Char125DotmdRoute: Char123Char125DotmdRoute,
   EsConnectToChatgptRoute: EsConnectToChatgptRoute,
   EsConnectToClaudeRoute: EsConnectToClaudeRoute,
   PtBrConnectToChatgptRoute: PtBrConnectToChatgptRoute,

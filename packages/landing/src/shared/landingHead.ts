@@ -1,5 +1,5 @@
 import { LandingLanguage, landingLanguages, links } from "api";
-import { getLandingPath, LandingPage } from "./landingPaths";
+import { getLandingPath, getMarkdownPath, LandingPage } from "./landingPaths";
 import { getTranslation } from "./translations";
 
 // Crawlers (X, Telegram, Slack) need an absolute image URL. Rename the file
@@ -58,6 +58,11 @@ export function getSeoLinks(language: LandingLanguage, page: LandingPage) {
 
   return [
     { rel: "canonical", href: url(language) },
+    {
+      rel: "alternate",
+      type: "text/markdown",
+      href: getMarkdownPath(language, page),
+    },
     ...landingLanguages.map((language) => ({
       rel: "alternate",
       hrefLang: language,
