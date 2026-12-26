@@ -17,7 +17,7 @@
     "export-public-code": "git-filter git-filter.config.json",
     "postinstall": "patch-package"
   },
-  "packageManager": "pnpm@9.15.0",
+  "packageManager": "pnpm@10.34.10",
   "pnpm": {
     "peerDependencyRules": {
       "allowedVersions": {
