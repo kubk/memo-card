@@ -1,6 +1,6 @@
 import { useRef, useState } from "preact/compat";
 import { addDays } from "date-fns";
-import { Screen } from "../shared/screen.tsx";
+import { FeatureScreen } from "../shared/feature-screen.tsx";
 import { useBackButton } from "../../lib/platform/use-back-button.ts";
 import { screenStore } from "../../store/screen-store.ts";
 import { useMainButton } from "../../lib/platform/use-main-button.ts";
@@ -43,11 +43,9 @@ export function FreezeCardsScreen() {
     screenStore.back();
   });
 
-  useMainButton(
-    t("freeze_title"),
-    store.freeze,
-    () => store.isFreezeButtonVisible,
-  );
+  useMainButton(t("freeze_title"), store.freeze, undefined, [], {
+    isDisabled: () => !store.comeBackDate,
+  });
   useProgress(() => store.cardsFreezeMutation.isPending);
 
   const openDatePicker = () => {
@@ -59,17 +57,20 @@ export function FreezeCardsScreen() {
   };
 
   return (
-    <Screen>
-      <FeatureHeader
-        icon={
-          <SnowflakeIcon
-            className="size-14 text-tile-turquoise"
-            strokeWidth={1.6}
-          />
-        }
-        title={t("freeze_title")}
-        description={t("freeze_description")}
-      />
+    <FeatureScreen
+      header={
+        <FeatureHeader
+          icon={
+            <SnowflakeIcon
+              className="size-14 text-tile-turquoise"
+              strokeWidth={1.6}
+            />
+          }
+          title={t("freeze_title")}
+          description={t("freeze_description")}
+        />
+      }
+    >
       <LabelGroup title={t("freeze_come_back")}>
         <List
           items={choices.map((choice) => {
@@ -121,6 +122,6 @@ export function FreezeCardsScreen() {
           })}
         />
       </LabelGroup>
-    </Screen>
+    </FeatureScreen>
   );
 }

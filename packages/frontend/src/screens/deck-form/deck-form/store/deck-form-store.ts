@@ -11,10 +11,6 @@ import {
 import { makeAutoObservable } from "mobx";
 import { screenStore } from "../../../../store/screen-store.ts";
 import { Route } from "../../../../store/routing/route-types.ts";
-import {
-  getCardQuery,
-  toCardQueryParams,
-} from "../../../../store/routing/card-query.ts";
 import { deckListStore } from "../../../../store/deck-list-store.ts";
 import { showConfirm } from "../../../../lib/platform/show-confirm.ts";
 import {
@@ -29,7 +25,6 @@ import { assert } from "api";
 import { t } from "../../../../translations/t.ts";
 import { api } from "../../../../api/trpc-api.ts";
 import { wysiwygStore } from "../../../../store/wysiwyg-store.ts";
-import { deckDetailsStore } from "../../../../store/deck-details-store.ts";
 
 type DeckCardOptions = DeckCardDbType["options"];
 type DeckSpeakField = NonNullable<DeckWithCardsDbType["speakField"]>;
@@ -220,63 +215,7 @@ export class DeckFormStore {
   }
 
   private getDeckIdFromScreen(screen: Route): string | undefined {
-    switch (screen.type) {
-      case "deckForm":
-        return screen.deckId;
-      case "speakingCards":
-        return screen.deckId;
-      default:
-        return undefined;
-    }
-  }
-
-  goToSpeakingCards() {
-    if (!this.deckForm?.id) return;
-    if (!this.validateBeforeNavigate()) return;
-    screenStore.push({ type: "speakingCards", deckId: this.deckForm.id });
-  }
-
-  goToCardList() {
-    if (!this.deckForm?.id) return;
-    if (!this.validateBeforeNavigate()) return;
-    const deck = deckListStore.searchDeckById(this.deckForm.id);
-    if (deck) {
-      deckDetailsStore.setDeck(deck);
-    }
-    screenStore.push({
-      type: "cardList",
-      deckId: this.deckForm.id,
-      ...this.getFilterParams(),
-    });
-  }
-
-  private validateBeforeNavigate(): boolean {
-    if (!this.deckForm) return false;
-    if (!isFormValid(this.deckForm)) {
-      formTouchAll(this.deckForm);
-      return false;
-    }
-    return true;
-  }
-
-  async quitSpeakingCardsScreen() {
-    if (!this.deckForm) {
-      return;
-    }
-    if (!isFormDirty(this.deckForm)) {
-      screenStore.back();
-      return;
-    }
-    const isConfirmed = await showConfirm(t("quit_without_saving"));
-    if (isConfirmed) {
-      screenStore.back();
-    }
-  }
-
-  saveSpeakingCards() {
-    this.onDeckSave(() => {
-      screenStore.back();
-    });
+    return screen.type === "deckForm" ? screen.deckId : undefined;
   }
 
   get isSpeakingCardsEnabled(): boolean {
@@ -308,25 +247,6 @@ export class DeckFormStore {
     }
   }
 
-  private getFilterParams() {
-    return toCardQueryParams(getCardQuery(screenStore.screen));
-  }
-
-  navigateToNewCard() {
-    assert(this.deckForm, "navigateToNewCard: form is empty");
-    assert(this.deckForm.id, "navigateToNewCard: deckId is empty");
-    if (!isFormValid(this.deckForm)) {
-      formTouchAll(this.deckForm);
-      return;
-    }
-
-    screenStore.push({
-      type: "deckForm",
-      deckId: this.deckForm.id,
-      cardId: "new",
-    });
-  }
-
   async executeViaConfirm(redirect: () => void) {
     assert(this.deckForm, "onDeckBack: form is empty");
     if (isFormEmpty(this.deckForm) || !isFormDirty(this.deckForm)) {
@@ -336,6 +256,9 @@ export class DeckFormStore {
 
     const confirmed = await showConfirm(t("deck_form_quit_deck_confirm"));
     if (confirmed) {
+      // The card form keeps this store, so the changes must not come back later
+      this.deckForm = undefined;
+      this.loadForm();
       redirect();
     }
   }
@@ -374,6 +297,10 @@ export class DeckFormStore {
         title: this.deckForm.title.value,
         description: this.deckForm.description.value || null,
         folderId: this.deckForm.folderId,
+        speakLocale: this.deckForm.speakingCardsLocale.value,
+        speakField: this.deckForm.speakingCardsField.value,
+        speakFrontAfterAnswer:
+          this.deckForm.speakingCardsFrontAfterAnswer.value,
       });
 
       if (!deckResult.ok) {

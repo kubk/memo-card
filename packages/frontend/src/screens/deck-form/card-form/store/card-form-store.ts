@@ -139,7 +139,7 @@ export class CardFormStore {
     this.onQuitCard(() => {
       if (!this.deckId) return;
       this.cardInnerScreen.onChange(null);
-      screenStore.push({ type: "speakingCards", deckId: this.deckId });
+      screenStore.push({ type: "deckForm", deckId: this.deckId });
     });
   }
 

@@ -118,6 +118,44 @@ export class CardUnderReviewStore implements LimitedCardUnderReviewStore {
     this.state = state;
   }
 
+  // Returns a function that puts back the state from before an answer
+  saveReviewState() {
+    const {
+      due,
+      stability,
+      difficulty,
+      elapsedDays,
+      scheduledDays,
+      learningSteps,
+      reps,
+      lapses,
+      fsrsState,
+      lastReviewDate,
+      answer,
+      isAgain,
+      isOpened,
+      state,
+    } = this;
+    return () => {
+      Object.assign(this, {
+        due,
+        stability,
+        difficulty,
+        elapsedDays,
+        scheduledDays,
+        learningSteps,
+        reps,
+        lapses,
+        fsrsState,
+        lastReviewDate,
+        answer,
+        isAgain,
+        isOpened,
+        state,
+      });
+    };
+  }
+
   speak() {
     speakCard(this.voicePlayer);
   }

@@ -1,9 +1,5 @@
 import React from "preact/compat";
-import {
-  Card,
-  IDK_ID,
-  LimitedCardUnderReviewStore,
-} from "../shared/card/card.tsx";
+import { Card, LimitedCardUnderReviewStore } from "../shared/card/card.tsx";
 import { Button } from "../../ui/button.tsx";
 import { Hotkey } from "../../ui/hotkey.tsx";
 import { t } from "../../translations/t.ts";
@@ -15,6 +11,9 @@ import {
   reviewOutcomeLabels,
 } from "./shared/review-outcome-styles.ts";
 import { cn } from "../../ui/cn.ts";
+import { QuizOptions } from "./quiz-options.tsx";
+
+const IDK_ID = "idk";
 
 type Props = {
   card?: LimitedCardUnderReviewStore | null;
@@ -152,52 +151,35 @@ export function CardReviewWithControls(props: Props) {
           </div>
         )}
 
-        {card && card.answerType === "choice_single" && !card.isOpened && (
-          <div
-            className={cn(
-              bottomControlsClassName,
-              "flex-col items-center gap-1 [&>button]:flex-1",
-            )}
-          >
-            {card.answers.map((answer) => (
+        {card && card.answerType === "choice_single" && (
+          <div className={cn(bottomControlsClassName, "flex-col gap-1")}>
+            <QuizOptions key={card.id} card={card} />
+            {card.isOpened ? (
+              cardOpenedRow || (
+                <Button
+                  onClick={() => {
+                    onReviewCardWithAnswers();
+                  }}
+                >
+                  {t("next")}
+                </Button>
+              )
+            ) : (
               <Button
-                key={answer.id}
                 variant="outline"
                 onClick={() => {
-                  card.openWithAnswer(answer);
+                  card.openWithAnswer({
+                    id: IDK_ID,
+                    text: "",
+                    isCorrect: false,
+                  });
                 }}
               >
-                {answer.text}
+                {t("review_idk")}
               </Button>
-            ))}
-            <Button
-              variant="outline"
-              onClick={() => {
-                card.openWithAnswer({ id: IDK_ID, text: "", isCorrect: false });
-              }}
-            >
-              {t("review_idk")}
-            </Button>
+            )}
           </div>
         )}
-        {card && card.answerType === "choice_single" && card.isOpened ? (
-          <div
-            className={cn(
-              bottomControlsClassName,
-              "items-center gap-4 [&>button]:flex-1",
-            )}
-          >
-            {cardOpenedRow || (
-              <Button
-                onClick={() => {
-                  onReviewCardWithAnswers();
-                }}
-              >
-                {t("next")}
-              </Button>
-            )}
-          </div>
-        ) : null}
       </div>
     </>
   );

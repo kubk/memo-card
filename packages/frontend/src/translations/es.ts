@@ -17,6 +17,11 @@ export const es = {
       other: "repasos",
     });
   },
+  study_new_cards_label: ({ count }: { count: number }) => {
+    return count === 1
+      ? `Estudiar ${count} nueva tarjeta`
+      : `Estudiar ${count} nuevas tarjetas`;
+  },
   review_cards_label: ({ count }: { count: number }) => {
     return selectPluralForm("es", count, {
       one: `Revisar ${count} tarjeta`,
@@ -34,9 +39,6 @@ export const es = {
       one: `${count} nueva tarjeta`,
       other: `${count} nuevas tarjetas`,
     });
-  },
-  days_ago: ({ daysText }: { daysText: string }) => {
-    return `hace ${daysText} días`;
   },
   review_again_interval: "<10 min",
   review_interval: ({ value, unit }: ReviewInterval) => {
@@ -61,8 +63,7 @@ export const es = {
   discount_label: ({ discount }: { discount: string }) => {
     return `Descuento ${discount}`;
   },
-  navigation_main: "Inicio",
-  navigation_review: "Repasar",
+  navigation_catalog: "Catálogo",
   leaderboard: "Clasificación",
   leaderboard_this_week: "Esta semana",
   leaderboard_top_ten: "Top 10",
@@ -110,7 +111,8 @@ export const es = {
   yes_no: "Recordar",
   card_answer_type: "Tipo de tarjeta",
   answer_type_explanation_choice: `Una tarjeta con opciones de respuesta`,
-  answer_type_explanation_remember: `Una tarjeta con botones "Recordar" y "No recordar"`,
+  answer_type_explanation_remember:
+    "Tú valoras qué tan bien recuerdas la tarjeta",
   answer_type_choice: "Elección",
   profile_section: "Perfil",
   folder_form_quit_card_confirm: "¿Salir sin guardar la carpeta?",
@@ -135,8 +137,7 @@ export const es = {
   payment_until_date: "Hasta [date]",
   payment_renews_on: "Se renueva el [date]",
   payment_cancel_subscription: "Cancelar suscripción",
-  payment_cancel_subscription_confirm:
-    "¿Cancelar la suscripción? Mantendrás el acceso hasta que termine el período pagado",
+  payment_cancel_subscription_confirm: "¿Cancelar la suscripción?",
   payment_cancel_subscription_error: "No se pudo cancelar la suscripción",
   payment_title: "Pago",
   payment_choose_duration: "Elige la duración",
@@ -164,16 +165,11 @@ export const es = {
   card_preview: "Vista previa",
   more: "Más",
   review_folder: "Repasar carpeta",
-  folder_description: "Una colección de mazos",
-  add_deck_short: "Mazo",
   folder: "Carpeta",
-  deck_description: "Una colección de tarjetas",
+  new_deck: "Nuevo mazo",
+  new_folder: "Nueva carpeta",
   deck: "Mazo",
-  create: "Crear",
-  create_deck_option: "Mazo",
-  create_folder_option: "Carpeta",
   edit_folder: "Editar carpeta",
-  add_folder: "Añadir carpeta",
   add_deck_to_folder: "Añadir mazo a la carpeta",
   decks_in_other_folders: "Mazos en otras carpetas",
   no_decks_to_add: "No hay más mazos para añadir",
@@ -185,7 +181,6 @@ export const es = {
   deselect_all: "Deseleccionar todo",
   select: "Seleccionar",
   selected: "Seleccionado",
-  add_deck: "Añadir mazo",
   deck_form_remove_card_confirm:
     "¿Estás seguro de que quieres eliminar la tarjeta?",
   deck_form_remove_cards_confirm:
@@ -197,8 +192,6 @@ export const es = {
   view: "Ver",
   view_more: ({ count }: { count: number }) => `Ver más (${count})`,
   all_decks_reviewed: `¡Increíble trabajo! 🌟 Has repasado todos los mazos por ahora. Vuelve más tarde para más.`,
-  public_decks: "Mazos públicos",
-  explore_public_decks: "Más mazos",
   news_and_updates: "Noticias y actualizaciones",
   telegram_channel: "Canal de Telegram",
   settings: "Configuración",
@@ -219,6 +212,7 @@ export const es = {
   category_History: "Historia",
   category_Chemistry: "Química",
   category_Spanish: "Español",
+  category_French: "Francés",
   save: "Guardar",
   add_card: "Añadir tarjeta",
   add_card_short: "Añadir",
@@ -237,9 +231,9 @@ export const es = {
   title: "Título",
   description: "Descripción",
   speaking_cards_enable: "Activar la voz",
-  speaking_cards: "Tarjetas habladas",
   voice_language: "Idioma de voz",
   speak_front_after_answer: "Voz tras la respuesta",
+  show_example: "Mostrar un ejemplo",
   speaking_card: "Voz",
   card_voice_recording: "Grabación de audio",
   card_voiceover_deck_hint:
@@ -271,8 +265,9 @@ export const es = {
   delete_item_description_folder: "Esta carpeta se eliminará de tu colección",
   delete_item_remove_for_others_folder: "Eliminar para todos los usuarios",
   delete: "Eliminar",
+  no_cards_to_review_in_folder:
+    "¡Increíble trabajo! 🌟 Has repasado todas las tarjetas en esta carpeta por ahora. Vuelve más tarde para más.",
   no_cards_to_review_in_deck: `¡Increíble trabajo! 🌟 Has repasado todas las tarjetas en este mazo por ahora. Vuelve más tarde para más.`,
-  no_cards_to_review_all: `¡Increíble trabajo! 🌟 Has repasado todas las tarjetas por hoy. Vuelve más tarde para más.`,
   review_show_answer: "Mostrar respuesta",
   share: "Compartir",
   share_link: "Enlace",
@@ -289,7 +284,6 @@ export const es = {
   deck_category: "Categoría del mazo",
   validation_required: "Este campo es obligatorio",
   share_link_copied: "El enlace se ha copiado en el portapapeles",
-  settings_support_hint: "Si tienes algún problema, pregunta o sugerencia",
   settings_contact_support: "Soporte en Telegram",
   go_back: "Volver",
   user_stats_page: "Mi estadística",
@@ -305,28 +299,8 @@ export const es = {
   user_stats_streaks: "Rachas",
   user_stats_current_streak: "Racha actual",
   user_stats_best_streak: "Mejor racha",
-  teacher_stats_students: "Estudiantes",
-  teacher_stats_decks_shared: "Mazos en estudio",
-  teacher_stats_no_decks:
-    "Primero crea y comparte un mazo. Los estudiantes que agreguen tus mazos aparecerán aquí.",
-  teacher_stats_top_students: "Mejores estudiantes",
-  teacher_stats_no_student_activity:
-    "Aún no hay actividad de estudiantes. Comparte un enlace del mazo con tu clase.",
-  teacher_stats_top_decks: "Mejores mazos",
-  teacher_stats_no_deck_activity:
-    "Los mazos con estudiantes aún no tienen actividad.",
-  teacher_stats_all_students: "Todos los estudiantes",
-  teacher_stats_no_students: "Aún no hay estudiantes.",
-  teacher_stats_all_decks: "Todos los mazos",
-  teacher_stats_no_shared_decks: "Aún no hay mazos con estudiantes.",
-  teacher_stats_see_all: "Ver todo",
-  teacher_stats_last_repeat: "Último repaso",
-  teacher_stats_decks: "Mazos",
-  teacher_stats_seen: "Vistas",
-  teacher_stats_due: "Pendientes",
-  teacher_stats_repeats: "Repasos",
-  teacher_stats_users: "Usuarios",
-  teacher_stats_yesterday: "Ayer",
+  user_stats_see_all: "Ver todo",
+  user_stats_repeats: "Repasos",
   validate_positive: "Por favor, introduce un número positivo",
   freeze_title: "Congelar tarjetas",
   freeze_come_back: "Las tarjetas vuelven",
@@ -338,8 +312,6 @@ export const es = {
     "¿Necesitas un descanso? Pausa los repasos y recordatorios hasta que vuelvas",
   freeze_confirm: ({ date }: { date: string }) =>
     `¿Congelar hasta el ${date}? No se puede deshacer`,
-  settings_freeze_limit_hint:
-    "Pospón el estudio de las tarjetas o limita cuántas repasas al día",
   daily_limit_title: "Límite diario",
   off: "Desactivado",
   daily_limit_cards_per_day: "Tarjetas al día",
@@ -351,13 +323,12 @@ export const es = {
     }),
   daily_limit_custom: "Personalizado",
   daily_limit_description:
-    "Estudia un número fijo de tarjetas al día. Las demás esperarán hasta mañana",
+    "Estudia un número fijo de tarjetas al día. Las demás se ocultarán",
   daily_limit_reached_title: "Has alcanzado el límite de hoy 🎉",
   daily_limit_reached_message:
     "¡Buen trabajo! Descansa, las demás tarjetas esperarán hasta mañana",
   error_solving: "Estamos resolviendo el problema",
   error_network: "Comprueba tu conexión a internet e inténtalo de nuevo",
-  quit_without_saving: "¿Salir sin guardar?",
   error: "Error",
 
   // Global Search
@@ -379,8 +350,8 @@ export const es = {
     "La aplicación utiliza un algoritmo de repetición espaciada con fundamento científico, basado en la curva del olvido de Ebbinghaus. Esto ayuda a memorizar idiomas, datos o cualquier información de forma eficaz, mostrando las tarjetas justo cuando es necesario repasarlas.",
   about_paragraph_4:
     "MemoCard ganó un premio en el concurso. Hoy, miles de personas lo utilizan para aprender y memorizar mejor.",
-  about_visit_website: "Visitar sitio web →",
-  about_github_frontend: "Repositorio de GitHub del frontend →",
+  about_visit_website: "Visitar sitio web",
+  about_github_frontend: "Repositorio de GitHub del frontend",
 
   // Wysiwyg Help
   wysiwyg_help_title: "Guía de formato de texto",
@@ -425,6 +396,7 @@ export const es = {
   anki_import_success: "Mazo de Anki importado",
 
   // Skip card
+  undo_last_answer: "Deshacer la última respuesta",
   skip_card_for_now: "Saltar por ahora",
   skip_card_confirm:
     "¿Saltar esta tarjeta? Estará oculta hasta tu próximo repaso",
@@ -462,7 +434,7 @@ export const es = {
   proOrganizeDetail: "Todas las tarjetas conservaron su historial de repaso",
   introTitle: "Conecta ChatGPT a MemoCard",
   introDescription:
-    "ChatGPT creará mazos, añadirá ejemplos y corregirá tus tarjetas. Añade el plugin de MemoCard e inicia sesión con Telegram",
+    "ChatGPT creará mazos, añadirá ejemplos y corregirá tus tarjetas",
   openChatGpt: "Abrir ChatGPT",
   tryAgentTitle: "Pregúntale a ChatGPT",
   decksCountPrompt: "¿Cuántos mazos tengo en MemoCard?",

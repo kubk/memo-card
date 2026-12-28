@@ -7,16 +7,22 @@
     --app-bottom-inset: env(safe-area-inset-bottom);
     --app-route-bottom-inset: var(--app-bottom-inset);
     --app-bottom-control-gap: 1rem;
-    --app-bottom-control-offset: calc(var(--app-bottom-inset) + var(--app-bottom-control-gap));
+    --app-bottom-control-offset: calc(
+      var(--app-bottom-inset) + var(--app-bottom-control-gap)
+    );
     --app-top-control-offset: calc(
-      var(--app-safe-area-top) + var(--app-content-safe-area-top) + var(--app-bottom-control-gap)
+      var(--app-safe-area-top) + var(--app-content-safe-area-top) +
+        var(--app-bottom-control-gap)
     );
   }
 
   :root[data-platform="telegram"] {
     /* Telegram for Android can report a viewport taller than the WebView, which lets the whole page scroll */
     --app-viewport-height: min(var(--tg-viewport-height, 100vh), 100vh);
-    --app-safe-area-top: var(--tg-safe-area-inset-top, env(safe-area-inset-top));
+    --app-safe-area-top: var(
+      --tg-safe-area-inset-top,
+      env(safe-area-inset-top)
+    );
     --app-content-safe-area-top: var(--tg-content-safe-area-inset-top, 0rem);
     --app-bottom-inset: calc(
       var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom)) +

@@ -21,6 +21,13 @@ export const ru = {
       other: "повторения",
     });
   },
+  study_new_cards_label: ({ count }: { count: number }) => {
+    return selectPluralForm("ru", count, {
+      one: `Изучить ${count} новую карточку`,
+      few: `Изучить ${count} новые карточки`,
+      other: `Изучить ${count} новых карточек`,
+    });
+  },
   review_cards_label: ({ count }: { count: number }) => {
     return selectPluralForm("ru", count, {
       one: `Повторить ${count} карточку`,
@@ -43,9 +50,6 @@ export const ru = {
       many: `${count} новых карточек`,
       other: `${count} новые карточки`,
     });
-  },
-  days_ago: ({ daysText }: { daysText: string }) => {
-    return `${daysText} дн. назад`;
   },
   review_again_interval: "<10 мин",
   review_interval: ({ value, unit }: ReviewInterval) => {
@@ -70,8 +74,7 @@ export const ru = {
   discount_label: ({ discount }: { discount: string }) => {
     return `Скидка ${discount}`;
   },
-  navigation_main: "Главная",
-  navigation_review: "Повторение",
+  navigation_catalog: "Каталог",
   leaderboard: "Рейтинг",
   leaderboard_this_week: "На этой неделе",
   leaderboard_top_ten: "Топ 10",
@@ -139,8 +142,7 @@ export const ru = {
   payment_until_date: "До [date]",
   payment_renews_on: "Продление [date]",
   payment_cancel_subscription: "Отменить подписку",
-  payment_cancel_subscription_confirm:
-    "Отменить подписку? Доступ останется до конца оплаченного периода",
+  payment_cancel_subscription_confirm: "Отменить подписку?",
   payment_cancel_subscription_error: "Не удалось отменить подписку",
   payment_choose_duration: "Длительность",
   payment_choose_subscription: "Подписка",
@@ -163,17 +165,12 @@ export const ru = {
   card_preview: "Просмотр",
   more: "Ещё",
   deck: "Колода",
-  create: "Создать",
-  create_deck_option: "Колоду",
-  add_deck_short: "Колода",
-  deck_description: "Набор карточек для изучения",
   folder: "Папка",
-  create_folder_option: "Папку",
-  folder_description: "Группа колод для организации",
+  new_deck: "Новая колода",
+  new_folder: "Новая папка",
   review_folder: "Пройти папку",
   add_deck_to_folder: "Добавить колоду в папку",
   decks_in_other_folders: "Колоды в других папках",
-  add_folder: "Добавить папку",
   edit_folder: "Редактировать папку",
   no_decks_to_add: "Больше нет колод для добавления",
   decks: "Колоды",
@@ -184,15 +181,12 @@ export const ru = {
   deselect_all: "Снять выделение",
   select: "Выбрать",
   selected: "Выбрано",
-  add_deck: "Добавить колоду",
   add: "Добавить",
   edit_deck: "Редактировать",
   edit: "Изменить",
   view: "Просмотр",
   view_more: ({ count }: { count: number }) => `Показать ещё (${count})`,
   all_decks_reviewed: `Отличная работа! 🌟 Все колоды пройдены. Возвращайтесь позже за новыми.`,
-  public_decks: "Публичные колоды",
-  explore_public_decks: "Больше колод",
   edit_card: "Редактировать",
   news_and_updates: "Новости и обновления",
   telegram_channel: "Телеграм канал",
@@ -218,6 +212,7 @@ export const ru = {
   category_History: "История",
   category_Chemistry: "Химия",
   category_Spanish: "Испанский",
+  category_French: "Французский",
   save: "Сохранить",
   add_card: "Добавить карточку",
   card_front_title: "Лицевая сторона",
@@ -235,9 +230,9 @@ export const ru = {
   title: "Название",
   description: "Описание",
   speaking_cards_enable: "Включить озвучку",
-  speaking_cards: "Озвучка карточек",
   voice_language: "Язык озвучки",
   speak_front_after_answer: "Озвучка после ответа",
+  show_example: "Показать пример",
   speaking_card: "Озвучка",
   card_voice_recording: "Аудиозапись",
   card_voiceover_deck_hint: "Настройте язык озвучки в [link:настройках колоды]",
@@ -271,8 +266,9 @@ export const ru = {
   delete_item_description_folder: "Папка будет удалена из коллекции",
   delete_item_remove_for_others_folder: "Удалить у всех пользователей",
   delete: "Удалить",
+  no_cards_to_review_in_folder:
+    "Отличная работа! 🌟 Вы прошли все карточки в этой папке. Возвращайтесь позже за новыми.",
   no_cards_to_review_in_deck: `Отличная работа! 🌟 Вы прошли все карточки в этой колоде. Возвращайтесь позже за новыми.`,
-  no_cards_to_review_all: `Отличная работа! 🌟 Вы повторили все карточки на сегодня`,
   review_show_answer: "Показать ответ",
   share: "Поделиться",
   share_link: "Ссылка",
@@ -292,7 +288,6 @@ export const ru = {
   share_link_copied: "Ссылка скопирована",
   go_back: "Назад",
   settings_contact_support: "Поддержка Telegram",
-  settings_support_hint: "Если у вас есть вопросы, проблемы или предложения",
   user_stats_page: "Моя статистика",
   user_stats_daily_page: "Повторения по дням",
   user_stats_card_reviews: "Повторения карточек",
@@ -306,31 +301,13 @@ export const ru = {
   user_stats_streaks: "Стрики",
   user_stats_current_streak: "Текущий стрик",
   user_stats_best_streak: "Лучший стрик",
-  teacher_stats_students: "Ученики",
-  teacher_stats_decks_shared: "Колоды в обучении",
-  teacher_stats_no_decks:
-    "Сначала создайте и поделитесь колодой. Ученики, которые добавят ваши колоды, появятся здесь.",
-  teacher_stats_top_students: "Лучшие ученики",
-  teacher_stats_no_student_activity:
-    "Активности учеников пока нет. Поделитесь ссылкой на колоду с классом.",
-  teacher_stats_top_decks: "Лучшие колоды",
-  teacher_stats_no_deck_activity: "В колодах у учеников пока нет активности.",
-  teacher_stats_all_students: "Все ученики",
-  teacher_stats_no_students: "Учеников пока нет.",
-  teacher_stats_all_decks: "Все колоды",
-  teacher_stats_no_shared_decks: "Ученики еще не добавили ваши колоды.",
-  teacher_stats_see_all: "Все",
-  teacher_stats_last_repeat: "Последнее повторение",
-  teacher_stats_decks: "Колоды",
-  teacher_stats_seen: "Изучено",
-  teacher_stats_due: "Пора",
-  teacher_stats_repeats: "Повторы",
-  teacher_stats_users: "Ученики",
-  teacher_stats_yesterday: "Вчера",
+  user_stats_see_all: "Все",
+  user_stats_repeats: "Повторы",
   card_answer_type: "Тип карточки",
   yes_no: "Помню",
   answer_type_choice: "Тест",
-  answer_type_explanation_remember: `Карточка с кнопками "Помню" и "Не помню"`,
+  answer_type_explanation_remember:
+    "Вы сами оцениваете, насколько хорошо помните карточку",
   answer_type_explanation_choice: `Карточка с вариантами ответов`,
   freeze_title: "Заморозить карточки",
   freeze_come_back: "Карточки вернутся",
@@ -348,8 +325,6 @@ export const ru = {
   freeze_confirm: ({ date }: { date: string }) =>
     `Заморозить до ${date}? Это нельзя отменить`,
   validate_positive: "Пожалуйста, введите положительное число",
-  settings_freeze_limit_hint:
-    "Отложите изучение карточек или ограничьте их число в день",
   daily_limit_title: "Лимит в день",
   off: "Выключено",
   daily_limit_cards_per_day: "Карточек в день",
@@ -362,13 +337,12 @@ export const ru = {
     }),
   daily_limit_custom: "Свой",
   daily_limit_description:
-    "Учите заданное число карточек в день. Остальные подождут до завтра",
+    "Учите заданное число карточек в день. Остальные будут скрыты",
   daily_limit_reached_title: "Лимит на сегодня выполнен 🎉",
   daily_limit_reached_message:
     "Отличная работа! Отдохните, остальные карточки подождут до завтра",
   error_solving: "Мы решаем проблему",
   error_network: "Проверьте подключение к интернету и попробуйте снова",
-  quit_without_saving: "Выйти без сохранения?",
 
   // Global Search
   global_search_placeholder: "Поиск колод, папок, карточек",
@@ -389,8 +363,8 @@ export const ru = {
     "Приложение использует научно обоснованный алгоритм интервального повторения на основе кривой забывания Эббингауза. Это помогает эффективно запоминать языки, факты или любую информацию, показывая карточки именно тогда, когда их нужно повторить.",
   about_paragraph_4:
     "MemoCard получил приз в конкурсе. Сегодня тысячи людей используют его для лучшего обучения и запоминания.",
-  about_visit_website: "Посетить сайт →",
-  about_github_frontend: "GitHub репозиторий фронтенда →",
+  about_visit_website: "Посетить сайт",
+  about_github_frontend: "GitHub репозиторий фронтенда",
 
   // Wysiwyg Help
   wysiwyg_help_title: "Как форматировать текст",
@@ -435,6 +409,7 @@ export const ru = {
   anki_import_success: "Колода Anki импортирована",
 
   // Skip card
+  undo_last_answer: "Отменить последний ответ",
   skip_card_for_now: "Пропустить",
   skip_card_confirm:
     "Пропустить карточку? Она будет скрыта до следующего повторения",
@@ -471,7 +446,7 @@ export const ru = {
   proOrganizeDetail: "История повторений всех карточек сохранена",
   introTitle: "Подключите ChatGPT к MemoCard",
   introDescription:
-    "ChatGPT будет создавать колоды, добавлять примеры и исправлять карточки. Добавьте плагин MemoCard и войдите через Telegram",
+    "ChatGPT будет создавать колоды, добавлять примеры и исправлять карточки",
   openChatGpt: "Открыть ChatGPT",
   tryAgentTitle: "Спросите ChatGPT",
   decksCountPrompt: "Сколько у меня колод в MemoCard?",

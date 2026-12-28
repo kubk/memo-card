@@ -4,14 +4,11 @@ import { screenStore } from "./screen-store.ts";
 
 export type BottomNavigationTab =
   | "main"
+  | "catalog"
   | "leaderboard"
-  | "settings"
-  | "review";
+  | "settings";
 
 class BottomNavigationStore {
-  // The Review tab also hosts the card review, which has no tab bar
-  isReviewSelectorOpen = false;
-
   constructor() {
     makeAutoObservable(this, {}, { autoBind: true });
   }
@@ -28,22 +25,15 @@ class BottomNavigationStore {
     if (screenType === "userSettings") {
       return "settings";
     }
-    if (screenType === "reviewCustom") {
-      return "review";
+    if (screenType === "deckCatalog") {
+      return "catalog";
     }
 
     return null;
   }
 
   get isVisible() {
-    return (
-      this.activeTab !== null &&
-      (this.activeTab !== "review" || this.isReviewSelectorOpen)
-    );
-  }
-
-  setReviewSelectorOpen(isOpen: boolean) {
-    this.isReviewSelectorOpen = isOpen;
+    return this.activeTab !== null;
   }
 
   navigate(tab: BottomNavigationTab) {
@@ -66,7 +56,7 @@ class BottomNavigationStore {
       return;
     }
 
-    screenStore.push({ type: "reviewCustom" }, { transition: "instant" });
+    screenStore.push({ type: "deckCatalog" }, { transition: "instant" });
   }
 }
 

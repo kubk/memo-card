@@ -11,6 +11,7 @@ import { removeAllTags } from "../../lib/sanitize-html/remove-all-tags.ts";
 import { sanitizeTextForCard } from "../../lib/sanitize-html/sanitize-text-for-card.ts";
 import { toViewerMediaUrls } from "../../lib/urls/proxy-urls.ts";
 import { ChevronIcon } from "../../ui/chevron-icon.tsx";
+import { FullScreenLoader } from "../../ui/full-screen-loader.tsx";
 import { t } from "../../translations/t.ts";
 
 function getFieldDisplayName(fieldName: SearchField): string {
@@ -33,6 +34,10 @@ function getFieldDisplayName(fieldName: SearchField): string {
 export function SearchResults() {
   if (!globalSearchStore.isSearchActive) {
     return null;
+  }
+
+  if (!deckListStore.myInfo) {
+    return <FullScreenLoader height="8rem" />;
   }
 
   const deckResults = globalSearchStore.deckResults;

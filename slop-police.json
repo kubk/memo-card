@@ -4,7 +4,8 @@
     "packages/frontend/tsconfig.app.json",
     "packages/frontend/tsconfig.node.json",
     "packages/landing/tsconfig.json",
-    "packages/anki-bot/tsconfig.json"
+    "packages/anki-bot/tsconfig.json",
+    "packages/mobile/tsconfig.json"
   ],
   "ignore": [
     "**/routeTree.gen.ts",
@@ -32,7 +33,9 @@
     "packages/frontend/playground/main.tsx",
     "packages/landing/src/routes/**/*.tsx",
     "packages/landing/src/router.tsx",
-    "packages/landing/src/worker.ts"
+    "packages/landing/src/worker.ts",
+    "packages/mobile/index.ts",
+    "packages/mobile/app.config.ts"
   ],
   "plugins": ["slop-police-kubk-pet-projects"],
   "rules": {

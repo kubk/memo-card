@@ -56,10 +56,6 @@ export class FreezeCardsStore {
     return startOfDay(new Date(`${this.pickedDate}T00:00:00`));
   }
 
-  get isFreezeButtonVisible() {
-    return this.comeBackDate !== null;
-  }
-
   setChoice(choice: ComeBackChoice) {
     this.choice = choice;
     if (choice === "date" && !this.pickedDate) {

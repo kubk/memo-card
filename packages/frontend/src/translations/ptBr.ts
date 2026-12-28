@@ -14,6 +14,11 @@ export const ptBr = {
       other: "revisões",
     });
   },
+  study_new_cards_label: ({ count }: { count: number }) => {
+    return count === 1
+      ? `Estudar ${count} novo cartão`
+      : `Estudar ${count} novos cartões`;
+  },
   review_cards_label: ({ count }: { count: number }) => {
     return selectPluralForm("pt-br", count, {
       one: `Revisar ${count} carta`,
@@ -31,9 +36,6 @@ export const ptBr = {
       one: `${count} novo cartão`,
       other: `${count} novos cartões`,
     });
-  },
-  days_ago: ({ daysText }: { daysText: string }) => {
-    return `há ${daysText} dias`;
   },
   review_again_interval: "<10 min",
   review_interval: ({ value, unit }: ReviewInterval) => {
@@ -58,8 +60,7 @@ export const ptBr = {
   discount_label: ({ discount }: { discount: string }) => {
     return `Desconto ${discount}`;
   },
-  navigation_main: "Início",
-  navigation_review: "Revisar",
+  navigation_catalog: "Catálogo",
   leaderboard: "Classificação",
   leaderboard_this_week: "Esta semana",
   leaderboard_top_ten: "Top 10",
@@ -110,7 +111,7 @@ export const ptBr = {
   yes_no: "Lembrar",
   card_answer_type: "Tipo de cartão",
   answer_type_explanation_choice: `Um cartão com opções de resposta`,
-  answer_type_explanation_remember: `Um cartão com botões "Lembrar" e "Não lembrar"`,
+  answer_type_explanation_remember: "Você avalia o quanto se lembra do cartão",
   answer_type_choice: "Escolha",
   profile_section: "Perfil",
   folder_form_quit_card_confirm: "Sair sem salvar a pasta?",
@@ -132,8 +133,7 @@ export const ptBr = {
   payment_until_date: "Até [date]",
   payment_renews_on: "Renova em [date]",
   payment_cancel_subscription: "Cancelar assinatura",
-  payment_cancel_subscription_confirm:
-    "Cancelar assinatura? O acesso continua até o fim do período pago",
+  payment_cancel_subscription_confirm: "Cancelar assinatura?",
   payment_cancel_subscription_error: "Não foi possível cancelar a assinatura",
   payment_pp: "Política de Privacidade",
   privacy_policy: "Política de Privacidade",
@@ -164,18 +164,13 @@ export const ptBr = {
   card_preview: "Visualização",
   more: "Mais",
   review_folder: "Revisar pasta",
-  add_deck_short: "Baralho",
   deck: "Baralho",
-  create: "Criar",
-  create_deck_option: "Baralho",
-  deck_description: "Uma coleção de cartões",
   folder: "Pasta",
-  create_folder_option: "Pasta",
-  folder_description: "Uma coleção de baralhos",
+  new_deck: "Novo baralho",
+  new_folder: "Nova pasta",
   no_decks_to_add: "Não há mais baralhos para adicionar",
   add_deck_to_folder: "Adicionar baralho à pasta",
   decks_in_other_folders: "Baralhos em outras pastas",
-  add_folder: "Adicionar pasta",
   edit_folder: "Editar pasta",
   decks: "Baralhos",
   my_decks: "Meus baralhos",
@@ -188,7 +183,6 @@ export const ptBr = {
   deck_form_remove_card_confirm: "Tem certeza de que deseja remover o cartão?",
   deck_form_remove_cards_confirm:
     "Tem certeza de que deseja remover todos os cartões selecionados?",
-  add_deck: "Adicionar baralho",
   add: "Adicionar",
   edit_deck: "Editar",
   edit_card: "Editar",
@@ -196,8 +190,6 @@ export const ptBr = {
   view: "Visualizar",
   view_more: ({ count }: { count: number }) => `Ver mais (${count})`,
   all_decks_reviewed: `Ótimo trabalho! 🌟 Você já revisou todos os baralhos por enquanto. Volte posteriormente para mais.`,
-  public_decks: "Baralhos públicos",
-  explore_public_decks: "Mais baralhos",
   news_and_updates: "Notícias e atualizações",
   telegram_channel: "Canal do Telegram",
   settings: "Configurações",
@@ -218,6 +210,7 @@ export const ptBr = {
   category_History: "História",
   category_Chemistry: "Química",
   category_Spanish: "Espanhol",
+  category_French: "Francês",
   save: "Salvar",
   add_card: "Adicionar cartão",
   add_card_short: "Cartão",
@@ -236,9 +229,9 @@ export const ptBr = {
   title: "Título",
   description: "Descrição",
   speaking_cards_enable: "Ativar a voz",
-  speaking_cards: "Cartões com voz",
   voice_language: "Idioma da voz",
   speak_front_after_answer: "Voz após a resposta",
+  show_example: "Mostrar um exemplo",
   speaking_card: "Voz",
   card_voice_recording: "Gravação de áudio",
   card_voiceover_deck_hint:
@@ -270,8 +263,9 @@ export const ptBr = {
   delete_item_description_folder: "Esta pasta será removida da sua coleção",
   delete_item_remove_for_others_folder: "Remover para todos os usuários",
   delete: "Deletar",
+  no_cards_to_review_in_folder:
+    "Ótimo trabalho! 🌟 Você já revisou todos os cartões nesta pasta por enquanto. Volte posteriormente para mais.",
   no_cards_to_review_in_deck: `Ótimo trabalho! 🌟 Você já revisou todos os cartões neste baralho por enquanto. Volte posteriormente para mais.`,
-  no_cards_to_review_all: `Ótimo trabalho! 🌟 Você revisou todos os cartões para hoje. Volte posteriormente para mais.`,
   review_show_answer: "Mostrar resposta",
   share: "Compartilhar",
   share_link: "Link",
@@ -288,7 +282,6 @@ export const ptBr = {
   deck_category: "Categoria do baralho",
   validation_required: "Este campo é obrigatório",
   settings_contact_support: "Suporte no Telegram",
-  settings_support_hint: "Se você tiver algum problema, dúvida ou sugestão",
   share_link_copied: "O link foi copiado para a área de transferência",
   go_back: "Voltar",
   user_stats_page: "Minha Estatística",
@@ -304,28 +297,8 @@ export const ptBr = {
   user_stats_streaks: "Sequências",
   user_stats_current_streak: "Sequência atual",
   user_stats_best_streak: "Melhor sequência",
-  teacher_stats_students: "Alunos",
-  teacher_stats_decks_shared: "Baralhos em estudo",
-  teacher_stats_no_decks:
-    "Crie e compartilhe um baralho primeiro. Os alunos que adicionarem seus baralhos aparecerão aqui.",
-  teacher_stats_top_students: "Principais alunos",
-  teacher_stats_no_student_activity:
-    "Ainda não há atividade de alunos. Compartilhe um link do baralho com sua turma.",
-  teacher_stats_top_decks: "Principais baralhos",
-  teacher_stats_no_deck_activity:
-    "Os baralhos com alunos ainda não têm atividade.",
-  teacher_stats_all_students: "Todos os alunos",
-  teacher_stats_no_students: "Ainda não há alunos.",
-  teacher_stats_all_decks: "Todos os baralhos",
-  teacher_stats_no_shared_decks: "Ainda não há baralhos com alunos.",
-  teacher_stats_see_all: "Ver tudo",
-  teacher_stats_last_repeat: "Última revisão",
-  teacher_stats_decks: "Baralhos",
-  teacher_stats_seen: "Vistos",
-  teacher_stats_due: "Pendentes",
-  teacher_stats_repeats: "Revisões",
-  teacher_stats_users: "Usuários",
-  teacher_stats_yesterday: "Ontem",
+  user_stats_see_all: "Ver tudo",
+  user_stats_repeats: "Revisões",
   freeze_title: "Congelar cartões",
   freeze_come_back: "Os cartões voltam",
   freeze_tomorrow: "Amanhã",
@@ -337,8 +310,6 @@ export const ptBr = {
   freeze_confirm: ({ date }: { date: string }) =>
     `Congelar até ${date}? Não é possível desfazer`,
   validate_positive: "Por favor, insira um número positivo",
-  settings_freeze_limit_hint:
-    "Adie o estudo dos cartões ou limite quantos você revisa por dia",
   daily_limit_title: "Limite diário",
   off: "Desligado",
   daily_limit_cards_per_day: "Cartões por dia",
@@ -350,11 +321,10 @@ export const ptBr = {
     }),
   daily_limit_custom: "Personalizado",
   daily_limit_description:
-    "Estude um número fixo de cartões por dia. O resto espera até amanhã",
+    "Estude um número fixo de cartões por dia. Os demais ficarão ocultos",
   daily_limit_reached_title: "Você atingiu o limite de hoje 🎉",
   daily_limit_reached_message:
     "Ótimo trabalho! Descanse, os outros cartões vão esperar até amanhã",
-  quit_without_saving: "Sair sem salvar?",
 
   // Global Search
   global_search_placeholder: "Buscar baralhos, pastas, cartões",
@@ -375,8 +345,8 @@ export const ptBr = {
     "O aplicativo usa um algoritmo de repetição espaçada com base científica, fundamentado na curva do esquecimento de Ebbinghaus. Isso ajuda a memorizar idiomas, fatos ou qualquer informação de forma eficaz, mostrando os cartões exatamente quando é preciso revisá-los.",
   about_paragraph_4:
     "O MemoCard ganhou um prêmio no concurso. Hoje, milhares de pessoas o usam para aprender e memorizar melhor.",
-  about_visit_website: "Visitar site →",
-  about_github_frontend: "Repositório do GitHub do frontend →",
+  about_visit_website: "Visitar site",
+  about_github_frontend: "Repositório do GitHub do frontend",
 
   // Wysiwyg Help
   wysiwyg_help_title: "Guia de formatação de texto",
@@ -421,6 +391,7 @@ export const ptBr = {
   anki_import_success: "Baralho do Anki importado",
 
   // Skip card
+  undo_last_answer: "Desfazer a última resposta",
   skip_card_for_now: "Pular por agora",
   skip_card_confirm:
     "Pular este cartão? Ele ficará oculto até a próxima revisão",
@@ -459,7 +430,7 @@ export const ptBr = {
   proOrganizeDetail: "Todos os cartões mantiveram o histórico de revisão",
   introTitle: "Conecte o ChatGPT ao MemoCard",
   introDescription:
-    "O ChatGPT vai criar baralhos, adicionar exemplos e corrigir seus cartões. Adicione o plugin MemoCard e entre com o Telegram",
+    "O ChatGPT vai criar baralhos, adicionar exemplos e corrigir seus cartões",
   openChatGpt: "Abrir o ChatGPT",
   tryAgentTitle: "Pergunte ao ChatGPT",
   decksCountPrompt: "Quantos baralhos tenho no MemoCard?",

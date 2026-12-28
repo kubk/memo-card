@@ -14,6 +14,9 @@ export const en = {
       other: "reviews",
     });
   },
+  study_new_cards_label: ({ count }: { count: number }) => {
+    return count === 1 ? `Study ${count} new card` : `Study ${count} new cards`;
+  },
   review_cards_label: ({ count }: { count: number }) => {
     return count === 1 ? `Review ${count} card` : `Review ${count} cards`;
   },
@@ -24,9 +27,6 @@ export const en = {
   },
   new_cards_count: ({ count }: { count: number }) => {
     return count === 1 ? `${count} new card` : `${count} new cards`;
-  },
-  days_ago: ({ daysText }: { daysText: string }) => {
-    return `${daysText} days ago`;
   },
   review_again_interval: "<10 m",
   review_interval: ({ value, unit }: ReviewInterval) => {
@@ -51,8 +51,7 @@ export const en = {
   discount_label: ({ discount }: { discount: string }) => {
     return `${discount} off`;
   },
-  navigation_main: "Main",
-  navigation_review: "Review",
+  navigation_catalog: "Catalog",
   leaderboard: "Leaderboard",
   leaderboard_this_week: "This week",
   leaderboard_top_ten: "Top 10",
@@ -94,16 +93,12 @@ export const en = {
   wysiwyg_clear_formatting: "Clear formatting",
   my_decks: "My decks",
   formatting: "Formatting",
-  create: "Create",
   deck: "Deck",
-  create_deck_option: "Deck",
-  deck_description: "A collection of cards",
   folder: "Folder",
-  create_folder_option: "Folder",
-  folder_description: "A collection of decks",
+  new_deck: "New deck",
+  new_folder: "New folder",
   decks: "Decks",
   edit_folder: "Edit folder",
-  add_folder: "Add folder",
   add_deck_to_folder: "Add deck to the folder",
   decks_in_other_folders: "Decks in other folders",
   no_decks_to_add: "No more decks to add",
@@ -116,15 +111,12 @@ export const en = {
   browser_no_personal_decks_start: "You don't have any personal deck yet",
   browser_no_personal_decks_link: "Learn how to use MemoCard on ",
   browser_no_personal_decks_end: ". Happy learning! 😊",
-  add_deck: "Add deck",
   add: "Add",
   edit_deck: "Edit",
   edit: "Edit",
   view: "View",
   view_more: ({ count }: { count: number }) => `View more (${count})`,
   all_decks_reviewed: `Amazing work! 🌟 You've reviewed all the decks for now. Come back later for more.`,
-  public_decks: "Public decks",
-  explore_public_decks: "More decks",
   news_and_updates: "News and updates",
   youtube_channel: "YouTube channel",
   profile_section: "Profile",
@@ -145,6 +137,7 @@ export const en = {
   category_History: "History",
   category_Chemistry: "Chemistry",
   category_Spanish: "Spanish",
+  category_French: "French",
   category_Other: "Other",
   save: "Save",
   add_card: "Add card",
@@ -152,7 +145,6 @@ export const en = {
   card_preview: "Preview",
   more: "More",
   add_card_short: "Add card",
-  add_deck_short: "Deck",
   card_front_title: "Front side",
   card_back_title: "Back side",
   card_front_side_hint: "The prompt or question",
@@ -168,9 +160,9 @@ export const en = {
   title: "Title",
   description: "Description",
   speaking_cards_enable: "Enable voice",
-  speaking_cards: "Speaking cards",
   voice_language: "Voice language",
   speak_front_after_answer: "Play after card opened",
+  show_example: "Show an example",
   speaking_card: "Voice",
   card_voice_recording: "Audio recording",
   card_voiceover_deck_hint: "Configure voice language in [link:deck settings]",
@@ -205,9 +197,10 @@ export const en = {
   deck_form_remove_cards_confirm:
     "Are you sure you want to remove all of the selected cards?",
   delete: "Delete",
+  no_cards_to_review_in_folder:
+    "Amazing work! 🌟 You've reviewed all the cards in this folder for now. Come back later for more.",
   no_cards_to_review_in_deck: `Amazing work! 🌟 You've reviewed all the cards in this deck for now. Come back later for more.`,
   repeat_cards_anyway: `Repeat cards anyway`,
-  no_cards_to_review_all: `Amazing work! 🌟 You've repeated all the cards for today. Come back later for more.`,
   review_again: "Again",
   review_hard: "Hard",
   review_good: "Good",
@@ -229,7 +222,6 @@ export const en = {
     "Daily reminders help you remember to repeat cards",
   validation_deck_title: "The deck title is required",
   deck_form_quit_card_confirm: "Quit editing card without saving?",
-  quit_without_saving: "Quit without saving?",
   folder_form_quit_card_confirm: "Quit editing folder without saving?",
   deck_form_quit_deck_confirm: "Quit editing deck without saving?",
   deck_category: "Deck category",
@@ -240,7 +232,6 @@ export const en = {
   html_column: "Column",
   html_row: "Row",
   settings_contact_support: "Telegram support",
-  settings_support_hint: "If you have any issues, questions or suggestions",
   payment_title: "Payment",
   payment_choose_duration: "Duration",
   payment_choose_subscription: "Subscription",
@@ -250,8 +241,7 @@ export const en = {
   payment_until_date: "Until [date]",
   payment_renews_on: "Renews on [date]",
   payment_cancel_subscription: "Cancel subscription",
-  payment_cancel_subscription_confirm:
-    "Cancel the subscription? Access will continue until the paid period ends",
+  payment_cancel_subscription_confirm: "Cancel the subscription?",
   payment_cancel_subscription_error: "Unable to cancel subscription",
   payment_tos_and_pp_agree: "By purchasing, you agree to the ",
   payment_tos: "Terms of Service",
@@ -268,7 +258,7 @@ export const en = {
   card_answer_type: "Card type",
   yes_no: "Remember",
   answer_type_choice: "Quiz",
-  answer_type_explanation_remember: `A card with "Remember" and "Don't remember" buttons`,
+  answer_type_explanation_remember: "You rate how well you remember the card",
   answer_type_explanation_choice: `A card with answer choices`,
   validation_answer_at_least_one_correct:
     "One answer should be selected as correct",
@@ -287,27 +277,8 @@ export const en = {
   user_stats_streaks: "Streaks",
   user_stats_current_streak: "Current",
   user_stats_best_streak: "Best",
-  teacher_stats_students: "Students",
-  teacher_stats_decks_shared: "Decks being studied",
-  teacher_stats_no_decks:
-    "Create and share a deck first. Students who add your decks will appear here.",
-  teacher_stats_top_students: "Top students",
-  teacher_stats_no_student_activity:
-    "No student activity yet. Share a deck link with your class.",
-  teacher_stats_top_decks: "Top decks",
-  teacher_stats_no_deck_activity: "Decks with students have no activity yet.",
-  teacher_stats_all_students: "All students",
-  teacher_stats_no_students: "No students yet.",
-  teacher_stats_all_decks: "All decks",
-  teacher_stats_no_shared_decks: "No decks with students yet.",
-  teacher_stats_see_all: "See all",
-  teacher_stats_last_repeat: "Last repeat",
-  teacher_stats_decks: "Decks",
-  teacher_stats_seen: "Seen",
-  teacher_stats_due: "Due",
-  teacher_stats_repeats: "Repeats",
-  teacher_stats_users: "Users",
-  teacher_stats_yesterday: "Yesterday",
+  user_stats_see_all: "See all",
+  user_stats_repeats: "Repeats",
   validate_positive: "Please enter a positive number",
   freeze_title: "Freeze cards",
   freeze_come_back: "Cards come back",
@@ -319,8 +290,6 @@ export const en = {
     "Need a break? Pause reviews and reminders until you're back",
   freeze_confirm: ({ date }: { date: string }) =>
     `Freeze until ${date}? You can't undo this`,
-  settings_freeze_limit_hint:
-    "Postpone studying cards or limit how many you review each day",
   daily_limit_title: "Daily card limit",
   off: "Off",
   daily_limit_cards_per_day: "Cards per day",
@@ -332,7 +301,7 @@ export const en = {
     }),
   daily_limit_custom: "Custom",
   daily_limit_description:
-    "Study a set number of cards a day. The rest wait for tomorrow",
+    "Study a set number of cards a day. The rest will be hidden",
   daily_limit_reached_title: "You've reached today's limit 🎉",
   daily_limit_reached_message:
     "Great job! Take a rest, the other cards will wait for tomorrow",
@@ -365,8 +334,8 @@ export const en = {
     "The app uses a scientifically grounded spaced repetition algorithm based on Ebbinghaus's forgetting curve. It helps you effectively memorize languages, facts, or any information by showing flashcards exactly when you need to review them.",
   about_paragraph_4:
     "MemoCard won a prize in the contest. Today, thousands of people use it to learn and remember more effectively.",
-  about_visit_website: "Visit Website →",
-  about_github_frontend: "GitHub Frontend Repository →",
+  about_visit_website: "Visit Website",
+  about_github_frontend: "GitHub Frontend Repository",
 
   // Wysiwyg Help
   wysiwyg_help_title: "Text Formatting Guide",
@@ -410,6 +379,7 @@ export const en = {
   anki_import_success: "Anki deck imported",
 
   // Skip card
+  undo_last_answer: "Undo last answer",
   skip_card_for_now: "Skip for now",
   skip_card_confirm: "Skip this card? It will be hidden until your next review",
   review_skipped: "Skipped",
@@ -445,12 +415,11 @@ export const en = {
   proOrganizeDetail: "Every card kept its review history",
   introTitle: "Connect ChatGPT to MemoCard",
   introDescription:
-    "ChatGPT will create decks, add examples and fix your cards. Add the MemoCard plugin and sign in with Telegram",
+    "ChatGPT will create decks, add examples and fix your cards",
   openChatGpt: "Open ChatGPT",
   tryAgentTitle: "Ask ChatGPT",
   decksCountPrompt: "How many decks do I have in MemoCard?",
-  createCardsPrompt:
-    "Generate 10 cards with capitals of the world in MemoCard",
+  createCardsPrompt: "Generate 10 cards with capitals of the world in MemoCard",
   configuredTitle: "ChatGPT is connected",
 } as const;
 

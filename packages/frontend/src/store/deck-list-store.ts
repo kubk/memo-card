@@ -15,7 +15,6 @@ import {
   type FsrsReviewState,
 } from "api";
 import { reportHandledError } from "../lib/rollbar/rollbar.tsx";
-import { BooleanToggle } from "mobx-form-lite";
 import { userStore } from "./user-store.ts";
 import { platform } from "../lib/platform/platform.ts";
 import { isAppStartParam } from "api";
@@ -93,25 +92,16 @@ class DeckListStore {
 
   itemsWithAddProgress = new Set<string>();
 
-  skeletonLoaderData = { publicCount: 3, myDecksCount: 3 };
-
-  isMyDecksExpanded = new BooleanToggle(false);
-
   constructor() {
     makeAutoObservable(
       this,
       {
         searchDeckById: false,
         searchDeckWithCardsById: false,
-        searchFolderById: false,
         isItemAdded: false,
       },
       { autoBind: true },
     );
-  }
-
-  get collapsedDeckLimit() {
-    return 6;
   }
 
   get myInfo(): MyInfoResponse | undefined {
@@ -181,14 +171,6 @@ class DeckListStore {
   searchDeckWithCardsById(deckId: string) {
     const myDeck = this.myInfo?.myDecks.find((deck) => deck.id === deckId);
     return myDeck ?? deckDetailsStore.getQuery(deckId).data ?? null;
-  }
-
-  searchFolderById(folderId: string) {
-    if (!this.myInfo) {
-      return null;
-    }
-    const foldersToSearch = this.myInfo.folders;
-    return foldersToSearch.find((folder) => folder.folder_id === folderId);
   }
 
   applyLibraryPatch({
@@ -297,22 +279,6 @@ class DeckListStore {
     }));
   }
 
-  get shouldShowMyDecksToggle() {
-    const hasManyDecks = this.myDecks.length > this.collapsedDeckLimit;
-    const hasAtLeastOneFolder = this.myFoldersAsDecks.length > 0;
-    return hasManyDecks || hasAtLeastOneFolder;
-  }
-
-  get myDeckItemsVisible(): DeckListItem[] {
-    const sortedListItems = this.myDeckItems;
-
-    if (this.isMyDecksExpanded.value) {
-      return sortedListItems;
-    }
-
-    return sortedListItems.slice(0, this.collapsedDeckLimit);
-  }
-
   get myDeckItems(): DeckListItem[] {
     return this.myFoldersAsDecks
       .concat(this.myDecksWithoutFolder)
@@ -407,7 +373,10 @@ class DeckListStore {
       appLoaderStore.enable();
       when(() => !!this.myInfo)
         .then(() => {
-          screenStore.push({ type: "reviewAll" });
+          // The home screen tells why there is nothing to repeat
+          if (this.cardsToReviewCount > 0) {
+            screenStore.push({ type: "reviewAll" });
+          }
         })
         .finally(appLoaderStore.disable);
     } else if (appStartParam === "catalog") {
@@ -480,7 +449,7 @@ class DeckListStore {
     return this.myDecks.map((deck) => deck.id);
   }
 
-  isFolderOwner(folder: { authorId: number }) {
+  isFolderOwner(folder: { authorId: number | null }) {
     return folder.authorId === userStore.myId;
   }
 

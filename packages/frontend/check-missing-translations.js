@@ -15,6 +15,7 @@ const EN_TRANSLATIONS_FILE = path.join(TRANSLATIONS_DIR, 'en.ts');
 const EXCLUDED_KEYS = new Set([
   'category_Chemistry',
   'category_English',
+  'category_French',
   'category_Geography',
   'category_History',
   'category_Other',

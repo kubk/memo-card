@@ -2,13 +2,9 @@ import { CardUnderReviewStore } from "../../deck-review/store/card-under-review-
 import { HorizontalDivider } from "../../../ui/horizontal-divider.tsx";
 import { CardSpeaker } from "./card-speaker.tsx";
 import { CardFieldView } from "./card-field-view.tsx";
-import { t } from "../../../translations/t.ts";
-import { assert } from "api";
 import { cn } from "../../../ui/cn.ts";
 import { type ReactNode } from "preact/compat";
 import { removeAllTags } from "../../../lib/sanitize-html/remove-all-tags.ts";
-
-export const IDK_ID = "idk";
 
 export type LimitedCardUnderReviewStore = Pick<
   CardUnderReviewStore,
@@ -47,6 +43,12 @@ type Props = {
 
 export function Card(props: Props) {
   const { card, topRight } = props;
+  // The options of a quiz can be the whole answer
+  const hasAnswer =
+    card.answerType === "remember" ||
+    !!card.back.trim() ||
+    !!card.example ||
+    card.isCardSpeakerVisible("back");
 
   return (
     <div
@@ -67,7 +69,7 @@ export function Card(props: Props) {
             isLarge={!removeAllTags({ text: card.front, fallback: false })}
           />
         </div>
-        {card.isOpened ? <HorizontalDivider /> : null}
+        {card.isOpened && hasAnswer ? <HorizontalDivider /> : null}
         {card.isOpened ? (
           <div className="card-field-with-speaker mt-1">
             <CardFieldView text={card.back} />
@@ -78,45 +80,6 @@ export function Card(props: Props) {
           <div className="font-normal text-sm pt-2">
             <CardFieldView text={card.example} />
           </div>
-        ) : null}
-        {card.isOpened && card.answerType === "choice_single" ? (
-          <>
-            {!!card.back && <HorizontalDivider />}
-            {(() => {
-              assert(card.answer);
-              if (card.answer.isCorrect) {
-                return (
-                  <div className="font-normal">
-                    <span className="text-success">
-                      {t("review_correct_label")}:{" "}
-                    </span>
-                    {card.answer.text}
-                  </div>
-                );
-              }
-              if (!card.answer.isCorrect) {
-                const correctAnswer = card.answers.find(
-                  (answer) => answer.isCorrect,
-                );
-
-                return (
-                  <div className="font-normal">
-                    <div>
-                      {card.answer.id !== IDK_ID && (
-                        <span className="text-danger">
-                          {t("review_wrong_label")}:{" "}
-                        </span>
-                      )}
-                      {card.answer.text}
-                    </div>
-                    <div>
-                      {t("review_correct_label")}: {correctAnswer?.text}
-                    </div>
-                  </div>
-                );
-              }
-            })()}
-          </>
         ) : null}
       </span>
     </div>

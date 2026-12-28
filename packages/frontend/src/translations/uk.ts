@@ -21,6 +21,13 @@ export const uk = {
       other: "повторення",
     });
   },
+  study_new_cards_label: ({ count }: { count: number }) => {
+    return selectPluralForm("uk", count, {
+      one: `Вивчити ${count} нову картку`,
+      few: `Вивчити ${count} нові картки`,
+      other: `Вивчити ${count} нових карток`,
+    });
+  },
   review_cards_label: ({ count }: { count: number }) => {
     return selectPluralForm("uk", count, {
       one: `Повторити ${count} картку`,
@@ -38,9 +45,6 @@ export const uk = {
   },
   new_cards_count: ({ count }: { count: number }) => {
     return count === 1 ? `${count} new card` : `${count} new cards`;
-  },
-  days_ago: ({ daysText }: { daysText: string }) => {
-    return `${daysText} дн. тому`;
   },
   review_again_interval: "<10 хв",
   review_interval: ({ value, unit }: ReviewInterval) => {
@@ -65,8 +69,7 @@ export const uk = {
   discount_label: ({ discount }: { discount: string }) => {
     return `Знижка ${discount}`;
   },
-  navigation_main: "Головна",
-  navigation_review: "Повторення",
+  navigation_catalog: "Каталог",
   leaderboard: "Рейтинг",
   leaderboard_this_week: "Цього тижня",
   leaderboard_top_ten: "Топ 10",
@@ -115,7 +118,7 @@ export const uk = {
   card_answer_type: "Тип картки",
   answer_type_explanation_choice: "Картка з варіантами відповідей",
   answer_type_explanation_remember:
-    "Картка з кнопками 'Пам'ятаю' та 'Не пам'ятаю'",
+    "Ви самі оцінюєте, наскільки добре пам'ятаєте картку",
   answer_type_choice: "Тест",
   profile_section: "Профіль",
   folder_form_quit_card_confirm: "Вийти з редагування папки без збереження?",
@@ -140,8 +143,7 @@ export const uk = {
   payment_until_date: "До [date]",
   payment_renews_on: "Наступне продовження [date]",
   payment_cancel_subscription: "Скасувати підписку",
-  payment_cancel_subscription_confirm:
-    "Скасувати підписку? Доступ залишиться до кінця оплаченого періоду",
+  payment_cancel_subscription_confirm: "Скасувати підписку?",
   payment_cancel_subscription_error: "Не вдалося скасувати підписку",
   payment_title: "Оплата",
   payment_choose_duration: "Тривалість",
@@ -169,16 +171,11 @@ export const uk = {
   card_preview: "Перегляд",
   more: "Ще",
   review_folder: "Повторити папку",
-  folder_description: "Колекція колод",
-  add_deck_short: "Колода",
   folder: "Папка",
-  deck_description: "Колекція карток",
+  new_deck: "Нова колода",
+  new_folder: "Нова папка",
   deck: "Колода",
-  create: "Створити",
-  create_deck_option: "Колоду",
-  create_folder_option: "Папку",
   edit_folder: "Редагувати папку",
-  add_folder: "Додати папку",
   add_deck_to_folder: "Додати колоду до папки",
   decks_in_other_folders: "Колоди в інших папках",
   no_decks_to_add: "Немає більше колод для додавання",
@@ -190,7 +187,6 @@ export const uk = {
   deselect_all: "Зняти виділення",
   select: "Вибрати",
   selected: "Вибрано",
-  add_deck: "Додати колоду",
   deck_form_remove_card_confirm: "Ви впевнені, що хочете видалити картку?",
   deck_form_remove_cards_confirm:
     "Ви впевнені, що хочете видалити всі вибрані картки?",
@@ -202,8 +198,6 @@ export const uk = {
   view_more: ({ count }: { count: number }) => `Переглянути більше (${count})`,
   all_decks_reviewed:
     "Чудова робота! 🌟 Ви переглянули всі колоди. Поверніться пізніше за більшим.",
-  public_decks: "Публічні колоди",
-  explore_public_decks: "Більше колод",
   news_and_updates: "Новини та оновлення",
   telegram_channel: "Telegram канал",
   settings: "Налаштування",
@@ -224,6 +218,7 @@ export const uk = {
   category_History: "Історія",
   category_Chemistry: "Хімія",
   category_Spanish: "Іспанська",
+  category_French: "Французька",
   save: "Зберегти",
   add_card: "Додати картку",
   card_front_title: "Лицьова сторона",
@@ -241,9 +236,9 @@ export const uk = {
   title: "Назва",
   description: "Опис",
   speaking_cards_enable: "Увімкнути озвучення",
-  speaking_cards: "Картки з озвучкою",
   voice_language: "Мова озвучки",
   speak_front_after_answer: "Озвучка після відповіді",
+  show_example: "Показати приклад",
   speaking_card: "Озвучення",
   card_voice_recording: "Аудіозапис",
   card_voiceover_deck_hint:
@@ -275,10 +270,10 @@ export const uk = {
   delete_item_description_folder: "Цю папку буде видалено з вашої колекції",
   delete_item_remove_for_others_folder: "Видалити для всіх користувачів",
   delete: "Видалити",
+  no_cards_to_review_in_folder:
+    "Чудова робота! 🌟 Ви переглянули всі картки в цій папці. Поверніться пізніше за більшим.",
   no_cards_to_review_in_deck:
     "Чудова робота! 🌟 Ви переглянули всі картки в цій колоді. Поверніться пізніше за більшим.",
-  no_cards_to_review_all:
-    "Чудова робота! 🌟 Ви повторили всі картки на сьогодні. Поверніться пізніше за більшим.",
   review_show_answer: "Показати відповідь",
   share: "Поділитися",
   share_link: "Посилання",
@@ -291,13 +286,11 @@ export const uk = {
     "Щоденні нагадування допомагають не забувати повторювати картки",
   validation_deck_title: "Назва колоди обов'язкова",
   deck_form_quit_card_confirm: "Вийти з редагування картки без збереження?",
-  quit_without_saving: "Вийти без збереження?",
   deck_form_quit_deck_confirm: "Вийти з редагування колоди без збереження?",
   deck_category: "Категорія колоди",
   validation_required: "Це поле обов'язкове",
   share_link_copied: "Посилання скопійовано в буфер обміну",
   settings_contact_support: "Підтримка Telegram",
-  settings_support_hint: "Якщо у вас є проблеми, питання чи пропозиції",
   user_stats_page: "Моя статистика",
   user_stats_daily_page: "Повторення за днями",
   user_stats_card_reviews: "Повторення карток",
@@ -311,27 +304,8 @@ export const uk = {
   user_stats_streaks: "Стріки",
   user_stats_current_streak: "Поточний стрік",
   user_stats_best_streak: "Найкращий стрік",
-  teacher_stats_students: "Учні",
-  teacher_stats_decks_shared: "Колоди в навчанні",
-  teacher_stats_no_decks:
-    "Спочатку створіть і поділіться колодою. Учні, які додадуть ваші колоди, з'являться тут.",
-  teacher_stats_top_students: "Найкращі учні",
-  teacher_stats_no_student_activity:
-    "Активності учнів ще немає. Поділіться посиланням на колоду з класом.",
-  teacher_stats_top_decks: "Найкращі колоди",
-  teacher_stats_no_deck_activity: "У колодах в учнів ще немає активності.",
-  teacher_stats_all_students: "Усі учні",
-  teacher_stats_no_students: "Учнів ще немає.",
-  teacher_stats_all_decks: "Усі колоди",
-  teacher_stats_no_shared_decks: "Учні ще не додали ваші колоди.",
-  teacher_stats_see_all: "Усі",
-  teacher_stats_last_repeat: "Останнє повторення",
-  teacher_stats_decks: "Колоди",
-  teacher_stats_seen: "Переглянуто",
-  teacher_stats_due: "До повторення",
-  teacher_stats_repeats: "Повторення",
-  teacher_stats_users: "Користувачі",
-  teacher_stats_yesterday: "Вчора",
+  user_stats_see_all: "Усі",
+  user_stats_repeats: "Повторення",
   validate_positive: "Будь ласка, введіть додатне число",
   freeze_title: "Заморозити картки",
   freeze_come_back: "Картки повернуться",
@@ -348,8 +322,6 @@ export const uk = {
     "Потрібна перерва? Повторення й нагадування стануть на паузу до вашого повернення",
   freeze_confirm: ({ date }: { date: string }) =>
     `Заморозити до ${date}? Це не можна скасувати`,
-  settings_freeze_limit_hint:
-    "Відкладіть вивчення карток або обмежте їх кількість на день",
   daily_limit_title: "Ліміт на день",
   off: "Вимкнено",
   daily_limit_cards_per_day: "Карток на день",
@@ -362,7 +334,7 @@ export const uk = {
     }),
   daily_limit_custom: "Свій",
   daily_limit_description:
-    "Вчіть задану кількість карток на день. Решта зачекає до завтра",
+    "Вчіть задану кількість карток на день. Решта буде прихована",
   daily_limit_reached_title: "Ліміт на сьогодні виконано 🎉",
   daily_limit_reached_message:
     "Чудова робота! Відпочиньте, решта карток зачекає до завтра",
@@ -390,8 +362,8 @@ export const uk = {
     "Застосунок використовує науково обґрунтований алгоритм інтервального повторення на основі кривої забування Еббінгауза. Це допомагає ефективно запам’ятовувати мови, факти чи будь-яку інформацію, показуючи картки саме тоді, коли їх потрібно повторити.",
   about_paragraph_4:
     "MemoCard отримав приз у конкурсі. Сьогодні тисячі людей використовують його для кращого навчання та запам’ятовування.",
-  about_visit_website: "Відвідати сайт →",
-  about_github_frontend: "GitHub репозиторій фронтенду →",
+  about_visit_website: "Відвідати сайт",
+  about_github_frontend: "GitHub репозиторій фронтенду",
 
   // Wysiwyg Help
   wysiwyg_help_title: "Як форматувати текст",
@@ -436,6 +408,7 @@ export const uk = {
   anki_import_success: "Колоду Anki імпортовано",
 
   // Skip card
+  undo_last_answer: "Скасувати останню відповідь",
   skip_card_for_now: "Пропустити",
   skip_card_confirm:
     "Пропустити цю картку? Вона буде прихована до наступного повторення",
@@ -472,7 +445,7 @@ export const uk = {
   proOrganizeDetail: "Історію повторень усіх карток збережено",
   introTitle: "Підключіть ChatGPT до MemoCard",
   introDescription:
-    "ChatGPT створюватиме колоди, додаватиме приклади й виправлятиме картки. Додайте плагін MemoCard і увійдіть через Telegram",
+    "ChatGPT створюватиме колоди, додаватиме приклади й виправлятиме картки",
   openChatGpt: "Відкрити ChatGPT",
   tryAgentTitle: "Запитайте ChatGPT",
   decksCountPrompt: "Скільки в мене колод у MemoCard?",

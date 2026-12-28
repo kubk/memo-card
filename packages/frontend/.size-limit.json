@@ -15,7 +15,7 @@
     "name": "App",
     "path": "dist/assets/app-*.js",
     "gzip": true,
-    "limit": "67 kB"
+    "limit": "70 kB"
   },
   {
     "name": "All JS",

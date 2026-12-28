@@ -1,3 +1,5 @@
+import { useState } from "preact/compat";
+import { DeckVoice, DeckVoiceRow } from "./deck-voice.tsx";
 import { ButtonLink } from "../../../ui/button-link.tsx";
 import { LabelGroup } from "../../../ui/label-group.tsx";
 import { Input } from "../../../ui/input.tsx";
@@ -7,41 +9,29 @@ import { screenStore } from "../../../store/screen-store.ts";
 import { useBackButton } from "../../../lib/platform/use-back-button.ts";
 import { useProgress } from "../../../lib/platform/use-progress.tsx";
 import { t } from "../../../translations/t.ts";
-import { deckListStore } from "../../../store/deck-list-store.ts";
 import { Screen } from "../../shared/screen.tsx";
 import { List } from "../../../ui/list.tsx";
-import {
-  ActionTileRow,
-  type ActionTileRowItem,
-} from "../../../ui/action-tile.tsx";
-import { type DropdownItem } from "../../../ui/dropdown.tsx";
 import { userStore } from "../../../store/user-store.ts";
 import { assert } from "api";
 import { FormattingSwitcher } from "../card-form/formatting-switcher.tsx";
 import { WysiwygField } from "../../../ui/wysiwyg-field/wysiwig-field.tsx";
-import {
-  BotIcon,
-  EllipsisIcon,
-  LayersIcon,
-  LinkIcon,
-  MicIcon,
-  PlusIcon,
-  ShareIcon,
-  TrashIcon,
-  UploadIcon,
-} from "lucide-react";
-import { FilledIcon, TransparentIcon } from "../../../ui/filled-icon.tsx";
+import { FilledIcon } from "../../../ui/filled-icon.tsx";
 import { BackBottomButton } from "../../shared/back-bottom-button.tsx";
 import { createMcpSettingsEntryItem } from "../../mcp-settings/mcp-settings-entry.tsx";
+import { AnkiIcon } from "../../anki-import/anki-icon.tsx";
 import { ChevronIcon } from "../../../ui/chevron-icon.tsx";
-import { deleteItemModalStore } from "../../shared/delete-item-modal-store.ts";
-import {
-  canShareMessage,
-  copyMemoCardLink,
-  shareMemoCardUrl,
-} from "../../shared/share-memo-card-url.tsx";
 
 export function DeckForm() {
+  const [isVoiceOpen, setIsVoiceOpen] = useState(false);
+
+  return isVoiceOpen ? (
+    <DeckVoice onBack={() => setIsVoiceOpen(false)} />
+  ) : (
+    <DeckFormFields onOpenVoice={() => setIsVoiceOpen(true)} />
+  );
+}
+
+function DeckFormFields({ onOpenVoice }: { onOpenVoice: () => void }) {
   const deckFormStore = useDeckFormStore();
   const screen = screenStore.screen;
   assert(screen.type === "deckForm");
@@ -57,8 +47,11 @@ export function DeckForm() {
     () => {
       const isNewDeck = !screen.deckId;
       deckFormStore.onDeckSave((deck) => {
-        if (!isNewDeck) return;
-        screenStore.replace({ type: "deckForm", deckId: deck.id });
+        if (isNewDeck) {
+          screenStore.replace({ type: "deckPreview", deckId: deck.id });
+        } else {
+          screenStore.back();
+        }
       });
     },
     () => deckFormStore.isSaveVisible,
@@ -72,95 +65,13 @@ export function DeckForm() {
     return null;
   }
 
-  const deck = screen.deckId
-    ? deckListStore.searchDeckWithCardsById(screen.deckId)
-    : null;
   const folderId = screen.folderId;
   const folderName = screen.folderName;
-  const isDeckOwner = deck ? deckListStore.isDeckOwner(deck) : false;
-  const deleteAction = {
-    icon: <TrashIcon className="size-6" />,
-    text: t("delete"),
-    onClick: () => {
-      assert(deck);
-      deleteItemModalStore.open({ type: "deck", deckId: deck.id });
-    },
-  };
-  const canDelete = deck ? deckListStore.canRemoveDeck(deck) : false;
-  const moreOptions: DropdownItem[] = deck
-    ? [
-        ...(canShareMessage()
-          ? [
-              {
-                icon: <LinkIcon className="size-5 text-hint" />,
-                text: t("share_link"),
-                onClick: () => copyMemoCardLink(deck.id),
-              },
-            ]
-          : []),
-        ...(canDelete
-          ? [
-              {
-                icon: <TrashIcon className="size-5 text-danger" />,
-                text: <span className="text-danger">{t("delete")}</span>,
-                onClick: deleteAction.onClick,
-              },
-            ]
-          : []),
-      ]
-    : [];
-  const deckActionItems: ActionTileRowItem[] = [
-    ...(deck && isDeckOwner
-      ? [
-          {
-            type: "action" as const,
-            icon: <ShareIcon className="size-6" />,
-            text: t("share"),
-            onClick: () =>
-              shareMemoCardUrl({
-                type: "deck",
-                id: deck.id,
-              }),
-          },
-        ]
-      : []),
-    {
-      type: "action" as const,
-      icon: <BotIcon className="size-6" />,
-      text: "ChatGPT",
-      onClick: () => {
-        screenStore.push(
-          userStore.isPaid
-            ? { type: "mcpSettings" }
-            : { type: "plans", planType: "pro" },
-        );
-      },
-    },
-    {
-      type: "action" as const,
-      icon: <MicIcon className="size-6" />,
-      text: t("speaking_card"),
-      onClick: () => deckFormStore.goToSpeakingCards(),
-    },
-    ...(isDeckOwner && moreOptions.length > 0
-      ? [
-          {
-            type: "dropdown" as const,
-            icon: <EllipsisIcon className="size-6" />,
-            text: t("more"),
-            options: moreOptions,
-          },
-        ]
-      : []),
-    ...(!isDeckOwner && canDelete
-      ? [{ type: "action" as const, ...deleteAction }]
-      : []),
-  ];
 
   return (
     <>
       <Screen
-        title={screen.deckId ? t("edit_deck") : t("add_deck")}
+        title={screen.deckId ? t("edit_deck") : t("new_deck")}
         subtitle={
           folderId && folderName ? (
             <div className="text-center text-sm">
@@ -205,8 +116,12 @@ export function DeckForm() {
           )}
         </LabelGroup>
 
-        {!deckFormStore.deckForm?.id && (
-          <div className="mt-1">
+        <div className="mt-3">
+          <DeckVoiceRow onClick={onOpenVoice} />
+        </div>
+
+        {!deckFormStore.deckForm.id && (
+          <div className="mt-3">
             <List
               items={[
                 createMcpSettingsEntryItem(),
@@ -214,7 +129,7 @@ export function DeckForm() {
                   icon: (
                     <FilledIcon
                       className="bg-tile-blue"
-                      icon={<UploadIcon className="size-4.5" />}
+                      icon={<AnkiIcon className="size-4.5" />}
                     />
                   ),
                   text: t("anki_import_entry_button"),
@@ -228,48 +143,6 @@ export function DeckForm() {
               ]}
             />
           </div>
-        )}
-
-        {deckFormStore.deckForm?.id && (
-          <div className="mt-2">
-            <List
-              items={[
-                {
-                  icon: (
-                    <FilledIcon
-                      className="bg-tile-violet"
-                      icon={<LayersIcon className="size-4.5 text-white" />}
-                    />
-                  ),
-                  text: t("cards"),
-                  onClick: () => {
-                    deckFormStore.goToCardList();
-                  },
-                  right: (
-                    <span className="text-hint">
-                      {deckFormStore.deckForm.cards.length}
-                    </span>
-                  ),
-                },
-                {
-                  icon: (
-                    <TransparentIcon
-                      icon={<PlusIcon className="size-6 text-link" />}
-                    />
-                  ),
-                  text: t("add_card"),
-                  isLinkColor: true,
-                  onClick: () => {
-                    deckFormStore.navigateToNewCard();
-                  },
-                },
-              ]}
-            />
-          </div>
-        )}
-
-        {deckFormStore.deckForm.id && (
-          <ActionTileRow className="mt-2" items={deckActionItems} />
         )}
 
         <div className="mt-4.5" />

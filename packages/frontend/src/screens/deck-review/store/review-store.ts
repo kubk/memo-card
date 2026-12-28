@@ -1,5 +1,5 @@
 import { CardUnderReviewStore } from "./card-under-review-store.ts";
-import { makeAutoObservable } from "mobx";
+import { makeAutoObservable, observableRef } from "mobx";
 import { ReviewOutcome, reviewCard } from "api";
 import { screenStore } from "../../../store/screen-store.ts";
 import {
@@ -77,14 +77,19 @@ export class ReviewStore {
   reviewCardsInProgressMutation = makeMutation(api.cardsReview.mutate);
   pendingProgressPromise: Promise<void> | null = null;
   isStudyAnyway = false;
+  private restoreBeforeLastAnswer: (() => void) | null = null;
 
   constructor() {
-    makeAutoObservable<this, "reviewedCardIds" | "againIds">(
+    makeAutoObservable<
+      this,
+      "reviewedCardIds" | "againIds" | "restoreBeforeLastAnswer"
+    >(
       this,
       {
         pendingProgressPromise: false,
         reviewedCardIds: false,
         againIds: false,
+        restoreBeforeLastAnswer: observableRef,
       },
       { autoBind: true },
     );
@@ -131,6 +136,7 @@ export class ReviewStore {
     this.reviewedCardIds.clear();
     this.reviewEvents = [];
     this.sentReviewEventCount = 0;
+    this.restoreBeforeLastAnswer = null;
   }
 
   get reviewedCardsCount() {
@@ -231,6 +237,14 @@ export class ReviewStore {
     this.initializeInitialCurrentNextCards();
   }
 
+  startAllNewReview(myDecks: DeckWithCardsWithReviewType[]) {
+    // A resumed review goes on from its current card
+    if (this.currentCardId) {
+      return;
+    }
+    this.startFolderReview(myDecks, (card) => card.type === "new");
+  }
+
   startCustomReview(
     decks: Array<[DeckCardDbTypeWithType, DeckWithCardsWithReviewType]>,
   ) {
@@ -316,6 +330,7 @@ export class ReviewStore {
 
     const currentCard = this.currentCard;
     assert(currentCard, "currentCard should not be null while skipping");
+    this.saveUndoStep(currentCard);
 
     this.reviewedCards.push({
       id: currentCard.id,
@@ -368,12 +383,55 @@ export class ReviewStore {
     return !!deck && deckListStore.isDeckOwner(deck);
   }
 
+  get canUndo() {
+    return !!this.restoreBeforeLastAnswer;
+  }
+
+  undo() {
+    if (!this.restoreBeforeLastAnswer) {
+      return;
+    }
+    platform.haptic("light");
+    this.restoreBeforeLastAnswer();
+    this.restoreBeforeLastAnswer = null;
+  }
+
+  private saveUndoStep(card: CardUnderReviewStore) {
+    const { head, reviewEvents, result } = this;
+    const queue = this.queue.slice();
+    const reviewedCards = this.reviewedCards.slice();
+    const reviewedCardIds = new Set(this.reviewedCardIds);
+    const againIds = new Set(this.againIds);
+    const reviewEventCount = reviewEvents.length;
+    const savedResult: ReviewResult = {
+      againIds: result.againIds.slice(),
+      hardIds: result.hardIds.slice(),
+      goodIds: result.goodIds.slice(),
+      easyIds: result.easyIds.slice(),
+      neverIds: result.neverIds.slice(),
+    };
+    const restoreCard = card.saveReviewState();
+
+    this.restoreBeforeLastAnswer = () => {
+      restoreCard();
+      this.queue = queue;
+      this.head = head;
+      this.currentCardId = card.id;
+      this.reviewedCards = reviewedCards;
+      this.reviewedCardIds = reviewedCardIds;
+      this.againIds = againIds;
+      this.reviewEvents = this.reviewEvents.slice(0, reviewEventCount);
+      this.result = savedResult;
+    };
+  }
+
   changeState(cardState: ReviewOutcome) {
     const currentCard = this.currentCard;
     assert(
       currentCard,
       "currentCard should not be null while changing state in review",
     );
+    this.saveUndoStep(currentCard);
     currentCard.changeState(cardState);
     currentCard.updateAfterReview(cardState);
     this.reviewEvents.push({ id: currentCard.id, outcome: cardState });
@@ -453,15 +511,14 @@ export class ReviewStore {
       return;
     }
 
-    const cardsToSendInProgress = this.cardsToSend;
-
-    const shouldSendInProgress =
-      cardsToSendInProgress.length >= cardProgressSend;
-    if (!shouldSendInProgress) {
+    if (this.cardsToSend.length < cardProgressSend) {
       return;
     }
 
-    const progressPromise = this.sendProgressBatch(cardsToSendInProgress);
+    // The last answer waits, because the user can still undo it
+    const progressPromise = this.sendProgressBatch(
+      this.cardsToSend.slice(0, -1),
+    );
     this.pendingProgressPromise = progressPromise;
     progressPromise.finally(() => {
       if (this.pendingProgressPromise === progressPromise) {

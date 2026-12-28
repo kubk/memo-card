@@ -33,7 +33,7 @@ export function SearchScreen() {
               id={searchInputId}
               field={globalSearchStore.searchQuery}
               mainIcon={<SearchIcon className="size-4.5" />}
-              autoFocus
+              autoFocus={screenStore.screenNavigationDirection !== "back"}
               secondaryIcon={
                 globalSearchStore.isSearchActive ? (
                   <button

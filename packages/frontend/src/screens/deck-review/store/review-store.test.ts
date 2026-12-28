@@ -186,7 +186,6 @@ describe("card form store", () => {
     expect(reviewCardsReviewMock.mock.calls[0]?.[0].cards).toEqual([
       { id: 1, outcome: "hard" },
       { id: 2, outcome: "hard" },
-      { id: 3, outcome: "hard" },
     ]);
 
     resolveProgress();
@@ -194,6 +193,7 @@ describe("card form store", () => {
 
     expect(reviewCardsReviewMock).toHaveBeenCalledTimes(2);
     expect(reviewCardsReviewMock.mock.calls[1]?.[0].cards).toEqual([
+      { id: 3, outcome: "hard" },
       { id: 4, outcome: "hard" },
     ]);
     expect(leaderboardInvalidateMock).toHaveBeenCalledTimes(2);
@@ -227,6 +227,19 @@ describe("card form store", () => {
     expect(reviewStore.cardsToReview.map((card) => card.id)).toEqual([
       1, 3, 2, 4,
     ]);
+  });
+
+  it("reviews only new cards of all decks", () => {
+    const reviewStore = new ReviewStore();
+    reviewStore.startAllNewReview([
+      createDeckWithCards([
+        createMockCardWithReview(3, "merci", "thanks", "new"),
+        createMockCardWithReview(4, "time", "Время", "repeat"),
+        createMockCardWithReview(5, "oui", "yes", "new"),
+      ]),
+    ]);
+
+    expect(reviewStore.cardsToReview.map((card) => card.id)).toEqual([3, 5]);
   });
 
   it("keeps new cards in folder deck order and card order", () => {
@@ -345,37 +358,109 @@ describe("card form store", () => {
     expect(reviewCardsReviewMock.mock.calls[0]?.[0].cards).toEqual([
       { id: 3, outcome: "good" },
       { id: 4, outcome: "good" },
-      { id: 5, outcome: "never" },
     ]);
-    expect(reviewStore.cardsToSend).toEqual([]);
+    expect(reviewStore.cardsToSend).toEqual([{ id: 5, outcome: "never" }]);
 
     reviewStore.open();
     reviewStore.changeState("good");
 
-    expect(reviewStore.cardsToSend).toEqual([{ id: 6, outcome: "good" }]);
+    expect(reviewStore.cardsToSend).toEqual([
+      { id: 5, outcome: "never" },
+      { id: 6, outcome: "good" },
+    ]);
     expect(reviewCardsReviewMock).toHaveBeenCalledTimes(1);
     reviewCardsReviewMock.mockResolvedValueOnce(() => Promise.resolve());
 
-    reviewStore.open();
-    reviewStore.changeState("good");
     reviewStore.open();
     reviewStore.changeState("good");
     await when(() => !reviewStore.reviewCardsInProgressMutation.isPending);
 
     expect(reviewCardsReviewMock).toHaveBeenCalledTimes(2);
     expect(reviewCardsReviewMock.mock.calls[1]?.[0].cards).toEqual([
+      { id: 5, outcome: "never" },
       { id: 6, outcome: "good" },
-      { id: 7, outcome: "good" },
-      { id: 8, outcome: "good" },
     ]);
-    expect(reviewStore.cardsToSend).toEqual([]);
+    expect(reviewStore.cardsToSend).toEqual([{ id: 7, outcome: "good" }]);
 
     reviewStore.open();
     reviewStore.changeState("good");
     await when(() => !reviewStore.reviewCardsInProgressMutation.isPending);
 
     expect(reviewCardsReviewMock).toHaveBeenCalledTimes(2);
-    expect(reviewStore.cardsToSend).toEqual([{ id: 9, outcome: "good" }]);
+    expect(reviewStore.cardsToSend).toEqual([
+      { id: 7, outcome: "good" },
+      { id: 8, outcome: "good" },
+    ]);
+  });
+
+  it("undoes only the last answer", () => {
+    const reviewStore = new ReviewStore();
+    reviewStore.startDeckReview(createDeckWithCards(repeatCardsMock));
+    expect(reviewStore.canUndo).toBe(false);
+
+    reviewStore.open();
+    reviewStore.changeState("good");
+    const card = reviewStore.currentCard;
+    const due = card?.due;
+    reviewStore.open();
+    reviewStore.changeState("again");
+    expect(reviewStore.currentCard?.id).toBe(5);
+
+    reviewStore.undo();
+
+    expect(reviewStore.canUndo).toBe(false);
+    expect(reviewStore.currentCard).toBe(card);
+    expect(card).toMatchObject({ due, isOpened: true, isAgain: false });
+    expect(reviewStore.cardsToReview.map(({ id }) => id)).toEqual([4, 5, 6]);
+    expect(reviewStore.reviewedCardsCount).toBe(1);
+    expect(reviewStore.reviewedCards.map(({ id }) => id)).toEqual([3]);
+    expect(reviewStore.result.againIds).toEqual([]);
+
+    reviewStore.changeState("easy");
+    expect(reviewStore.cardsToSend).toEqual([
+      { id: 3, outcome: "good" },
+      { id: 4, outcome: "easy" },
+    ]);
+    expect(reviewStore.result.easyIds).toEqual([4]);
+  });
+
+  it("undoes an answer while the earlier ones are being sent", async () => {
+    let resolveProgress: () => void = () => {};
+    reviewCardsReviewMock.mockReturnValueOnce(
+      new Promise<void>((resolve) => {
+        resolveProgress = resolve;
+      }),
+    );
+    const reviewStore = new ReviewStore();
+    reviewStore.startDeckReview(createDeckWithCards(repeatCardsMock));
+    for (let i = 0; i < 3; i++) {
+      reviewStore.open();
+      reviewStore.changeState("good");
+    }
+
+    reviewStore.undo();
+    reviewStore.changeState("hard");
+    resolveProgress();
+    await reviewStore.pendingProgressPromise;
+
+    expect(reviewCardsReviewMock.mock.calls[0]?.[0].cards).toEqual([
+      { id: 3, outcome: "good" },
+      { id: 4, outcome: "good" },
+    ]);
+    expect(reviewStore.cardsToSend).toEqual([{ id: 5, outcome: "hard" }]);
+  });
+
+  it("undoes a skip", async () => {
+    showConfirmMock.mockResolvedValueOnce(true);
+    const reviewStore = new ReviewStore();
+    reviewStore.startDeckReview(createDeckWithCards(repeatCardsMock));
+    await reviewStore.onSkipCard();
+
+    reviewStore.undo();
+
+    expect(reviewStore.currentCard).toMatchObject({ id: 3, isOpened: false });
+    expect(reviewStore.reviewedCards).toEqual([]);
+    expect(reviewStore.hasResult).toBeFalsy();
   });
 
   it("keeps same-card again and recovery as chronological events", () => {

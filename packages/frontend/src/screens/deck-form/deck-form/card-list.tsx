@@ -7,7 +7,7 @@ import { Button } from "../../../ui/button.tsx";
 import { t } from "../../../translations/t.ts";
 import { Screen } from "../../shared/screen.tsx";
 import { CardNumber } from "../../../ui/card-number.tsx";
-import { SearchIcon, XIcon, TrashIcon, FolderInputIcon } from "lucide-react";
+import { SearchIcon } from "lucide-react";
 import { BottomSheet } from "../../../ui/bottom-sheet/bottom-sheet.tsx";
 import { RadioList } from "../../../ui/radio-list/radio-list.tsx";
 import { CardListStore } from "./store/card-list-store.ts";
@@ -16,9 +16,7 @@ import {
   type CardSortDirection,
 } from "../../../store/routing/card-query.ts";
 import { CircleCheckbox } from "../../../ui/circle-checkbox.tsx";
-import { cn } from "../../../ui/cn.ts";
-import * as m from "motion/react-m";
-import { AnimatePresence } from "motion/react";
+import { CardSelectionBar } from "./card-selection-bar.tsx";
 import { MoveToDeckSelector } from "./move-to-deck-selector.tsx";
 import { useProgress } from "../../../lib/platform/use-progress.tsx";
 import { ErrorScreen } from "../../error-screen/error-screen.tsx";
@@ -94,29 +92,7 @@ export function CardList() {
   }
 
   const readOnly = cardListStore.isReadOnly;
-  const hasMultipleDecks =
-    cardListStore.moveToDeckStore.availableDecksGrouped.length > 1;
-  const noneSelected = cardListStore.selectedCardIds.size === 0;
-  const actions = [
-    ...(hasMultipleDecks
-      ? [
-          {
-            key: "move",
-            icon: FolderInputIcon,
-            label: t("move_card_to_deck_title"),
-            onClick: () => cardListStore.openMoveSheet(),
-            colorClass: "text-button",
-          },
-        ]
-      : []),
-    {
-      key: "delete",
-      icon: TrashIcon,
-      label: t("delete"),
-      onClick: () => cardListStore.deleteSelectedCards(),
-      colorClass: "text-danger",
-    },
-  ];
+  const isSelecting = !readOnly && cardListStore.isSelectionMode.value;
 
   return (
     <Screen
@@ -142,39 +118,32 @@ export function CardList() {
           placeholder={t("search_card")}
         />
       )}
-      {cardListStore.filteredCards.length > 0 && deck.deckCards.length > 1 && (
-        <div className="flex justify-between items-center pr-2">
-          <div
-            onClick={() => cardListStore.isSortSheetOpen.setTrue()}
-            className="ml-3 cursor-pointer text-base"
-          >
-            {t("sort_by")}:{" "}
-            <span className="text-link">
-              {sortOptions
-                .find((opt) => opt.id === cardListStore.currentSortId)
-                ?.label()}
-            </span>
-          </div>
-          {!readOnly && (
+      {isSelecting && <CardSelectionBar store={cardListStore} />}
+      {!isSelecting &&
+        cardListStore.filteredCards.length > 0 &&
+        deck.deckCards.length > 1 && (
+          <div className="flex justify-between items-center pr-2">
             <div
-              className="text-link cursor-pointer"
-              onClick={() => {
-                if (cardListStore.isSelectionMode.value) {
-                  cardListStore.toggleSelectAll();
-                } else {
-                  cardListStore.isSelectionMode.setTrue();
-                }
-              }}
+              onClick={() => cardListStore.isSortSheetOpen.setTrue()}
+              className="ml-3 cursor-pointer text-base"
             >
-              {cardListStore.isSelectionMode.value
-                ? cardListStore.areAllCardsSelected
-                  ? t("deselect_all")
-                  : t("select_all")
-                : t("select")}
+              {t("sort_by")}:{" "}
+              <span className="text-link">
+                {sortOptions
+                  .find((opt) => opt.id === cardListStore.currentSortId)
+                  ?.label()}
+              </span>
             </div>
-          )}
-        </div>
-      )}
+            {!readOnly && (
+              <div
+                className="text-link cursor-pointer"
+                onClick={cardListStore.isSelectionMode.setTrue}
+              >
+                {t("select")}
+              </div>
+            )}
+          </div>
+        )}
       {cardListStore.filteredCards.map((card, i) => {
         const isSelected = cardListStore.selectedCardIds.has(card.id);
 
@@ -186,7 +155,7 @@ export function CardList() {
             key={card.id}
             className="cursor-pointer bg-bg rounded-xl p-3 max-h-30 overflow-hidden relative"
           >
-            {!readOnly && cardListStore.isSelectionMode.value && (
+            {isSelecting && (
               <div className="absolute top-3 end-3">
                 <CircleCheckbox
                   checked={isSelected}
@@ -245,54 +214,6 @@ export function CardList() {
           }}
         />
       </BottomSheet>
-
-      {cardListStore.isSelectionMode.value && !noneSelected && (
-        <div className="h-52" />
-      )}
-
-      <AnimatePresence>
-        {cardListStore.isSelectionMode.value && !noneSelected && (
-          <m.div
-            initial={{ y: "100%" }}
-            animate={{ y: 0 }}
-            exit={{ y: "100%" }}
-            transition={{ type: "spring", damping: 25, stiffness: 300 }}
-            style={{ x: "-50%" }}
-            className="fixed bottom-safe-control left-1/2 rounded-2xl bg-secondary-bg border border-bg z-main-button w-[calc(100vw_-_2rem)] max-w-2xl"
-          >
-            <div className="flex items-center justify-between px-4 pt-3 pb-1">
-              <span className="text-sm text-hint">
-                {t("selected")}: {cardListStore.selectedCardIds.size}
-              </span>
-              <button
-                onClick={() => cardListStore.clearSelection()}
-                className="p-1.5 rounded-lg active:scale-95"
-              >
-                <XIcon className="size-4.5" />
-              </button>
-            </div>
-            <div className="flex flex-col pb-1">
-              {actions.map((action) => (
-                <button
-                  key={action.key}
-                  onClick={action.onClick}
-                  className="flex items-center gap-3 px-4 py-3 text-start"
-                >
-                  <action.icon className={cn("size-5", action.colorClass)} />
-                  <span
-                    className={cn(
-                      "text-sm flex-1",
-                      action.key === "delete" ? "text-danger" : "",
-                    )}
-                  >
-                    {action.label}
-                  </span>
-                </button>
-              ))}
-            </div>
-          </m.div>
-        )}
-      </AnimatePresence>
 
       {!readOnly && (
         <MoveToDeckSelector store={cardListStore.moveToDeckStore} />

@@ -37,6 +37,12 @@ const ankiImportRouteSchema = v.object({
   type: v.literal("ankiImport"),
 });
 
+const descriptionRouteSchema = v.object({
+  type: v.literal("description"),
+  itemType: v.picklist(["deck", "folder"]),
+  itemId: v.string(),
+});
+
 const cardListRouteSchema = v.object({
   type: v.literal("cardList"),
   deckId: v.string(),
@@ -51,11 +57,6 @@ const cardListPreviewRouteSchema = v.object({
   sortBy: cardFilterSortBySchema,
   sortDirection: cardFilterDirectionSchema,
   searchText: v.optional(v.string()),
-});
-
-const speakingCardsRouteSchema = v.object({
-  type: v.literal("speakingCards"),
-  deckId: v.string(),
 });
 
 const cardPreviewRouteSchema = v.object({
@@ -76,6 +77,7 @@ const folderPreviewRouteSchema = v.object({
 
 const reviewAllRouteSchema = v.object({
   type: v.literal("reviewAll"),
+  cardType: v.optional(v.literal("new")),
 });
 
 const reviewCustomRouteSchema = v.object({
@@ -113,15 +115,6 @@ const userStatisticsDailyRouteSchema = v.object({
   type: v.literal("userStatisticsDaily"),
 });
 
-const teacherStatisticsRouteSchema = v.object({
-  type: v.literal("teacherStatistics"),
-});
-
-const teacherStatisticsListRouteSchema = v.object({
-  type: v.literal("teacherStatisticsList"),
-  listType: v.picklist(["students", "decks"]),
-});
-
 const browserLoginRouteSchema = v.object({
   type: v.literal("browserLogin"),
 });
@@ -154,9 +147,9 @@ export const routeSchema = v.union([
   deckPreviewRouteSchema,
   deckFormRouteSchema,
   ankiImportRouteSchema,
+  descriptionRouteSchema,
   cardListRouteSchema,
   cardListPreviewRouteSchema,
-  speakingCardsRouteSchema,
   cardPreviewRouteSchema,
   folderFormRouteSchema,
   folderPreviewRouteSchema,
@@ -169,8 +162,6 @@ export const routeSchema = v.union([
   notificationsRouteSchema,
   userStatisticsRouteSchema,
   userStatisticsDailyRouteSchema,
-  teacherStatisticsRouteSchema,
-  teacherStatisticsListRouteSchema,
   browserLoginRouteSchema,
   userSettingsRouteSchema,
   mcpSettingsRouteSchema,

@@ -23,6 +23,15 @@ export const ar = {
       other: "مراجعة",
     });
   },
+  study_new_cards_label: ({ count }: { count: number }) => {
+    return selectPluralForm("ar", count, {
+      one: `دراسة بطاقة جديدة واحدة`,
+      two: `دراسة بطاقتين جديدتين`,
+      few: `دراسة ${count} بطاقات جديدة`,
+      many: `دراسة ${count} بطاقة جديدة`,
+      other: `دراسة ${count} بطاقة جديدة`,
+    });
+  },
   review_cards_label: ({ count }: { count: number }) => {
     return selectPluralForm("ar", count, {
       one: `مراجعة ${count} بطاقة`,
@@ -40,10 +49,13 @@ export const ar = {
     });
   },
   new_cards_count: ({ count }: { count: number }) => {
-    return count === 1 ? `${count} new card` : `${count} new cards`;
-  },
-  days_ago: ({ daysText }: { daysText: string }) => {
-    return `قبل ${daysText} أيام`;
+    return selectPluralForm("ar", count, {
+      one: `بطاقة جديدة واحدة`,
+      two: `بطاقتان جديدتان`,
+      few: `${count} بطاقات جديدة`,
+      many: `${count} بطاقة جديدة`,
+      other: `${count} بطاقة جديدة`,
+    });
   },
   review_again_interval: "10 دق",
   review_interval: ({ value, unit }: ReviewInterval) => {
@@ -68,8 +80,7 @@ export const ar = {
   discount_label: ({ discount }: { discount: string }) => {
     return `خصم ${discount}`;
   },
-  navigation_main: "الرئيسية",
-  navigation_review: "مراجعة",
+  navigation_catalog: "الكتالوج",
   leaderboard: "لوحة المتصدرين",
   leaderboard_this_week: "هذا الأسبوع",
   leaderboard_top_ten: "أفضل 10",
@@ -118,16 +129,12 @@ export const ar = {
   wysiwyg_clear_formatting: "مسح التنسيق",
   my_decks: "مجموعاتي",
   formatting: "التنسيق",
-  create: "إنشاء",
   deck: "مجموعة",
-  create_deck_option: "مجموعة",
-  deck_description: "مجموعة من البطاقات",
   folder: "مجلد",
-  create_folder_option: "مجلد",
-  folder_description: "مجموعة من المجموعات",
+  new_deck: "مجموعة جديدة",
+  new_folder: "مجلد جديد",
   decks: "مجموعات",
   edit_folder: "تحرير المجلد",
-  add_folder: "إضافة مجلد",
   add_deck_to_folder: "إضافة مجموعة إلى المجلد",
   decks_in_other_folders: "مجموعات في مجلدات أخرى",
   no_decks_to_add: "لا توجد مجموعات أخرى لإضافتها",
@@ -140,15 +147,12 @@ export const ar = {
   browser_no_personal_decks_start: "ليس لديك أي مجموعة شخصية حتى الآن",
   browser_no_personal_decks_link: "تعلم كيفية استخدام MemoCard على ",
   browser_no_personal_decks_end: ". تعلم سعيد! 😊",
-  add_deck: "إضافة مجموعة",
   add: "إضافة",
   edit_deck: "عدّل",
   edit: "تحرير",
   view: "عرض",
   view_more: ({ count }: { count: number }) => `عرض المزيد (${count})`,
   all_decks_reviewed: `عمل رائع! 🌟 لقد قمت بمراجعة جميع المجموعات حتى الآن. عد لاحقًا للمزيد.`,
-  public_decks: "مجموعات عامة",
-  explore_public_decks: "المزيد من المجموعات",
   news_and_updates: "الأخبار والتحديثات",
   youtube_channel: "قناة يوتيوب",
   profile_section: "الملف الشخصي",
@@ -170,6 +174,7 @@ export const ar = {
   category_History: "التاريخ",
   category_Chemistry: "الكيمياء",
   category_Spanish: "الإسبانية",
+  category_French: "الفرنسية",
   category_Other: "أخرى",
   save: "حفظ",
   add_card: "إضافة بطاقة",
@@ -177,7 +182,6 @@ export const ar = {
   card_preview: "معاينة",
   more: "المزيد",
   add_card_short: "إضافة بطاقة",
-  add_deck_short: "مجموعة",
   card_front_title: "الجانب الأمامي",
   card_back_title: "الجانب الخلفي",
   card_front_side_hint: "الموجه أو السؤال",
@@ -193,9 +197,9 @@ export const ar = {
   title: "العنوان",
   description: "الوصف",
   speaking_cards_enable: "تفعيل الصوت",
-  speaking_cards: "بطاقات ناطقة",
   voice_language: "لغة الصوت",
   speak_front_after_answer: "التشغيل بعد إظهار الإجابة",
+  show_example: "عرض مثال",
   speaking_card: "الصوت",
   card_voice_recording: "تسجيل صوتي",
   card_voiceover_deck_hint: "اضبط لغة الصوت في [link:إعدادات المجموعة]",
@@ -228,9 +232,10 @@ export const ar = {
   deck_form_remove_cards_confirm:
     "هل أنت متأكد أنك تريد إزالة جميع البطاقات المحددة؟",
   delete: "حذف",
+  no_cards_to_review_in_folder:
+    "عمل رائع! 🌟 لقد قمت بمراجعة جميع البطاقات في هذا المجلد حتى الآن. عد لاحقًا للمزيد.",
   no_cards_to_review_in_deck: `عمل رائع! 🌟 لقد قمت بمراجعة جميع البطاقات في هذه المجموعة حتى الآن. عد لاحقًا للمزيد.`,
   repeat_cards_anyway: `كرر البطاقات على أي حال`,
-  no_cards_to_review_all: `عمل رائع! 🌟 لقد كررت جميع البطاقات لليوم. عد لاحقًا للمزيد.`,
   review_show_answer: "عرض الإجابة",
   share: "مشاركة",
   share_link: "رابط",
@@ -243,7 +248,6 @@ export const ar = {
     "التذكيرات اليومية تساعدك على تذكر تكرار البطاقات",
   validation_deck_title: "عنوان المجموعة مطلوب",
   deck_form_quit_card_confirm: "الخروج من تحرير البطاقة دون حفظ؟",
-  quit_without_saving: "الخروج دون حفظ؟",
   folder_form_quit_card_confirm: "الخروج من تحرير المجلد دون حفظ؟",
   deck_form_quit_deck_confirm: "الخروج من تحرير المجموعة دون حفظ؟",
   deck_category: "فئة المجموعة",
@@ -254,7 +258,6 @@ export const ar = {
   html_column: "عمود",
   html_row: "صف",
   settings_contact_support: "الدعم في تيليجرام",
-  settings_support_hint: "إذا كان لديك أي مشاكل أو أسئلة أو اقتراحات",
   payment_title: "الدفع",
   payment_choose_duration: "المدة",
   payment_choose_subscription: "الاشتراك",
@@ -264,8 +267,7 @@ export const ar = {
   payment_until_date: "حتى [date]",
   payment_renews_on: "يتجدد في [date]",
   payment_cancel_subscription: "إلغاء الاشتراك",
-  payment_cancel_subscription_confirm:
-    "إلغاء الاشتراك؟ سيظل الوصول متاحًا حتى نهاية الفترة المدفوعة",
+  payment_cancel_subscription_confirm: "إلغاء الاشتراك؟",
   payment_cancel_subscription_error: "تعذر إلغاء الاشتراك",
   payment_tos_and_pp_agree: "بالشراء، فإنك توافق على",
   payment_tos: "شروط الخدمة",
@@ -282,7 +284,7 @@ export const ar = {
   card_answer_type: "نوع البطاقة",
   yes_no: "تذكر",
   answer_type_choice: "اختبار",
-  answer_type_explanation_remember: `بطاقة تحتوي على أزرار "تذكر" و "لا تتذكر"`,
+  answer_type_explanation_remember: "أنت تقيّم مدى تذكرك للبطاقة",
   answer_type_explanation_choice: `بطاقة تحتوي على خيارات الإجابة`,
   validation_answer_at_least_one_correct: "يجب اختيار إجابة واحدة صحيحة",
   validation_at_least_one_answer_required: "يجب تقديم إجابة واحدة على الأقل",
@@ -299,27 +301,8 @@ export const ar = {
   user_stats_streaks: "الأيام المتتالية",
   user_stats_current_streak: "الأيام الحالية المتتالية",
   user_stats_best_streak: "أفضل أيام متتالية",
-  teacher_stats_students: "الطلاب",
-  teacher_stats_decks_shared: "رزم يدرسها الطلاب",
-  teacher_stats_no_decks:
-    "أنشئ رزمة وشاركها أولًا. سيظهر هنا الطلاب الذين يضيفون رزمك.",
-  teacher_stats_top_students: "أفضل الطلاب",
-  teacher_stats_no_student_activity:
-    "لا يوجد نشاط طلاب بعد. شارك رابط الرزمة مع صفك.",
-  teacher_stats_top_decks: "أفضل الرزم",
-  teacher_stats_no_deck_activity: "لا يوجد نشاط بعد في الرزم لدى الطلاب.",
-  teacher_stats_all_students: "كل الطلاب",
-  teacher_stats_no_students: "لا يوجد طلاب بعد.",
-  teacher_stats_all_decks: "كل الرزم",
-  teacher_stats_no_shared_decks: "لم يضف الطلاب أي رزم من رزمك بعد.",
-  teacher_stats_see_all: "عرض الكل",
-  teacher_stats_last_repeat: "آخر مراجعة",
-  teacher_stats_decks: "الرزم",
-  teacher_stats_seen: "شوهدت",
-  teacher_stats_due: "مستحقة",
-  teacher_stats_repeats: "المراجعات",
-  teacher_stats_users: "المستخدمون",
-  teacher_stats_yesterday: "أمس",
+  user_stats_see_all: "عرض الكل",
+  user_stats_repeats: "المراجعات",
   validate_positive: "يرجى إدخال رقم موجب",
   freeze_title: "تجميد البطاقات",
   freeze_come_back: "تعود البطاقات",
@@ -336,8 +319,6 @@ export const ar = {
     "تحتاج إلى استراحة؟ أوقف المراجعات والتذكيرات مؤقتًا حتى تعود",
   freeze_confirm: ({ date }: { date: string }) =>
     `تجميد حتى ${date}؟ لا يمكن التراجع عن ذلك`,
-  settings_freeze_limit_hint:
-    "أجّل دراسة البطاقات أو حدّد عدد البطاقات التي تراجعها يوميًا",
   daily_limit_title: "الحد اليومي",
   off: "إيقاف",
   daily_limit_cards_per_day: "بطاقات في اليوم",
@@ -345,7 +326,7 @@ export const ar = {
   daily_limit_cards: ({ count }: { count: number }) => `${count} بطاقة`,
   daily_limit_custom: "مخصص",
   daily_limit_description:
-    "ادرس عددًا محددًا من البطاقات يوميًا. البقية ستنتظر حتى الغد",
+    "ادرس عددًا محددًا من البطاقات يوميًا. ستُخفى البقية",
   daily_limit_reached_title: "لقد وصلت إلى حد اليوم 🎉",
   daily_limit_reached_message:
     "عمل رائع! خذ قسطًا من الراحة، ستنتظرك بقية البطاقات حتى الغد",
@@ -377,8 +358,8 @@ export const ar = {
     "يستخدم التطبيق خوارزمية تكرار متباعد تستند إلى أسس علمية وتعتمد على منحنى النسيان لإبنجهاوس. يساعد ذلك على حفظ اللغات والحقائق أو أي معلومات بفعالية، من خلال عرض البطاقات في الوقت الذي تحتاج فيه إلى مراجعتها.",
   about_paragraph_4:
     "فاز MemoCard بجائزة في المسابقة. واليوم يستخدمه آلاف الأشخاص للتعلّم والحفظ بشكل أفضل.",
-  about_visit_website: "زيارة الموقع →",
-  about_github_frontend: "مستودع GitHub للواجهة الأمامية →",
+  about_visit_website: "زيارة الموقع",
+  about_github_frontend: "مستودع GitHub للواجهة الأمامية",
 
   // Wysiwyg Help
   wysiwyg_help_title: "دليل تنسيق النص",
@@ -422,6 +403,7 @@ export const ar = {
   anki_import_success: "تم استيراد مجموعة Anki",
 
   // Skip card
+  undo_last_answer: "التراجع عن آخر إجابة",
   skip_card_for_now: "تخطي الآن",
   skip_card_confirm: "تخطي هذه البطاقة؟ ستكون مخفية حتى المراجعة القادمة",
   review_skipped: "تم التخطي",
@@ -457,8 +439,7 @@ export const ar = {
   proOrganizeResponse: "تم — نظّمتها في 3 مجلدات",
   proOrganizeDetail: "احتفظت كل بطاقة بسجل مراجعتها",
   introTitle: "اربط ChatGPT بـ MemoCard",
-  introDescription:
-    "سينشئ ChatGPT المجموعات ويضيف الأمثلة ويصحح بطاقاتك. أضف إضافة MemoCard وسجّل الدخول عبر تيليجرام",
+  introDescription: "سينشئ ChatGPT المجموعات ويضيف الأمثلة ويصحح بطاقاتك",
   openChatGpt: "افتح ChatGPT",
   tryAgentTitle: "اسأل ChatGPT",
   decksCountPrompt: "كم عدد مجموعاتي في MemoCard؟",

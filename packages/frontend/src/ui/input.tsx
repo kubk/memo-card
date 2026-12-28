@@ -1,4 +1,10 @@
-import { ChangeEvent, ReactNode, useEffect, useRef } from "preact/compat";
+import {
+  ChangeEvent,
+  ReactNode,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+} from "preact/compat";
 import { TextField } from "mobx-form-lite";
 import autosize from "autosize";
 import { ValidationError } from "./validation-error.tsx";
@@ -60,6 +66,13 @@ export function Input(props: Props) {
     }
   }, [type, noAutoSize]);
 
+  // Preact only sets the autofocus attribute, which browsers ignore after the page load
+  useLayoutEffect(() => {
+    if (autoFocus) {
+      inputRef.current?.focus();
+    }
+  }, []);
+
   const isRtl = userStore.isRtl;
 
   return (
@@ -85,7 +98,6 @@ export function Input(props: Props) {
         placeholder={placeholder}
         onBlur={onBlur}
         onChange={handleInputChange}
-        autoFocus={autoFocus}
         id={id}
       />
       {mainIcon ? (

@@ -213,16 +213,6 @@ function UserStatisticsContent(props: {
         <List
           items={[
             {
-              text: t("user_stats_best_streak"),
-              icon: (
-                <FilledIcon
-                  className="bg-[#f4b400]"
-                  icon={<TrophyIcon className="size-4.5 text-white" />}
-                />
-              ),
-              right: <StreakValue days={statistics?.activity.bestStreak} />,
-            },
-            {
               text: t("user_stats_current_streak"),
               icon: (
                 <FilledIcon
@@ -231,6 +221,16 @@ function UserStatisticsContent(props: {
                 />
               ),
               right: <StreakValue days={statistics?.activity.currentStreak} />,
+            },
+            {
+              text: t("user_stats_best_streak"),
+              icon: (
+                <FilledIcon
+                  className="bg-[#f4b400]"
+                  icon={<TrophyIcon className="size-4.5 text-white" />}
+                />
+              ),
+              right: <StreakValue days={statistics?.activity.bestStreak} />,
             },
           ]}
         />
@@ -247,7 +247,7 @@ function UserStatisticsContent(props: {
                 screenStore.push({ type: "userStatisticsDaily" });
               }}
             >
-              {t("teacher_stats_see_all")}
+              {t("user_stats_see_all")}
               <ChevronIcon direction="right" />
             </button>
           ) : undefined
@@ -339,7 +339,7 @@ export function UserStatisticsDailyScreen() {
             items={userStatisticsStore.reviewDays.map((day) => ({
               text: (
                 <span className="inline-flex items-baseline gap-1">
-                  <span>{t("teacher_stats_repeats")}:</span>
+                  <span>{t("user_stats_repeats")}:</span>
                   <span className="font-semibold tabular-nums">
                     {formatNumber(day.reviews)}
                   </span>

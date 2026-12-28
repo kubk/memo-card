@@ -30,6 +30,7 @@ export class BrowserPlatform implements Platform {
     onClick: () => void;
     condition?: () => boolean;
     isAboveBottomSheet?: boolean;
+    isDisabled?: boolean;
   };
   isMainButtonLoading = new BooleanToggle(false);
   backButtonInfo?: {
@@ -97,12 +98,14 @@ export class BrowserPlatform implements Platform {
     onClick: () => void,
     condition?: () => boolean,
     isAboveBottomSheet?: boolean,
+    isDisabled?: boolean,
   ) {
     this.mainButtonInfo = {
       text,
       onClick,
       condition,
       isAboveBottomSheet,
+      isDisabled,
     };
   }
 
@@ -193,6 +196,7 @@ export class BrowserPlatform implements Platform {
     const info = this.mainButtonInfo;
     if (
       !info ||
+      info.isDisabled ||
       this.isMainButtonLoading.value ||
       overlayStore.isHidingMainButton(info.isAboveBottomSheet) ||
       (info.condition && !info.condition())

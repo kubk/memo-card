@@ -1,5 +1,5 @@
 import { useRef, useState } from "preact/compat";
-import { Screen } from "../shared/screen.tsx";
+import { FeatureScreen } from "../shared/feature-screen.tsx";
 import { useBackButton } from "../../lib/platform/use-back-button.ts";
 import { useMainButton } from "../../lib/platform/use-main-button.ts";
 import { useProgress } from "../../lib/platform/use-progress.tsx";
@@ -42,25 +42,26 @@ export function DailyCardLimitScreen() {
   useBackButton(() => {
     screenStore.back();
   });
-  useMainButton(
-    t("save"),
-    () => store.submit(),
-    () => store.isDirty,
-  );
+  useMainButton(t("save"), store.submit, undefined, [], {
+    isDisabled: () => !store.isDirty,
+  });
   useProgress(() => store.dailyCardLimitMutation.isPending);
 
   const form = store.form;
   const choice = form.choice.value;
 
   return (
-    <Screen>
-      <FeatureHeader
-        icon={
-          <GaugeIcon className="size-14 text-tile-violet" strokeWidth={1.6} />
-        }
-        title={t("daily_limit_title")}
-        description={t("daily_limit_description")}
-      />
+    <FeatureScreen
+      header={
+        <FeatureHeader
+          icon={
+            <GaugeIcon className="size-14 text-tile-violet" strokeWidth={1.6} />
+          }
+          title={t("daily_limit_title")}
+          description={t("daily_limit_description")}
+        />
+      }
+    >
       <LabelGroup
         title={t("daily_limit_cards_per_day")}
         description={
@@ -111,6 +112,6 @@ export function DailyCardLimitScreen() {
           })}
         />
       </LabelGroup>
-    </Screen>
+    </FeatureScreen>
   );
 }

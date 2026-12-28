@@ -36,6 +36,8 @@ export type UseMainButtonType = (
   options?: {
     hasShineEffect?: boolean;
     isAboveBottomSheet?: boolean;
+    // Keeps the button in its place, so the screen doesn't move when it becomes available
+    isDisabled?: () => boolean;
   },
 ) => void;
 

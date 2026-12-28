@@ -270,9 +270,7 @@ function ChatConversation() {
         {CHAT_EXAMPLES.map((item, index) => (
           <button
             className={`h-1.5 rounded-full transition-all ${
-              index === selectedIndex
-                ? "w-5 bg-button"
-                : "w-1.5 bg-[#52615c40]"
+              index === selectedIndex ? "w-5 bg-button" : "w-1.5 bg-[#52615c40]"
             }`}
             key={item.promptKey}
             onClick={() => selectSlide(index)}

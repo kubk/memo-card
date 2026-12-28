@@ -1,7 +1,7 @@
 import { type ReactNode } from "preact/compat";
+import catalogIcon from "../assets/bottom-navigation/catalog.webp?no-inline";
 import leaderboardIcon from "../assets/bottom-navigation/leaderboard.webp?no-inline";
 import mainIcon from "../assets/bottom-navigation/main.webp?no-inline";
-import reviewIcon from "../assets/bottom-navigation/review.webp?no-inline";
 import settingsIcon from "../assets/bottom-navigation/settings.webp?no-inline";
 import {
   bottomNavigationStore,
@@ -20,12 +20,12 @@ const navigationItems: ReadonlyArray<{
   {
     id: "main",
     icon: mainIcon,
-    labelKey: "navigation_main",
+    labelKey: "my_decks",
   },
   {
-    id: "review",
-    icon: reviewIcon,
-    labelKey: "navigation_review",
+    id: "catalog",
+    icon: catalogIcon,
+    labelKey: "navigation_catalog",
   },
   {
     id: "leaderboard",

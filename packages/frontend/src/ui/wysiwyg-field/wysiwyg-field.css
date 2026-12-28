@@ -52,7 +52,11 @@
 }
 
 .rsw-btn[data-active="true"] {
-  background-color: color-mix(in oklab, var(--tg-theme-button-color) 20%, transparent);
+  background-color: color-mix(
+    in oklab,
+    var(--tg-theme-button-color) 20%,
+    transparent
+  );
 }
 
 /* Chrome before 111 has no color-mix. The colours are --tg-theme-button-color from ui/theme.tsx with the alpha applied */

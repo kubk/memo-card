@@ -3,6 +3,7 @@ import { LeaderboardStatisticsScreen } from "./leaderboard/leaderboard-statistic
 import { MainScreen } from "./deck-list/main-screen.tsx";
 import { SearchScreen } from "./global-search/search-screen.tsx";
 import { DeckScreen } from "./deck-review/deck-screen.tsx";
+import { DescriptionScreen } from "./shared/description-screen.tsx";
 import { ReviewStoreProvider } from "./deck-review/store/review-store-context.tsx";
 import { screenStore } from "../store/screen-store.ts";
 import { DeckFormScreen } from "./deck-form/deck-form/deck-form-screen.tsx";
@@ -28,10 +29,6 @@ import { UserSettingsStoreProvider } from "./user-settings/store/user-settings-s
 import { UserSettingsScreen } from "./user-settings/user-settings-screen.tsx";
 import { ChatGptScreen } from "./mcp-settings/chat-gpt-screen.tsx";
 import { ChatGptStore } from "./mcp-settings/store/chat-gpt-store.ts";
-import {
-  TeacherStatisticsLazy,
-  TeacherStatisticsListLazy,
-} from "./teacher-statistics/teacher-statistics-lazy.tsx";
 import { PlansScreen } from "./pro/plans-screen.tsx";
 import { FreezeCardsScreenLazy } from "./freeze-cards/freeze-cards-screen-lazy.tsx";
 import { DailyCardLimitScreenLazy } from "./daily-card-limit/daily-card-limit-screen-lazy.tsx";
@@ -48,7 +45,6 @@ import { CardPreviewScreen } from "./card-preview/card-preview-screen.tsx";
 import { SignedIn } from "./shared/signed-in.tsx";
 import { AboutScreen } from "./about/about-screen.tsx";
 import { CardList } from "./deck-form/deck-form/card-list.tsx";
-import { SpeakingCards } from "./deck-form/deck-form/speaking-cards.tsx";
 import { AnkiImportScreen } from "./anki-import/anki-import-screen.tsx";
 import { userStore } from "../store/user-store.ts";
 import { RouteScreenContainer } from "../lib/react/route-screen-container.tsx";
@@ -110,11 +106,8 @@ export function App() {
               <LeaderboardScreen />
             </SignedIn>
           )}
-          {screenStore.screen.type === "globalSearch" && (
-            <SignedIn>
-              <SearchScreen />
-            </SignedIn>
-          )}
+          {/* Opens before the data loads, otherwise iOS doesn't show the keyboard */}
+          {screenStore.screen.type === "globalSearch" && <SearchScreen />}
           {screenStore.screen.type === "deckPreview" && (
             <SignedIn>
               <ReviewStoreProvider>
@@ -162,6 +155,11 @@ export function App() {
               <AnkiImportScreen />
             </SignedIn>
           )}
+          {screenStore.screen.type === "description" && (
+            <SignedIn>
+              <DescriptionScreen />
+            </SignedIn>
+          )}
           {screenStore.screen.type === "cardList" && (
             <SignedIn>
               <CardList />
@@ -170,13 +168,6 @@ export function App() {
           {screenStore.screen.type === "cardListPreview" && (
             <SignedIn>
               <CardList />
-            </SignedIn>
-          )}
-          {screenStore.screen.type === "speakingCards" && (
-            <SignedIn>
-              <DeckFormStoreProvider>
-                <SpeakingCards />
-              </DeckFormStoreProvider>
             </SignedIn>
           )}
           {screenStore.screen.type === "cardPreviewId" && (
@@ -238,24 +229,6 @@ export function App() {
                   <UserStatisticsScreen />
                 )}
               </UserStatisticsStoreProvider>
-            </SignedIn>
-          )}
-          {screenStore.screen.type === "teacherStatistics" && (
-            <SignedIn>
-              {userStore.isTeacherPaid ? (
-                <TeacherStatisticsLazy />
-              ) : (
-                <MainScreen />
-              )}
-            </SignedIn>
-          )}
-          {screenStore.screen.type === "teacherStatisticsList" && (
-            <SignedIn>
-              {userStore.isTeacherPaid ? (
-                <TeacherStatisticsListLazy />
-              ) : (
-                <MainScreen />
-              )}
             </SignedIn>
           )}
           {screenStore.screen.type === "about" && <AboutScreen />}

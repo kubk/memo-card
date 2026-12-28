@@ -32,15 +32,10 @@ export type SearchResultItem = {
 };
 
 class GlobalSearchStore {
-  activeTab: SearchResultType | null = null;
+  private selectedTab: SearchResultType | null = null;
   searchQuery = new TextField("", {
     afterChange: () => {
-      if (this.searchResults.length === 0) {
-        this.activeTab = null;
-      } else {
-        const firstAvailableTab = this.tabs.find((tab) => !tab.disabled);
-        this.activeTab = firstAvailableTab ? firstAvailableTab.value : null;
-      }
+      this.selectedTab = null;
     },
   });
 
@@ -49,11 +44,16 @@ class GlobalSearchStore {
   }
 
   setActiveTab(tab: SearchResultType) {
-    const isTabEnabled = !this.tabs.find((t) => t.value === tab)?.disabled;
-    if (!isTabEnabled) {
-      return;
-    }
-    this.activeTab = tab;
+    this.selectedTab = tab;
+  }
+
+  get activeTab(): SearchResultType | null {
+    const enabledTabs = this.tabs.filter((tab) => !tab.disabled);
+    const activeTab =
+      enabledTabs.find((tab) => tab.value === this.selectedTab) ??
+      enabledTabs[0];
+
+    return activeTab?.value ?? null;
   }
 
   get tabs(): {

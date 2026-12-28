@@ -4,6 +4,7 @@ import {
   MicOffIcon,
   PencilIcon,
   SkipForwardIcon,
+  Undo2Icon,
 } from "lucide-react";
 import { platform } from "../../lib/platform/platform.ts";
 import { boolNarrow } from "../../lib/typescript/bool-narrow";
@@ -21,6 +22,15 @@ export function CardContextMenu() {
   return (
     <DropdownOrVault
       options={[
+        reviewStore.canUndo
+          ? {
+              icon: (
+                <Undo2Icon className="h-5 w-5 text-hint rtl:-scale-x-100" />
+              ),
+              text: t("undo_last_answer"),
+              onClick: reviewStore.undo,
+            }
+          : undefined,
         {
           icon: <SkipForwardIcon className="h-5 w-5 text-hint" />,
           text: t("skip_card_for_now"),
@@ -37,13 +47,6 @@ export function CardContextMenu() {
               },
             }
           : undefined,
-        {
-          icon: <EyeOffIcon className="h-5 w-5 text-hint" />,
-          text: t("hide_card_forever"),
-          onClick: () => {
-            reviewStore.onHideCardForever();
-          },
-        },
         card.voicePlayer
           ? {
               icon: userStore.isSpeakingCardsMuted.value ? (
@@ -60,6 +63,13 @@ export function CardContextMenu() {
               },
             }
           : undefined,
+        {
+          icon: <EyeOffIcon className="h-5 w-5 text-hint" />,
+          text: t("hide_card_forever"),
+          onClick: () => {
+            reviewStore.onHideCardForever();
+          },
+        },
       ].filter(boolNarrow)}
     />
   );

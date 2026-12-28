@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { type RouterOutput } from "api";
 
 type MyInfoResponse = RouterOutput["me"]["info"];
+import { appLoaderStore } from "./app-loader-store.ts";
 import { deckDetailsStore } from "./deck-details-store.ts";
 import { deckListStore } from "./deck-list-store.ts";
 import { screenStore } from "./screen-store.ts";
@@ -132,6 +133,12 @@ describe("DeckListStore", () => {
     });
 
     expect(deckListStore.canRemoveFolder({ id: "travel-folder" })).toBe(true);
+  });
+
+  it("stays on the home screen when a reminder is opened with nothing to repeat", async () => {
+    await deckListStore.handleStartParam("repeat_all");
+    await vi.waitFor(() => expect(appLoaderStore.isAppLoading).toBe(false));
+    expect(screenStore.screen).toEqual({ type: "main" });
   });
 
   it("shows the deleted deck screen for a missing share link", async () => {

@@ -2,7 +2,7 @@ import { makeAutoObservable } from "mobx";
 import { BooleanField, isFormDirty, TextField } from "mobx-form-lite";
 import { makeMutation } from "mobx-query-lite";
 import { set } from "date-fns";
-import { assert } from "api";
+import { assert, type UserDbType, UserSource } from "api";
 import { api } from "../../../api/trpc-api.ts";
 import { userStore } from "../../../store/user-store.ts";
 import { screenStore } from "../../../store/screen-store.ts";
@@ -16,18 +16,36 @@ export class NotificationsStore {
     isEnabled: BooleanField;
     time: TextField<string>;
     isLeaderboardEnabled: BooleanField;
+    channel: TextField<UserDbType["notificationChannel"]>;
   };
 
   constructor() {
     assert(userStore.userInfo);
-    const { isRemindEnabled, lastRemindedDate, isLeaderboardNotifyEnabled } =
-      userStore.userInfo;
+    const {
+      isRemindEnabled,
+      lastRemindedDate,
+      isLeaderboardNotifyEnabled,
+      notificationChannel,
+    } = userStore.userInfo;
     this.form = {
       isEnabled: new BooleanField(isRemindEnabled),
       time: new TextField(getRemindTime(lastRemindedDate)),
       isLeaderboardEnabled: new BooleanField(isLeaderboardNotifyEnabled),
+      channel: new TextField(notificationChannel),
     };
     makeAutoObservable(this, {}, { autoBind: true });
+  }
+
+  private get hasTelegram() {
+    return userStore.user?.source === UserSource.Telegram;
+  }
+
+  get canChooseChannel() {
+    return this.hasTelegram && !!userStore.user?.hasMobileApp;
+  }
+
+  get isSentToTelegram() {
+    return this.hasTelegram && this.form.channel.value === "telegram";
   }
 
   get isDirty() {
@@ -47,6 +65,9 @@ export class NotificationsStore {
       isRemindNotifyEnabled: this.form.isEnabled.value,
       remindNotificationTime: remindNotificationDate.toISOString(),
       isLeaderboardNotifyEnabled: this.form.isLeaderboardEnabled.value,
+      notificationChannel: this.form.channel.isDirty
+        ? this.form.channel.value
+        : undefined,
     };
     const result = await this.userSettingsMutation.mutateResult(body);
     if (!result.ok) {
@@ -58,6 +79,7 @@ export class NotificationsStore {
       isRemindEnabled: body.isRemindNotifyEnabled,
       lastRemindedDate: body.remindNotificationTime,
       isLeaderboardNotifyEnabled: body.isLeaderboardNotifyEnabled,
+      notificationChannel: this.form.channel.value,
     });
     screenStore.back();
     notifySuccess(t("user_settings_updated"));

@@ -11,6 +11,7 @@ import {
 import { type DeckListDeck } from "../../../store/deck-types.ts";
 import { screenStore } from "../../../store/screen-store.ts";
 import { type ReviewStore } from "../../deck-review/store/review-store.ts";
+import { copyItemModalStore } from "../../shared/copy-item-modal-store.ts";
 import { t } from "../../../translations/t.ts";
 
 const getDeckWithNewCards = (
@@ -94,6 +95,19 @@ export class FolderScreenStore {
 
   get canEdit() {
     return !!this.ownedFolder && deckListStore.isFolderOwner(this.ownedFolder);
+  }
+
+  get onEdit() {
+    const folder = this.folder;
+    if (!folder) return undefined;
+    if (this.canEdit) {
+      return () =>
+        screenStore.push({ type: "folderForm", folderId: folder.id });
+    }
+    // Someone else's folder is edited as a copy
+    return folder.isPublic && deckListStore.canRemoveFolder(folder)
+      ? () => copyItemModalStore.open({ type: "folder", folderId: folder.id })
+      : undefined;
   }
 
   get isInCollection() {

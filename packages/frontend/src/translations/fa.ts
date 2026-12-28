@@ -17,6 +17,9 @@ export const fa = {
       other: "مرور",
     });
   },
+  study_new_cards_label: ({ count }: { count: number }) => {
+    return `مطالعه ${count} کارت جدید`;
+  },
   review_cards_label: ({ count }: { count: number }) => {
     return `مرور ${count} کارت`;
   },
@@ -27,10 +30,7 @@ export const fa = {
     });
   },
   new_cards_count: ({ count }: { count: number }) => {
-    return count === 1 ? `${count} new card` : `${count} new cards`;
-  },
-  days_ago: ({ daysText }: { daysText: string }) => {
-    return `${daysText} روز پیش`;
+    return `${count} کارت جدید`;
   },
   review_again_interval: "10 دق",
   review_interval: ({ value, unit }: ReviewInterval) => {
@@ -55,8 +55,7 @@ export const fa = {
   discount_label: ({ discount }: { discount: string }) => {
     return `تخفیف ${discount}`;
   },
-  navigation_main: "خانه",
-  navigation_review: "مرور",
+  navigation_catalog: "فهرست",
   leaderboard: "جدول رتبه بندی",
   leaderboard_this_week: "این هفته",
   leaderboard_top_ten: "۱۰ نفر برتر",
@@ -117,16 +116,12 @@ export const fa = {
   wysiwyg_clear_formatting: "پاک کردن قالب‌بندی",
   my_decks: "دسته کارت‌های من",
   formatting: "قالب‌بندی",
-  create: "ایجاد",
   deck: "دسته کارت",
-  create_deck_option: "دسته کارت",
-  deck_description: "مجموعه‌ای از کارت‌ها",
   folder: "پوشه",
-  create_folder_option: "پوشه",
-  folder_description: "مجموعه‌ای از دسته کارت‌ها",
+  new_deck: "دسته کارت جدید",
+  new_folder: "پوشه جدید",
   decks: "دسته کارت‌ها",
   edit_folder: "ویرایش پوشه",
-  add_folder: "افزودن پوشه",
   add_deck_to_folder: "افزودن دسته کارت به پوشه",
   decks_in_other_folders: "دسته کارت‌ها در پوشه‌های دیگر",
   no_decks_to_add: "دسته کارت دیگری برای افزودن وجود ندارد",
@@ -136,7 +131,6 @@ export const fa = {
   deselect_all: "لغو انتخاب",
   select: "انتخاب",
   selected: "انتخاب شده",
-  add_deck: "افزودن دسته کارت",
   add: "افزودن",
   edit_deck: "ویرایش کنید",
   edit: "ویرایش",
@@ -144,8 +138,6 @@ export const fa = {
   view_more: ({ count }: { count: number }) => `مشاهده بیشتر (${count})`,
   all_decks_reviewed:
     "کار عالی! 🌟 شما همه دسته کارت‌ها را مرور کرده‌اید. بعداً برای موارد بیشتر برگردید.",
-  public_decks: "دسته کارت‌های عمومی",
-  explore_public_decks: "دسته‌های بیشتر",
   news_and_updates: "اخبار و به‌روزرسانی‌ها",
   profile_section: "نمایه",
   telegram_channel: "کانال تلگرام",
@@ -166,6 +158,7 @@ export const fa = {
   category_History: "تاریخ",
   category_Chemistry: "شیمی",
   category_Spanish: "اسپانیایی",
+  category_French: "فرانسوی",
   category_Other: "سایر",
   save: "ذخیره",
   add_card: "افزودن کارت",
@@ -173,7 +166,6 @@ export const fa = {
   card_preview: "پیش‌نمایش",
   more: "بیشتر",
   add_card_short: "افزودن کارت",
-  add_deck_short: "دسته کارت",
   card_front_title: "روی کارت",
   card_back_title: "پشت کارت",
   card_front_side_hint: "سؤال یا راهنما",
@@ -189,9 +181,9 @@ export const fa = {
   title: "عنوان",
   description: "توضیحات",
   speaking_cards_enable: "فعال کردن صدا",
-  speaking_cards: "کارت‌های گفتاری",
   voice_language: "زبان صدا",
   speak_front_after_answer: "پخش پس از نمایش پاسخ",
+  show_example: "نمایش نمونه",
   speaking_card: "صدا",
   card_voice_recording: "فایل صوتی",
   card_voiceover_deck_hint: "زبان صدا را در [link:تنظیمات دسته] تنظیم کنید",
@@ -226,11 +218,11 @@ export const fa = {
   deck_form_remove_cards_confirm:
     "آیا مطمئن هستید که می‌خواهید همه کارت‌های انتخاب شده را حذف کنید؟",
   delete: "حذف",
+  no_cards_to_review_in_folder:
+    "کار عالی! 🌟 شما همه کارت‌ها را در این پوشه مرور کرده‌اید. بعداً برای موارد بیشتر برگردید.",
   no_cards_to_review_in_deck:
     "کار عالی! 🌟 شما همه کارت‌ها را در این دسته کارت مرور کرده‌اید. بعداً برای موارد بیشتر برگردید.",
   repeat_cards_anyway: "به هر حال تکرار کن",
-  no_cards_to_review_all:
-    "کار عالی! 🌟 شما همه کارت‌ها را برای امروز تکرار کرده‌اید. بعداً برای موارد بیشتر برگردید.",
   review_show_answer: "نمایش پاسخ",
   share: "اشتراک‌گذاری",
   share_link: "لینک",
@@ -243,14 +235,12 @@ export const fa = {
     "یادآوری‌های روزانه به شما کمک می‌کند تا کارت‌ها را تکرار کنید",
   validation_deck_title: "عنوان دسته کارت الزامی است",
   deck_form_quit_card_confirm: "خروج از ویرایش کارت بدون ذخیره؟",
-  quit_without_saving: "خروج بدون ذخیره؟",
   folder_form_quit_card_confirm: "خروج از ویرایش پوشه بدون ذخیره؟",
   deck_form_quit_deck_confirm: "خروج از ویرایش دسته کارت بدون ذخیره؟",
   deck_category: "دسته‌بندی دسته کارت",
   validation_required: "این فیلد الزامی است",
   share_link_copied: "لینک در کلیپ‌بورد کپی شد",
   settings_contact_support: "پشتیبانی تلگرام",
-  settings_support_hint: "اگر مشکل، سؤال یا پیشنهادی دارید",
   payment_title: "پرداخت",
   payment_choose_duration: "مدت",
   payment_choose_subscription: "اشتراک",
@@ -260,8 +250,7 @@ export const fa = {
   payment_until_date: "تا [date]",
   payment_renews_on: "تمدید در [date]",
   payment_cancel_subscription: "لغو اشتراک",
-  payment_cancel_subscription_confirm:
-    "اشتراک لغو شود؟ دسترسی تا پایان دوره پرداخت‌شده ادامه دارد",
+  payment_cancel_subscription_confirm: "اشتراک لغو شود؟",
   payment_cancel_subscription_error: "لغو اشتراک انجام نشد",
   payment_tos_and_pp_agree: "با خرید، شما موافقت می‌کنید با",
   payment_tos: "شرایط خدمات",
@@ -279,7 +268,7 @@ export const fa = {
   yes_no: "به یاد آوردن",
   answer_type_choice: "آزمون",
   answer_type_explanation_remember:
-    'کارتی با دکمه‌های "به یاد دارم" و "به یاد ندارم"',
+    "خودتان ارزیابی می‌کنید که کارت را چقدر خوب به یاد دارید",
   answer_type_explanation_choice: "کارتی با گزینه‌های پاسخ",
   validation_answer_at_least_one_correct:
     "یک پاسخ باید به عنوان درست انتخاب شود",
@@ -297,29 +286,8 @@ export const fa = {
   user_stats_streaks: "روزهای پیاپی",
   user_stats_current_streak: "روزهای پیاپی فعلی",
   user_stats_best_streak: "بهترین روزهای پیاپی",
-  teacher_stats_students: "دانش‌آموزان",
-  teacher_stats_decks_shared: "دسته‌های در حال مطالعه",
-  teacher_stats_no_decks:
-    "ابتدا یک دسته بسازید و آن را به اشتراک بگذارید. دانش‌آموزانی که دسته‌های شما را اضافه کنند اینجا نمایش داده می‌شوند.",
-  teacher_stats_top_students: "دانش‌آموزان برتر",
-  teacher_stats_no_student_activity:
-    "هنوز فعالیتی از دانش‌آموزان نیست. لینک دسته را با کلاس خود به اشتراک بگذارید.",
-  teacher_stats_top_decks: "دسته‌های برتر",
-  teacher_stats_no_deck_activity:
-    "دسته‌هایی که دانش‌آموزان اضافه کرده‌اند هنوز فعالیتی ندارند.",
-  teacher_stats_all_students: "همه دانش‌آموزان",
-  teacher_stats_no_students: "هنوز دانش‌آموزی نیست.",
-  teacher_stats_all_decks: "همه دسته‌ها",
-  teacher_stats_no_shared_decks:
-    "دانش‌آموزان هنوز دسته‌های شما را اضافه نکرده‌اند.",
-  teacher_stats_see_all: "نمایش همه",
-  teacher_stats_last_repeat: "آخرین مرور",
-  teacher_stats_decks: "دسته‌ها",
-  teacher_stats_seen: "دیده‌شده",
-  teacher_stats_due: "برای مرور",
-  teacher_stats_repeats: "مرورها",
-  teacher_stats_users: "کاربران",
-  teacher_stats_yesterday: "دیروز",
+  user_stats_see_all: "نمایش همه",
+  user_stats_repeats: "مرورها",
   validate_positive: "لطفاً یک عدد مثبت وارد کنید",
   freeze_title: "انجماد کارت‌ها",
   freeze_come_back: "کارت‌ها برمی‌گردند",
@@ -331,8 +299,6 @@ export const fa = {
     "به استراحت نیاز دارید؟ مرورها و یادآوری‌ها تا بازگشت شما متوقف می‌شوند",
   freeze_confirm: ({ date }: { date: string }) =>
     `تا ${date} منجمد شود؟ این کار قابل برگشت نیست`,
-  settings_freeze_limit_hint:
-    "مطالعه کارت‌ها را به تعویق بیندازید یا تعداد مرور روزانه را محدود کنید",
   daily_limit_title: "محدودیت روزانه",
   off: "خاموش",
   daily_limit_cards_per_day: "کارت در روز",
@@ -340,7 +306,7 @@ export const fa = {
   daily_limit_cards: ({ count }: { count: number }) => `${count} کارت`,
   daily_limit_custom: "دلخواه",
   daily_limit_description:
-    "هر روز تعداد مشخصی کارت بخوانید. بقیه تا فردا منتظر می‌مانند",
+    "هر روز تعداد مشخصی کارت بخوانید. بقیه پنهان می‌شوند",
   daily_limit_reached_title: "به محدودیت امروز رسیدید 🎉",
   daily_limit_reached_message:
     "عالی بود! استراحت کنید، بقیه کارت‌ها تا فردا منتظر می‌مانند",
@@ -369,8 +335,8 @@ export const fa = {
     "این اپلیکیشن از یک الگوریتم علمیِ تکرار با فاصله بر پایهٔ منحنی فراموشی ابینگهاوس استفاده می‌کند. این روش با نمایش کارت‌ها درست زمانی که نیاز به مرور دارند، به شما کمک می‌کند زبان‌ها، حقایق یا هر اطلاعاتی را به‌طور مؤثر به خاطر بسپارید.",
   about_paragraph_4:
     "MemoCard در این مسابقه جایزه گرفت. امروز هزاران نفر از آن برای یادگیری و به‌خاطرسپردن بهتر استفاده می‌کنند.",
-  about_visit_website: "بازدید از وب‌سایت ←",
-  about_github_frontend: "مخزن GitHub فرانت‌اند ←",
+  about_visit_website: "بازدید از وب‌سایت",
+  about_github_frontend: "مخزن GitHub فرانت‌اند",
 
   // Wysiwyg Help
   wysiwyg_help_title: "راهنمای قالب‌بندی متن",
@@ -416,6 +382,7 @@ export const fa = {
   anki_import_success: "دسته Anki وارد شد",
 
   // Skip card
+  undo_last_answer: "برگرداندن آخرین پاسخ",
   skip_card_for_now: "رد شدن فعلاً",
   skip_card_confirm: "از این کارت رد شوید؟ تا مرور بعدی پنهان می‌شود",
   review_skipped: "رد شده",
@@ -452,7 +419,7 @@ export const fa = {
   proOrganizeDetail: "سابقهٔ مرور همهٔ کارت‌ها حفظ شد",
   introTitle: "ChatGPT را به MemoCard متصل کنید",
   introDescription:
-    "ChatGPT دسته می\u200cسازد، مثال اضافه می\u200cکند و کارت\u200cهایتان را اصلاح می\u200cکند. افزونهٔ MemoCard را اضافه کنید و با تلگرام وارد شوید",
+    "ChatGPT دسته می\u200cسازد، مثال اضافه می\u200cکند و کارت\u200cهایتان را اصلاح می\u200cکند",
   openChatGpt: "باز کردن ChatGPT",
   tryAgentTitle: "از ChatGPT بپرسید",
   decksCountPrompt: "چند دسته در MemoCard دارم؟",

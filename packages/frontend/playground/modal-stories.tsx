@@ -1,10 +1,8 @@
 import { useState } from "preact/compat";
-import { FolderOpen, LayersIcon } from "lucide-react";
 import { t } from "../src/translations/t.ts";
 import { BottomSheet } from "../src/ui/bottom-sheet/bottom-sheet.tsx";
 import { RadioList } from "../src/ui/radio-list/radio-list.tsx";
 import { CardTypeBottomSheet } from "../src/screens/deck-form/card-form/card-type-modal.tsx";
-import { Choice } from "../src/screens/deck-list/deck-or-folder-choose/choice.tsx";
 import { WysiwygHelp } from "../src/ui/wysiwyg-field/wysiwyg-help.tsx";
 import { ColorPicker } from "../src/ui/wysiwyg-field/color-picker.tsx";
 
@@ -12,10 +10,6 @@ const modalStories = [
   {
     id: "card-type",
     label: "Card type",
-  },
-  {
-    id: "create",
-    label: "Create",
   },
   {
     id: "sort",
@@ -77,8 +71,6 @@ function ModalStory({
   switch (modalId) {
     case "card-type":
       return <CardTypeModalStory isOpen={isOpen} onClose={onClose} />;
-    case "create":
-      return <CreateModalStory isOpen={isOpen} onClose={onClose} />;
     case "sort":
       return <SortModalStory isOpen={isOpen} onClose={onClose} />;
     case "formatting-help":
@@ -110,33 +102,6 @@ function CardTypeModalStory({
       selectedType={selectedType}
       onSelect={setSelectedType}
     />
-  );
-}
-
-function CreateModalStory({
-  isOpen,
-  onClose,
-}: {
-  isOpen: boolean;
-  onClose: () => void;
-}) {
-  return (
-    <BottomSheet title={t("create")} isOpen={isOpen} onClose={onClose}>
-      <div className="mb-12 flex w-full flex-col gap-2">
-        <Choice
-          icon={<LayersIcon className="self-center text-text" size={18} />}
-          title={t("create_deck_option")}
-          description={t("deck_description")}
-          onClick={onClose}
-        />
-        <Choice
-          icon={<FolderOpen className="self-center text-text" size={18} />}
-          title={t("create_folder_option")}
-          description={t("folder_description")}
-          onClick={onClose}
-        />
-      </div>
-    </BottomSheet>
   );
 }
 

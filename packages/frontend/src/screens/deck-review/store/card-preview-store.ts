@@ -109,8 +109,8 @@ export class CardPreviewStore implements LimitedCardUnderReviewStore {
 
   openWithAnswer(answer: CardAnswer) {
     platform.haptic(answer.isCorrect ? "light" : "medium");
-    this.isOpened = true;
     this.answer = answer;
+    this.open();
   }
 
   revert() {

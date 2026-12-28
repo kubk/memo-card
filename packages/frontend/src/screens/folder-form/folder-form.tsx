@@ -18,10 +18,8 @@ import { Flex } from "../../ui/flex.tsx";
 import { FormattingSwitcher } from "../deck-form/card-form/formatting-switcher.tsx";
 import { WysiwygField } from "../../ui/wysiwyg-field/wysiwig-field.tsx";
 import { cn } from "../../ui/cn.ts";
-import { deckListStore } from "../../store/deck-list-store.ts";
 import { PlusIcon, TrashIcon } from "lucide-react";
 import { wysiwygStore } from "../../store/wysiwyg-store.ts";
-import { FolderActions } from "../shared/folder-actions.tsx";
 
 export function FolderForm() {
   const folderStore = useFolderFormStore();
@@ -51,12 +49,8 @@ export function FolderForm() {
     return null;
   }
 
-  const folder = screen.folderId
-    ? deckListStore.searchFolderById(screen.folderId)
-    : null;
-
   return (
-    <Screen title={screen.folderId ? t("edit_folder") : t("add_folder")}>
+    <Screen title={screen.folderId ? t("edit_folder") : t("new_folder")}>
       <LabelGroup title={t("title")} isRequired isLabel>
         <Input field={folderForm.title} />
       </LabelGroup>
@@ -72,16 +66,6 @@ export function FolderForm() {
           <Input field={folderForm.description} type={"textarea"} rows={3} />
         )}
       </LabelGroup>
-
-      {folder && (
-        <FolderActions
-          className="mt-0.5 mb-2.5"
-          folder={{
-            id: folder.folder_id,
-            authorId: folder.folder_author_id,
-          }}
-        />
-      )}
 
       <LabelGroup
         title={folderForm.decks.value.length > 0 ? t("decks") : undefined}

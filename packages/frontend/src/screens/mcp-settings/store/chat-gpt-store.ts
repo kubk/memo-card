@@ -1,12 +1,12 @@
+import { getChatGptPromptLink, links } from "api";
 import { makeAutoObservable } from "mobx";
 import { makeMutation, makeQuery } from "mobx-query-lite";
 import { api, apiProxy } from "../../../api/trpc-api.ts";
 import { platform } from "../../../lib/platform/platform.ts";
+import { TelegramPlatform } from "../../../lib/platform/telegram/telegram-platform.ts";
 import { showConfirm } from "../../../lib/platform/show-confirm.ts";
 import { userStore } from "../../../store/user-store.ts";
 import { t } from "../../../translations/t.ts";
-
-const CHATGPT_URL = "https://chatgpt.com";
 
 type UserStoreLike = Pick<
   typeof userStore,
@@ -47,7 +47,7 @@ export class ChatGptStore {
 
   openChatGpt() {
     if (this.isConnected) {
-      platform.openExternalLink(CHATGPT_URL);
+      platform.openExternalLink(links.chatGpt);
       return;
     }
 
@@ -58,6 +58,16 @@ export class ChatGptStore {
 
     this.isConnectingHere = true;
     platform.openExternalLink(pluginUrl);
+  }
+
+  // On a phone Telegram opens the installed ChatGPT app. Elsewhere it would be the website,
+  // where the user may not be signed in, so there the prompt is only copied
+  get canAskChatGpt() {
+    return platform instanceof TelegramPlatform && platform.isMobile;
+  }
+
+  askChatGpt(prompt: string) {
+    platform.openExternalLink(getChatGptPromptLink(prompt));
   }
 
   // Sign-in finishes inside ChatGPT, so the app can only notice it by asking again

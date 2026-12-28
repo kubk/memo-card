@@ -7,7 +7,8 @@ import { List } from "../../../ui/list.tsx";
 import { LabelGroup } from "../../../ui/label-group.tsx";
 import { ListRightText } from "../../../ui/list-right-text.tsx";
 import { RadioSwitcher } from "../../../ui/radio-switcher.tsx";
-import { CircleCheckbox } from "../../../ui/circle-checkbox.tsx";
+import { RadioBoxEmpty } from "../../../ui/radio-list/radio-box-empty.tsx";
+import { RadioBoxFilled } from "../../../ui/radio-list/radio-box-filled.tsx";
 import { languageKeyToHuman } from "../../../lib/voice-playback/speak.ts";
 import { useBackButton } from "../../../lib/platform/use-back-button.ts";
 import { useMainButton } from "../../../lib/platform/use-main-button.ts";
@@ -91,15 +92,17 @@ export function SpeakingCard() {
           >
             <List
               items={(["front", "back"] as const).map((side) => ({
+                icon: (
+                  <span className="flex">
+                    {store.effectiveSpeakField === side ? (
+                      <RadioBoxFilled />
+                    ) : (
+                      <RadioBoxEmpty />
+                    )}
+                  </span>
+                ),
                 text: t(side),
                 onClick: () => store.setSpeakField(side),
-                right: (
-                  <CircleCheckbox
-                    checked={store.effectiveSpeakField === side}
-                    checkedClassName="bg-button"
-                    onChange={() => {}}
-                  />
-                ),
               }))}
             />
           </LabelGroup>

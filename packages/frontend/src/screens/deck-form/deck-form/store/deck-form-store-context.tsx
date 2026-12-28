@@ -19,10 +19,7 @@ function StoreProvider({ children }: { children: ReactNode }) {
 
 export function DeckFormStoreProvider({ children }: { children: ReactNode }) {
   const screen = screenStore.screen;
-  const deckId =
-    screen.type === "deckForm" || screen.type === "speakingCards"
-      ? screen.deckId
-      : undefined;
+  const deckId = screen.type === "deckForm" ? screen.deckId : undefined;
 
   return (
     <DeckWithCardsGate deckId={deckId}>

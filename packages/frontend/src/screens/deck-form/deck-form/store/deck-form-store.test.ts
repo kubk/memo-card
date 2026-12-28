@@ -31,6 +31,10 @@ const mocks = vi.hoisted(() => {
   });
 
   return {
+    showConfirm: vi.fn(async () => false),
+    deckCreate: vi.fn((_input: Parameters<typeof api.deck.create.mutate>[0]) =>
+      Promise.resolve(createMockDeckResponse()),
+    ),
     deckUpdate: vi.fn((_input: Parameters<typeof api.deck.update.mutate>[0]) =>
       Promise.resolve(createMockDeckResponse()),
     ),
@@ -120,9 +124,9 @@ vi.mock(import("../../../../lib/voice-playback/speak.ts"), () =>
   import("../../../../lib/voice-playback/speak.mock.ts").then((m) => m.mock()),
 );
 
-vi.mock(import("../../../../lib/platform/show-confirm.ts"), () =>
-  import("../../../../lib/platform/show-confirm.mock.ts").then((m) => m.mock()),
-);
+vi.mock("../../../../lib/platform/show-confirm.ts", () => ({
+  showConfirm: mocks.showConfirm,
+}));
 
 vi.mock(import("../../../../lib/platform/show-alert.ts"), () =>
   import("../../../../lib/platform/show-alert.mock.ts").then((m) => m.mock()),
@@ -147,7 +151,7 @@ vi.mock("../../../../api/trpc-api.ts", () => {
         delete: { mutate: vi.fn() },
       },
       deck: {
-        create: { mutate: vi.fn() },
+        create: { mutate: mocks.deckCreate },
         update: { mutate: mocks.deckUpdate },
       },
       activePlan: {
@@ -218,16 +222,39 @@ describe("deck form store", () => {
     expect(newDeckStore.deckForm.description.isTouched).toBe(true);
   });
 
-  it("navigateToNewCard navigates to new card form", () => {
+  it("creates a deck together with its voice", async () => {
+    mockScreenStore.reset({ type: "deckForm" });
     const store = new DeckFormStore();
     store.loadForm();
     assert(store.deckForm);
+    store.deckForm.title.onChange("English");
+    store.setVoiceLanguage("en-US");
 
-    store.navigateToNewCard();
+    const onSuccess = vi.fn();
+    await store.onDeckSave(onSuccess);
 
-    expect(mockScreenStore.screen.type).toBe("deckForm");
-    if (mockScreenStore.screen.type === "deckForm") {
-      expect(mockScreenStore.screen.cardId).toBe("new");
-    }
+    expect(mocks.deckCreate).toHaveBeenCalledWith(
+      expect.objectContaining({
+        title: "English",
+        speakLocale: "en-US",
+        speakField: "front",
+        speakFrontAfterAnswer: false,
+      }),
+    );
+    expect(onSuccess).toHaveBeenCalledOnce();
+  });
+
+  it("forgets discarded changes", async () => {
+    const store = new DeckFormStore();
+    store.loadForm();
+    assert(store.deckForm);
+    store.deckForm.title.onChange("Discarded");
+
+    mocks.showConfirm.mockResolvedValueOnce(true);
+    const redirect = vi.fn();
+    await store.executeViaConfirm(redirect);
+
+    expect(redirect).toHaveBeenCalledOnce();
+    expect(store.deckForm.title.value).toBe("Test");
   });
 });

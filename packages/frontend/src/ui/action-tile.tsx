@@ -48,7 +48,7 @@ function ActionTileContent({ icon, text }: { icon: ReactNode; text: string }) {
   );
 }
 
-export type ActionTileRowItem =
+type ActionTileRowItem =
   | {
       type: "action";
       icon: ReactNode;
@@ -56,15 +56,6 @@ export type ActionTileRowItem =
       onClick: () => void;
       disabled?: boolean;
       className?: string;
-    }
-  | {
-      type: "stat";
-      value: number;
-      text: string;
-      isLoading?: boolean;
-      textClassName?: string;
-      valueClassName?: string;
-      onClick?: () => void;
     }
   | {
       type: "dropdown";
@@ -90,20 +81,6 @@ export function ActionTileRow({
       )}
     >
       {items.map((item, i) => {
-        if (item.type === "stat") {
-          return (
-            <ActionTileStat
-              key={i}
-              value={item.value}
-              text={item.text}
-              isLoading={item.isLoading}
-              textClassName={item.textClassName}
-              valueClassName={item.valueClassName}
-              onClick={item.onClick}
-            />
-          );
-        }
-
         if (item.type === "dropdown") {
           return (
             <DropdownOrVault
@@ -134,27 +111,25 @@ export function ActionTileRow({
   );
 }
 
-type StatProps = {
+type StatTileProps = {
   value: number;
   text: string;
   isLoading?: boolean;
-  textClassName?: string;
-  valueClassName?: string;
+  colorClassName: string;
   onClick?: () => void;
 };
 
-function ActionTileStat({
+export function StatTile({
   value,
   text,
   isLoading,
-  textClassName,
-  valueClassName,
+  colorClassName,
   onClick,
-}: StatProps) {
+}: StatTileProps) {
   const isDisabled = !isLoading && (!onClick || value === 0);
 
   return (
-    <ActionTile onClick={onClick} disabled={isDisabled}>
+    <ActionTile onClick={onClick} disabled={isDisabled} className="rounded-xl">
       {isLoading ? (
         <>
           <Skeleton className="h-6 w-7 rounded text-hint" />
@@ -165,7 +140,7 @@ function ActionTileStat({
           <span
             className={cn(
               "text-2xl font-bold leading-none",
-              valueClassName,
+              colorClassName,
               isDisabled && "text-disabled",
             )}
           >
@@ -174,7 +149,7 @@ function ActionTileStat({
           <span
             className={cn(
               "max-w-full truncate",
-              textClassName,
+              colorClassName,
               isDisabled && "text-disabled",
             )}
           >

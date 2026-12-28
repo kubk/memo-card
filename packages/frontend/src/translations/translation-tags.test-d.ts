@@ -56,8 +56,8 @@ test("all locales include the translation keys used in English", () => {
 });
 
 test("translation calls infer named arguments from their keys", () => {
-  expectTypeOf(t("navigation_main")).toEqualTypeOf<string>();
-  expectTypeOf(t("navigation_main", "Main")).toEqualTypeOf<string>();
+  expectTypeOf(t("navigation_catalog")).toEqualTypeOf<string>();
+  expectTypeOf(t("navigation_catalog", "Main")).toEqualTypeOf<string>();
   expectTypeOf(t("encouraging_message")).toEqualTypeOf<string>();
   expectTypeOf(t("upgrade_pro")).toEqualTypeOf<string>();
   expectTypeOf(t("new_cards_count", { count: 2 })).toEqualTypeOf<string>();
@@ -71,7 +71,7 @@ test("translation calls infer named arguments from their keys", () => {
   expectTypeOf(t<"encouraging_message">).parameters.toEqualTypeOf<
     ["encouraging_message"]
   >();
-  expectTypeOf(t<"navigation_main">)
+  expectTypeOf(t<"navigation_catalog">)
     .parameter(1)
     .toEqualTypeOf<string | undefined>();
   expectTypeOf<"missing_translation">().not.toExtend<TranslationKey>();

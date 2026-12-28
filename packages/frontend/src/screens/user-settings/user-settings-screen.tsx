@@ -1,3 +1,4 @@
+import type { ReactNode } from "preact/compat";
 import { useUserSettingsStore } from "./store/user-settings-store-context.tsx";
 import { getRemindTime } from "../notifications/remind-time.ts";
 import { useMainButton } from "../../lib/platform/use-main-button.ts";
@@ -13,12 +14,13 @@ import { t } from "../../translations/t.ts";
 import { Screen } from "../shared/screen.tsx";
 import { links, sharedProTitle } from "api";
 import { List } from "../../ui/list.tsx";
-import { FilledIcon } from "../../ui/filled-icon.tsx";
+import { TransparentIcon } from "../../ui/filled-icon.tsx";
 import { platform } from "../../lib/platform/platform.ts";
 import { BrowserPlatform } from "../../lib/platform/browser/browser-platform.ts";
 import { userStore } from "../../store/user-store.ts";
 import { ProIcon } from "../../ui/pro-icon.tsx";
 import { ChevronIcon } from "../../ui/chevron-icon.tsx";
+import { NewsSection } from "../shared/news-section.tsx";
 import { assert } from "api";
 import { languageSharedToHuman, languagesShared } from "api";
 import {
@@ -50,6 +52,15 @@ function getFontSizeLabel(fontSize: FontSize) {
   }
 }
 
+function RowValue({ children }: { children: ReactNode }) {
+  return (
+    <span className="flex items-center gap-0.5 text-hint">
+      {children}
+      <ChevronIcon direction="right" />
+    </span>
+  );
+}
+
 export function UserSettingsScreen() {
   const userSettingsStore = useUserSettingsStore();
 
@@ -65,104 +76,88 @@ export function UserSettingsScreen() {
   useProgress(() => userSettingsStore.userSettingsMutation.isPending);
 
   const { isSpeakingCardsEnabled, language } = userSettingsStore.form;
+  const chevron = <ChevronIcon direction="right" className="text-hint" />;
 
   return (
     <Screen title={t("settings")}>
-      <LabelGroup description={t("proTitle")}>
+      <div className="flex flex-col gap-4">
+        <LabelGroup description={t("proTitle")}>
+          <List
+            items={[
+              {
+                icon: <ProIcon />,
+                text: sharedProTitle,
+                right: chevron,
+                onClick: () => {
+                  screenStore.push({ type: "plans", planType: "pro" });
+                },
+              },
+            ]}
+          />
+        </LabelGroup>
+
         <List
           items={[
             {
-              icon: <ProIcon />,
-              text: sharedProTitle,
-              right: <ChevronIcon direction="right" className="text-hint" />,
+              icon: (
+                <TransparentIcon
+                  icon={<BellIcon className="size-6 text-link" />}
+                />
+              ),
+              text: t("settings_notifications"),
+              right: (
+                <RowValue>
+                  {userStore.user?.isRemindEnabled
+                    ? getRemindTime(userStore.user.lastRemindedDate)
+                    : t("off")}
+                </RowValue>
+              ),
               onClick: () => {
-                screenStore.push({ type: "plans", planType: "pro" });
+                screenStore.push({ type: "notifications" });
+              },
+            },
+            {
+              icon: (
+                <TransparentIcon
+                  icon={<GaugeIcon className="size-6 text-link" />}
+                />
+              ),
+              text: t("daily_limit_title"),
+              right: (
+                <RowValue>
+                  {userStore.user?.dailyCardLimit ?? t("off")}
+                </RowValue>
+              ),
+              onClick: () => {
+                screenStore.push({ type: "dailyCardLimit" });
+              },
+            },
+            {
+              icon: (
+                <TransparentIcon
+                  icon={<SnowflakeIcon className="size-6 text-link" />}
+                />
+              ),
+              text: t("freeze_title"),
+              right: chevron,
+              onClick: () => {
+                screenStore.push({ type: "freezeCards" });
               },
             },
           ]}
         />
-      </LabelGroup>
 
-      <div className="mt-3">
-        <LabelGroup description={t("settings_freeze_limit_hint")}>
-          <List
-            items={[
-              {
-                icon: (
-                  <FilledIcon
-                    className="bg-tile-turquoise"
-                    icon={<SnowflakeIcon className="size-4.5" />}
-                  />
-                ),
-                text: t("freeze_title"),
-                onClick: () => {
-                  screenStore.push({ type: "freezeCards" });
-                },
-              },
-              {
-                icon: (
-                  <FilledIcon
-                    className="bg-tile-violet"
-                    icon={<GaugeIcon className="size-4.5" />}
-                  />
-                ),
-                text: t("daily_limit_title"),
-                right: (
-                  <span className="flex items-center gap-0.5 text-hint">
-                    {userStore.user?.dailyCardLimit ?? t("off")}
-                    <ChevronIcon direction="right" />
-                  </span>
-                ),
-                onClick: () => {
-                  screenStore.push({ type: "dailyCardLimit" });
-                },
-              },
-            ]}
-          />
-        </LabelGroup>
-      </div>
-
-      <div className="mt-3">
-        <LabelGroup description={t("settings_review_notifications_hint")}>
-          <List
-            items={[
-              {
-                icon: (
-                  <FilledIcon
-                    className="bg-tile-sea"
-                    icon={<BellIcon className="size-4.5" />}
-                  />
-                ),
-                text: t("settings_notifications"),
-                right: (
-                  <span className="flex items-center gap-0.5 text-hint">
-                    {userStore.user?.isRemindEnabled
-                      ? getRemindTime(userStore.user.lastRemindedDate)
-                      : t("off")}
-                    <ChevronIcon direction="right" />
-                  </span>
-                ),
-                onClick: () => {
-                  screenStore.push({ type: "notifications" });
-                },
-              },
-            ]}
-          />
-        </LabelGroup>
-      </div>
-
-      <div className="mt-3">
         <LabelGroup description={t("card_speak_description")}>
           <List
             animateTap={false}
             items={[
               {
                 icon: (
-                  <FilledIcon
-                    className="bg-tile-pink"
-                    icon={<MicIcon className="size-4.5" />}
+                  <TransparentIcon
+                    icon={<MicIcon className="size-6 text-link" />}
                   />
                 ),
+                text: t("speaking_card"),
                 right: (
                   <span className="relative top-0.75">
                     <RadioSwitcher
@@ -171,131 +166,120 @@ export function UserSettingsScreen() {
                     />
                   </span>
                 ),
-                text: t("speaking_cards"),
               },
             ]}
           />
         </LabelGroup>
-      </div>
 
-      <div className="mt-3">
-        <LabelGroup description={t("settings_support_hint")}>
+        <List
+          items={[
+            {
+              icon: (
+                <TransparentIcon
+                  icon={<LanguagesIcon className="size-6 text-link" />}
+                />
+              ),
+              text: t("settings_lang"),
+              right: (
+                <DropdownOrVault
+                  trigger={
+                    <RowValue>{languageSharedToHuman(language.value)}</RowValue>
+                  }
+                  triggerClassName="text-left text-base"
+                  options={languagesShared.map((lang) => ({
+                    icon:
+                      language.value === lang ? (
+                        <RadioBoxFilled />
+                      ) : (
+                        <RadioBoxEmpty />
+                      ),
+                    text: languageSharedToHuman(lang),
+                    onClick: () => language.onChange(lang),
+                  }))}
+                />
+              ),
+            },
+            {
+              icon: (
+                <TransparentIcon
+                  icon={<TypeIcon className="size-6 text-link" />}
+                />
+              ),
+              text: t("font_size"),
+              right: (
+                <DropdownOrVault
+                  trigger={
+                    <RowValue>
+                      {getFontSizeLabel(fontSizeStore.fontSize)}
+                    </RowValue>
+                  }
+                  triggerClassName="text-left text-base"
+                  options={fontSizes.map((fontSize) => ({
+                    icon:
+                      fontSizeStore.fontSize === fontSize ? (
+                        <RadioBoxFilled />
+                      ) : (
+                        <RadioBoxEmpty />
+                      ),
+                    text: getFontSizeLabel(fontSize),
+                    onClick: () => fontSizeStore.setFontSize(fontSize),
+                  }))}
+                />
+              ),
+            },
+          ]}
+        />
+
+        <NewsSection />
+
+        <List
+          items={[
+            {
+              icon: (
+                <TransparentIcon
+                  icon={<HeadsetIcon className="size-6 text-link" />}
+                />
+              ),
+              text: t("settings_contact_support"),
+              isLinkColor: true,
+              onClick: () => {
+                platform.openInternalLink(links.supportChat);
+              },
+            },
+            {
+              icon: (
+                <TransparentIcon
+                  icon={<ShieldIcon className="size-6 text-link" />}
+                />
+              ),
+              text: t("privacy_policy"),
+              right: chevron,
+              onClick: () => {
+                platform.openExternalLink(links.privacyPolicyPath);
+              },
+            },
+            {
+              icon: (
+                <TransparentIcon
+                  icon={<InfoIcon className="size-6 text-link" />}
+                />
+              ),
+              text: t("about_title"),
+              right: chevron,
+              onClick: () => {
+                screenStore.push({ type: "about" });
+              },
+            },
+          ]}
+        />
+
+        {platform instanceof BrowserPlatform && (
           <List
             items={[
               {
                 icon: (
-                  <FilledIcon
-                    className="bg-tile-violet"
-                    icon={<LanguagesIcon className="size-4.5" />}
-                  />
-                ),
-                text: t("settings_lang"),
-                right: (
-                  <div className="text-link">
-                    <DropdownOrVault
-                      trigger={
-                        <span>{languageSharedToHuman(language.value)}</span>
-                      }
-                      triggerClassName="text-left text-base text-link"
-                      options={languagesShared.map((lang) => ({
-                        icon:
-                          language.value === lang ? (
-                            <RadioBoxFilled />
-                          ) : (
-                            <RadioBoxEmpty />
-                          ),
-                        text: languageSharedToHuman(lang),
-                        onClick: () => language.onChange(lang),
-                      }))}
-                    />
-                  </div>
-                ),
-              },
-
-              {
-                icon: (
-                  <FilledIcon
-                    className="bg-tile-coral"
-                    icon={<TypeIcon className="size-4.5" />}
-                  />
-                ),
-                text: t("font_size"),
-                right: (
-                  <div className="text-link">
-                    <DropdownOrVault
-                      trigger={
-                        <span>{getFontSizeLabel(fontSizeStore.fontSize)}</span>
-                      }
-                      triggerClassName="text-left text-base text-link"
-                      options={fontSizes.map((fontSize) => ({
-                        icon:
-                          fontSizeStore.fontSize === fontSize ? (
-                            <RadioBoxFilled />
-                          ) : (
-                            <RadioBoxEmpty />
-                          ),
-                        text: getFontSizeLabel(fontSize),
-                        onClick: () => fontSizeStore.setFontSize(fontSize),
-                      }))}
-                    />
-                  </div>
-                ),
-              },
-
-              {
-                icon: (
-                  <FilledIcon
-                    className="bg-tile-blue"
-                    icon={<HeadsetIcon className="size-4.5" />}
-                  />
-                ),
-                text: t("settings_contact_support"),
-                onClick: () => {
-                  platform.openInternalLink(links.supportChat);
-                },
-                isLinkColor: true,
-              },
-
-              {
-                icon: (
-                  <FilledIcon
-                    className="bg-tile-turquoise"
-                    icon={<ShieldIcon className="size-4.5" />}
-                  />
-                ),
-                text: t("privacy_policy"),
-                onClick: () => {
-                  platform.openExternalLink(links.privacyPolicyPath);
-                },
-                isLinkColor: true,
-              },
-              {
-                icon: (
-                  <FilledIcon
-                    className="bg-orange"
-                    icon={<InfoIcon className="size-4.5" />}
-                  />
-                ),
-                text: t("about_title"),
-                onClick: () => {
-                  screenStore.push({ type: "about" });
-                },
-                isLinkColor: true,
-              },
-            ]}
-          />
-        </LabelGroup>
-      </div>
-
-      {platform instanceof BrowserPlatform && (
-        <div className="mt-3">
-          <List
-            items={[
-              {
-                icon: (
-                  <FilledIcon
-                    className="bg-tile-sea"
-                    icon={<LogOutIcon className="size-4.5" />}
+                  <TransparentIcon
+                    icon={<LogOutIcon className="size-6 text-link" />}
                   />
                 ),
                 text: t("logout"),
@@ -306,8 +290,8 @@ export function UserSettingsScreen() {
               },
             ]}
           />
-        </div>
-      )}
+        )}
+      </div>
     </Screen>
   );
 }

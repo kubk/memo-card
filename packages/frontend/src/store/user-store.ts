@@ -71,10 +71,6 @@ class UserStore {
     return this.plan?.subscription?.willRenew ?? false;
   }
 
-  get isTeacherPaid() {
-    return this.plan?.type === "teacher";
-  }
-
   get user() {
     return this.userInfo ?? null;
   }

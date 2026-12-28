@@ -24,6 +24,7 @@ export const useMainButtonBrowser: UseMainButtonType = (
       }
 
       const buttonText = typeof text === "string" ? text : text();
+      const isDisabled = options?.isDisabled?.();
 
       runInAction(() => {
         assert(platform instanceof BrowserPlatform);
@@ -32,6 +33,7 @@ export const useMainButtonBrowser: UseMainButtonType = (
           onClick,
           condition,
           options?.isAboveBottomSheet,
+          isDisabled,
         );
       });
     });

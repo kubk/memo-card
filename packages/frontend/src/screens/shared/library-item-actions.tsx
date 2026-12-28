@@ -6,13 +6,9 @@ import {
   TrashIcon,
 } from "lucide-react";
 import { deckListStore } from "../../store/deck-list-store.ts";
-import { type DeckListDeck } from "../../store/deck-types.ts";
 import { t } from "../../translations/t.ts";
-import {
-  ActionTileRow,
-  type ActionTileRowItem,
-} from "../../ui/action-tile.tsx";
 import { cn } from "../../ui/cn.ts";
+import { DropdownOrVault } from "../../ui/dropdown-or-vault.tsx";
 import { type DropdownItem } from "../../ui/dropdown.tsx";
 import { deleteItemModalStore } from "./delete-item-modal-store.ts";
 import {
@@ -21,25 +17,19 @@ import {
   shareMemoCardUrl,
 } from "./share-memo-card-url.tsx";
 
-type DeckActionTarget = Pick<DeckListDeck, "authorId" | "id">;
-
-type FolderActionTarget = {
-  authorId: number;
-  id: string;
+type TargetProps = {
+  type: "deck" | "folder";
+  target: { id: string; authorId: number | null };
 };
 
-type TargetProps =
-  | { type: "deck"; target: DeckActionTarget }
-  | { type: "folder"; target: FolderActionTarget };
-
 function getTargetActions(props: TargetProps) {
-  const { target } = props;
+  const { type, target } = props;
   const canShare =
-    props.type === "deck"
-      ? deckListStore.isDeckOwner(props.target)
-      : deckListStore.isFolderOwner(props.target);
+    type === "deck"
+      ? deckListStore.isDeckOwner(target)
+      : deckListStore.isFolderOwner(target);
   const canRemove =
-    props.type === "deck"
+    type === "deck"
       ? deckListStore.canRemoveDeck(target)
       : deckListStore.canRemoveFolder(target);
 
@@ -52,7 +42,7 @@ function getTargetActions(props: TargetProps) {
             text: t("share"),
             onClick: () => {
               shareMemoCardUrl({
-                type: props.type,
+                type,
                 id: target.id,
               });
             },
@@ -79,7 +69,7 @@ function getTargetActions(props: TargetProps) {
             text: t("delete"),
             onClick: () => {
               deleteItemModalStore.open(
-                props.type === "deck"
+                type === "deck"
                   ? { type: "deck", deckId: target.id }
                   : { type: "folder", folderId: target.id },
               );
@@ -128,42 +118,27 @@ function getLibraryItemActions({
   ];
 }
 
-export function getItemTileActions(
-  props: TargetProps & { onEdit?: () => void },
-): ActionTileRowItem | null {
+export function LibraryItemMenu(props: TargetProps & { onEdit?: () => void }) {
   const options = getLibraryItemActions(props);
 
   if (options.length === 0) {
     return null;
   }
 
-  return {
-    type: "dropdown",
-    icon: <EllipsisIcon className="size-6" />,
-    text: t("more"),
-    options,
-  };
-}
-
-export function LibraryItemActions({
-  className,
-  ...props
-}: TargetProps & { className?: string }) {
-  const { actions } = getTargetActions(props);
-
-  if (actions.length === 0) {
-    return null;
-  }
-
   return (
-    <ActionTileRow
-      className={className}
-      items={actions.map((action) => ({
-        type: "action",
-        icon: <action.Icon className="size-6" />,
-        text: action.text,
-        onClick: action.onClick,
-      }))}
+    <DropdownOrVault
+      className="relative shrink-0"
+      trigger={(openMenu) => (
+        <button
+          type="button"
+          title={t("more")}
+          className="flex size-11 cursor-pointer items-center justify-center text-hint active:scale-90"
+          onClick={openMenu}
+        >
+          <EllipsisIcon className="size-6" />
+        </button>
+      )}
+      options={options}
     />
   );
 }

@@ -11,11 +11,12 @@ type Props = {
     name: string;
   };
   slotLeft?: ReactNode;
+  slotRight?: ReactNode;
   onClick: () => void;
 };
 
 export function DeckRowWithCardsToReview(props: Props) {
-  const { item, onClick, slotLeft } = props;
+  const { item, onClick, slotLeft, slotRight } = props;
   const counts = getCardsToReviewCounts(item);
 
   return (
@@ -33,6 +34,7 @@ export function DeckRowWithCardsToReview(props: Props) {
           className="text-review-repeat"
         />
         <CardsToReviewCount items={counts.new} className="text-review-new" />
+        {slotRight}
       </Flex>
     </div>
   );

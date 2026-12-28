@@ -1,4 +1,9 @@
 import { defineConfig } from "vitest/config";
+import {
+  defaultClientConditions,
+  defaultClientMainFields,
+  type Plugin,
+} from "vite";
 import tailwindcss from "@tailwindcss/vite";
 import preact from "@preact/preset-vite";
 import { execSync } from "node:child_process";
@@ -31,6 +36,25 @@ const getLastCommit = () => {
   }
 };
 
+// Vitest picks the Node builds of packages. They are CommonJS, and their require("react") skips the Preact alias
+// and loads the real React, so tests need the same builds as the app. The config is changed in place, because
+// merging would keep the "node" condition
+const useAppPackageBuildsInTests = (): Plugin => ({
+  name: "use-app-package-builds-in-tests",
+  enforce: "post",
+  config(config) {
+    if (!process.env.VITEST) {
+      return;
+    }
+
+    config.resolve = {
+      ...config.resolve,
+      conditions: [...defaultClientConditions],
+      mainFields: [...defaultClientMainFields],
+    };
+  },
+});
+
 export default defineConfig({
   plugins: [
     tailwindcss(),
@@ -40,21 +64,17 @@ export default defineConfig({
       // No React Compiler here, so the "use no memo" directives are not needed
       observer: { useNoMemo: false },
     }),
+    useAppPackageBuildsInTests(),
   ],
   test: {
     // The default of one fewer worker than CPUs leaves 2-CPU CI runners with a single worker
     maxWorkers: availableParallelism(),
     // tsconfig.json only references other configs, so it gives the checker no files
     typecheck: { checker: "tsrs", tsconfig: "./tsconfig.app.json" },
-    alias: {
-      "mobx-react-lite": resolve(
-        __dirname,
-        "../../node_modules/mobx-react-lite/dist/mobxreactlite.mjs",
-      ),
-    },
     server: {
       deps: {
-        inline: [/mobx-react-lite/],
+        // The Preact alias applies only to the packages Vite processes
+        inline: true,
       },
     },
   },

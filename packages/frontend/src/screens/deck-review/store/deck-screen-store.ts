@@ -9,6 +9,7 @@ import { type DeckListDeck } from "../../../store/deck-types.ts";
 import { screenStore } from "../../../store/screen-store.ts";
 import { type ReviewStore } from "./review-store.ts";
 import { deckDetailsStore } from "../../../store/deck-details-store.ts";
+import { copyItemModalStore } from "../../shared/copy-item-modal-store.ts";
 import { t } from "../../../translations/t.ts";
 
 const getNewCardsToReview = (deck: DeckListDeck): DeckCardDbTypeWithType[] =>
@@ -97,6 +98,18 @@ export class DeckScreenStore {
   get canEdit() {
     const deck = this.deck;
     return !!deck && deckListStore.isDeckOwner(deck);
+  }
+
+  get onEdit() {
+    const deck = this.deck;
+    if (!deck) return undefined;
+    if (this.canEdit) {
+      return () => screenStore.push({ type: "deckForm", deckId: deck.id });
+    }
+    // Someone else's deck is edited as a copy
+    return deck.isPublic && deckListStore.canRemoveDeck(deck)
+      ? () => copyItemModalStore.open({ type: "deck", deckId: deck.id })
+      : undefined;
   }
 
   openCardList() {

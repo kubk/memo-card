@@ -11,11 +11,8 @@ import { cn } from "../../ui/cn.ts";
 import { t } from "../../translations/t.ts";
 import { platform } from "../../lib/platform/platform.ts";
 import { SelectAllToggle } from "./select-all-toggle.tsx";
+import { useMainButton } from "../../lib/platform/use-main-button.ts";
 import { usePullToRefresh } from "../../lib/react/use-pull-to-refresh.ts";
-import { Button } from "../../ui/button.tsx";
-import { useMount } from "../../lib/react/use-mount.ts";
-import { bottomNavigationStore } from "../../store/bottom-navigation-store.ts";
-import { TelegramPlatform } from "../../lib/platform/telegram/telegram-platform.ts";
 
 type Props = {
   onClick: () => void;
@@ -24,10 +21,11 @@ type Props = {
 
 export function RepeatCustomSelector({ onClick, store }: Props) {
   usePullToRefresh();
-  useMount(() => {
-    bottomNavigationStore.setReviewSelectorOpen(true);
-    return () => bottomNavigationStore.setReviewSelectorOpen(false);
-  });
+  useMainButton(
+    () => t("review_cards_label", { count: store.customCardsToReviewCount }),
+    onClick,
+    () => store.isReviewButtonVisible,
+  );
 
   return (
     <Screen title={t("review_custom")}>
@@ -155,24 +153,6 @@ export function RepeatCustomSelector({ onClick, store }: Props) {
           </div>
         </LabelGroup>
       </div>
-      {/* Telegram's own main button sits below the tab bar, so this screen draws its button above it */}
-      {store.isReviewButtonVisible && (
-        <>
-          {platform instanceof TelegramPlatform && <div className="h-16" />}
-          <div className="fixed bottom-safe-control inset-x-0 z-main-button mx-auto box-border w-full max-w-2xl px-4 md:px-0">
-            <Button
-              large
-              variant="mainButton"
-              className="shadow-lg"
-              onClick={onClick}
-            >
-              {t("review_cards_label", {
-                count: store.customCardsToReviewCount,
-              })}
-            </Button>
-          </div>
-        </>
-      )}
     </Screen>
   );
 }
