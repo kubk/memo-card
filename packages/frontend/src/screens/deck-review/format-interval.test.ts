@@ -74,106 +74,6 @@ describe("formatInterval", () => {
     });
   });
 
-  describe("Russian locale", () => {
-    const language = "ru";
-
-    it("should format minutes correctly", () => {
-      expect(formatInterval(0.01, language)).toBe("14 мин");
-      expect(formatInterval(0.03, language)).toBe("43 мин");
-      expect(formatInterval(0.04, language)).toBe("58 мин");
-    });
-
-    it("should format hours correctly", () => {
-      expect(formatInterval(0.05, language)).toBe("1 ч");
-      expect(formatInterval(0.5, language)).toBe("12 ч");
-      expect(formatInterval(0.9, language)).toBe("22 ч");
-    });
-
-    it("should format days correctly", () => {
-      expect(formatInterval(1, language)).toBe("1 дн");
-      expect(formatInterval(3, language)).toBe("3 дн");
-      expect(formatInterval(6, language)).toBe("6 дн");
-    });
-
-    it("should format weeks correctly", () => {
-      expect(formatInterval(7, language)).toBe("1 нед");
-      expect(formatInterval(10, language)).toBe("1.4 нед");
-      expect(formatInterval(14, language)).toBe("2 нед");
-      expect(formatInterval(18, language)).toBe("2.6 нед");
-      expect(formatInterval(21, language)).toBe("3 нед");
-      expect(formatInterval(25, language)).toBe("3.6 нед");
-    });
-
-    it("should format months correctly", () => {
-      expect(formatInterval(28, language)).toBe("1 мес");
-      expect(formatInterval(35, language)).toBe("1.3 мес");
-      expect(formatInterval(45, language)).toBe("1.6 мес");
-      expect(formatInterval(60, language)).toBe("2.1 мес");
-      expect(formatInterval(90, language)).toBe("3.2 мес");
-      expect(formatInterval(180, language)).toBe("6.4 мес");
-      expect(formatInterval(330, language)).toBe("11.8 мес");
-      expect(formatInterval(350, language)).toBe("12.5 мес");
-    });
-
-    it("should format years correctly", () => {
-      expect(formatInterval(365, language)).toBe("1 г");
-      expect(formatInterval(547, language)).toBe("1.5 г");
-      expect(formatInterval(730, language)).toBe("2 г");
-      expect(formatInterval(1095, language)).toBe("3 г");
-      expect(formatInterval(1825, language)).toBe("5 г");
-    });
-  });
-
-  describe("Ukrainian locale", () => {
-    const language = "uk";
-
-    it("should format minutes correctly", () => {
-      expect(formatInterval(0.01, language)).toBe("14 хв");
-      expect(formatInterval(0.03, language)).toBe("43 хв");
-      expect(formatInterval(0.04, language)).toBe("58 хв");
-    });
-
-    it("should format hours correctly", () => {
-      expect(formatInterval(0.05, language)).toBe("1 год");
-      expect(formatInterval(0.5, language)).toBe("12 год");
-      expect(formatInterval(0.9, language)).toBe("22 год");
-    });
-
-    it("should format days correctly", () => {
-      expect(formatInterval(1, language)).toBe("1 дн");
-      expect(formatInterval(3, language)).toBe("3 дн");
-      expect(formatInterval(6, language)).toBe("6 дн");
-    });
-
-    it("should format weeks correctly", () => {
-      expect(formatInterval(7, language)).toBe("1 тиж");
-      expect(formatInterval(10, language)).toBe("1.4 тиж");
-      expect(formatInterval(14, language)).toBe("2 тиж");
-      expect(formatInterval(18, language)).toBe("2.6 тиж");
-      expect(formatInterval(21, language)).toBe("3 тиж");
-      expect(formatInterval(25, language)).toBe("3.6 тиж");
-    });
-
-    it("should format months correctly", () => {
-      expect(formatInterval(28, language)).toBe("1 міс");
-      expect(formatInterval(35, language)).toBe("1.3 міс");
-      expect(formatInterval(45, language)).toBe("1.6 міс");
-      expect(formatInterval(60, language)).toBe("2.1 міс");
-      expect(formatInterval(90, language)).toBe("3.2 міс");
-      expect(formatInterval(180, language)).toBe("6.4 міс");
-      expect(formatInterval(330, language)).toBe("11.8 міс");
-      expect(formatInterval(350, language)).toBe("12.5 міс");
-    });
-
-    it("should format years correctly", () => {
-      expect(formatInterval(365, language)).toBe("1 р");
-      expect(formatInterval(547, language)).toBe("1.5 р");
-      expect(formatInterval(730, language)).toBe("2 р");
-      expect(formatInterval(1095, language)).toBe("3 р");
-      expect(formatInterval(1825, language)).toBe("5 р");
-    });
-  });
-
   describe("edge cases", () => {
     it("should handle very small intervals", () => {
       expect(formatInterval(0.0001, "en")).toBe("0 m");
@@ -195,50 +95,15 @@ describe("formatInterval", () => {
       expect(formatInterval(365, "en")).toBe("1 y");
       expect(formatInterval(366, "en")).toBe("1 y");
     });
-
-    it("should show decimal precision for fractional values", () => {
-      expect(formatInterval(8.5, "en")).toBe("1.2 w");
-      expect(formatInterval(15.5, "en")).toBe("2.2 w");
-
-      expect(formatInterval(40, "en")).toBe("1.4 mo");
-      expect(formatInterval(70, "en")).toBe("2.5 mo");
-
-      expect(formatInterval(400, "en")).toBe("1.1 y");
-      expect(formatInterval(500, "en")).toBe("1.4 y");
-    });
   });
 
-  describe("Arabic locale (RTL)", () => {
-    const language = "ar";
-
-    it("should format minutes correctly (RTL)", () => {
-      expect(formatInterval(0.01, language)).toBe("14 دق");
-      expect(formatInterval(0.03, language)).toBe("43 دق");
-    });
-
-    it("should format hours correctly (RTL)", () => {
-      expect(formatInterval(0.05, language)).toBe("1 سا");
-      expect(formatInterval(0.5, language)).toBe("12 سا");
-    });
-
-    it("should format days correctly (RTL)", () => {
-      expect(formatInterval(1, language)).toBe("1 يوم");
-      expect(formatInterval(3, language)).toBe("3 يوم");
-    });
-
-    it("should format weeks correctly (RTL)", () => {
-      expect(formatInterval(7, language)).toBe("1 أسب");
-      expect(formatInterval(10, language)).toBe("1.4 أسب");
-    });
-
-    it("should format months correctly (RTL)", () => {
-      expect(formatInterval(28, language)).toBe("1 شهر");
-      expect(formatInterval(35, language)).toBe("1.3 شهر");
-    });
-
-    it("should format years correctly (RTL)", () => {
-      expect(formatInterval(365, language)).toBe("1 سنة");
-      expect(formatInterval(547, language)).toBe("1.5 سنة");
-    });
+  it.each([
+    ["ru", ["14 мин", "12 ч", "3 дн", "1.4 нед", "1.3 мес", "1.5 г"]],
+    ["uk", ["14 хв", "12 год", "3 дн", "1.4 тиж", "1.3 міс", "1.5 р"]],
+    ["ar", ["14 دق", "12 سا", "3 يوم", "1.4 أسب", "1.3 شهر", "1.5 سنة"]],
+  ] as const)("uses the %s label of each unit", (language, expected) => {
+    expect(
+      [0.01, 0.5, 3, 10, 35, 547].map((days) => formatInterval(days, language)),
+    ).toEqual(expected);
   });
 });

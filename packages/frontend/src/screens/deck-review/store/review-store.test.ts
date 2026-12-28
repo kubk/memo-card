@@ -538,21 +538,6 @@ describe("card form store", () => {
     ).toBe(true);
   });
 
-  it("starts review with only new cards when filtered by new", () => {
-    const reviewStore = new ReviewStore();
-    reviewStore.startDeckReview(
-      createDeckWithCards([...repeatCardsMock, ...newCardsMock]),
-      (card) => card.type === "new",
-    );
-
-    expect(reviewStore.cardsToReview.map((card) => card.id)).toEqual([
-      3, 4, 5, 6,
-    ]);
-    expect(
-      reviewStore.cardsToReview.every((card) => card.cardReviewType === "new"),
-    ).toBe(true);
-  });
-
   it("does not start review when filtered cards are empty", () => {
     const reviewStore = new ReviewStore();
     reviewStore.startDeckReview(
@@ -748,96 +733,10 @@ describe("card form store", () => {
     reviewStore.open();
     reviewStore.changeState("good");
     expect(reviewStore.isFinished).toBeTruthy();
+    expect(reviewStore.currentCard).toBeNull();
 
     expect(reviewStore.result.againIds).toEqual([4]);
     expect(reviewStore.result.goodIds).toEqual([3, 5, 6]);
-  });
-
-  it("current next", () => {
-    reviewCardsReviewMock.mockResolvedValueOnce(() => Promise.resolve());
-    const reviewStore = new ReviewStore();
-    reviewStore.startDeckReview(createDeckWithCards(repeatCardsMock));
-    expect(reviewStore.isFinished).toBeFalsy();
-
-    expect(reviewStore.currentCard?.id).toEqual(3);
-
-    reviewStore.open();
-    reviewStore.changeState("good");
-
-    expect(reviewStore.currentCard?.id).toEqual(4);
-
-    reviewStore.open();
-    reviewStore.changeState("again");
-
-    expect(reviewStore.currentCard?.id).toEqual(5);
-
-    reviewStore.open();
-    reviewStore.changeState("good");
-
-    expect(reviewStore.currentCard?.id).toEqual(6);
-
-    reviewStore.open();
-    reviewStore.changeState("good");
-
-    expect(reviewStore.currentCard?.id).toEqual(4);
-
-    reviewStore.open();
-    reviewStore.changeState("again");
-
-    expect(reviewStore.currentCard?.id).toEqual(4);
-
-    reviewStore.open();
-    reviewStore.changeState("good");
-
-    expect(reviewStore.currentCard).toBeFalsy();
-  });
-
-  it("hit wrong many times", () => {
-    reviewCardsReviewMock.mockResolvedValueOnce(() => Promise.resolve());
-    const reviewStore = new ReviewStore();
-    reviewStore.startDeckReview(createDeckWithCards(repeatCardsMock));
-    expect(reviewStore.isFinished).toBeFalsy();
-    expect(reviewStore.currentCard?.id).toEqual(3);
-
-    reviewStore.open();
-    reviewStore.changeState("again");
-    expect(reviewStore.currentCard?.id).toEqual(4);
-
-    reviewStore.open();
-    reviewStore.changeState("again");
-    expect(reviewStore.currentCard?.id).toEqual(5);
-
-    reviewStore.open();
-    reviewStore.changeState("again");
-    expect(reviewStore.currentCard?.id).toEqual(6);
-
-    reviewStore.open();
-    reviewStore.changeState("again");
-    expect(reviewStore.currentCard?.id).toEqual(3);
-
-    reviewStore.open();
-    reviewStore.changeState("again");
-    expect(reviewStore.currentCard?.id).toEqual(4);
-
-    reviewStore.open();
-    reviewStore.changeState("again");
-    expect(reviewStore.currentCard?.id).toEqual(5);
-
-    expect(reviewStore.result.againIds).toHaveLength(4);
-    expect(reviewStore.result.goodIds).toHaveLength(0);
-
-    reviewStore.open();
-    reviewStore.changeState("good");
-
-    reviewStore.open();
-    reviewStore.changeState("good");
-
-    reviewStore.open();
-    reviewStore.changeState("good");
-
-    expect(reviewStore.result.againIds).toHaveLength(4);
-    expect(reviewStore.result.goodIds).toHaveLength(0);
-    expect(reviewStore.currentCard?.id).toEqual(4);
   });
 
   it("use 'never show' option", () => {

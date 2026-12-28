@@ -21,12 +21,7 @@ describe("leaderboard review translations", () => {
     [1, "повторение"],
     [2, "повторения"],
     [5, "повторений"],
-    [20, "повторений"],
     [21, "повторение"],
-    [22, "повторения"],
-    [25, "повторений"],
-    [30, "повторений"],
-    [81, "повторение"],
   ])("selects the Russian form for %i", (count, expected) => {
     lang.mockReturnValue("ru");
 

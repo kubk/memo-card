@@ -1,15 +1,14 @@
-import { SpeakLanguage } from "api";
 import { describe, expect, it } from "vitest";
-import { arrayIntersection, highQualityVoices } from "./highQualityVoices.ts";
+import { arrayIntersection } from "./highQualityVoices.ts";
 import { languageKeyToHuman } from "./speak.ts";
 
-describe("Mexican Spanish speech", () => {
-  it("uses es-MX across the API and browser voice configuration", () => {
-    expect(SpeakLanguage.MexicanSpanish).toBe("es-MX");
-    expect(languageKeyToHuman("MexicanSpanish")).toBe("Mexican Spanish");
-    expect(highQualityVoices[SpeakLanguage.MexicanSpanish]).toContain(
-      "Microsoft Dalia Online (Natural) - Spanish (Mexico)",
-    );
+describe("languageKeyToHuman", () => {
+  it.each([
+    ["MexicanSpanish", "Mexican Spanish"],
+    ["UKEnglish", "UK English"],
+    ["USEnglish", "US English"],
+  ])("shows %s as %s", (key, expected) => {
+    expect(languageKeyToHuman(key)).toBe(expected);
   });
 });
 

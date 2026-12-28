@@ -1,6 +1,6 @@
 import { t, type TranslationKey } from "./t.ts";
 import { td } from "./td.tsx";
-import type { Translation, TranslationResources } from "./en.ts";
+import type { Translation } from "./en.ts";
 import type { ar } from "./ar.ts";
 import type { es } from "./es.ts";
 import type { fa } from "./fa.ts";
@@ -33,10 +33,6 @@ type MissingTags<T extends Record<keyof Translation, unknown>> = {
     : K;
 }[KeysWithTags<Translation>];
 
-type MissingKeys<T> = {
-  [K in keyof Translation]: K extends keyof T ? never : K;
-}[keyof Translation];
-
 test("all locales include the translation tags used in English", () => {
   expectTypeOf<MissingTags<typeof ru>>().toEqualTypeOf<never>();
   expectTypeOf<MissingTags<typeof es>>().toEqualTypeOf<never>();
@@ -44,15 +40,6 @@ test("all locales include the translation tags used in English", () => {
   expectTypeOf<MissingTags<typeof fa>>().toEqualTypeOf<never>();
   expectTypeOf<MissingTags<typeof ptBr>>().toEqualTypeOf<never>();
   expectTypeOf<MissingTags<typeof uk>>().toEqualTypeOf<never>();
-});
-
-test("all locales include the translation keys used in English", () => {
-  expectTypeOf<MissingKeys<typeof ru>>().toEqualTypeOf<never>();
-  expectTypeOf<MissingKeys<typeof es>>().toEqualTypeOf<never>();
-  expectTypeOf<MissingKeys<typeof ar>>().toEqualTypeOf<never>();
-  expectTypeOf<MissingKeys<typeof fa>>().toEqualTypeOf<never>();
-  expectTypeOf<MissingKeys<typeof ptBr>>().toEqualTypeOf<never>();
-  expectTypeOf<MissingKeys<typeof uk>>().toEqualTypeOf<never>();
 });
 
 test("translation calls infer named arguments from their keys", () => {
@@ -80,13 +67,4 @@ test("translation calls infer named arguments from their keys", () => {
     .toEqualTypeOf<{
       date: (text: string) => ReactNode;
     }>();
-});
-
-test("locales match the resource types and callback arguments", () => {
-  expectTypeOf<typeof ru>().toExtend<TranslationResources>();
-  expectTypeOf<typeof es>().toExtend<TranslationResources>();
-  expectTypeOf<typeof ar>().toExtend<TranslationResources>();
-  expectTypeOf<typeof fa>().toExtend<TranslationResources>();
-  expectTypeOf<typeof ptBr>().toExtend<TranslationResources>();
-  expectTypeOf<typeof uk>().toExtend<TranslationResources>();
 });

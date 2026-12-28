@@ -44,7 +44,12 @@ export const uk = {
     });
   },
   new_cards_count: ({ count }: { count: number }) => {
-    return count === 1 ? `${count} new card` : `${count} new cards`;
+    return selectPluralForm("uk", count, {
+      one: `${count} нова картка`,
+      few: `${count} нові картки`,
+      many: `${count} нових карток`,
+      other: `${count} нові картки`,
+    });
   },
   review_again_interval: "<10 хв",
   review_interval: ({ value, unit }: ReviewInterval) => {

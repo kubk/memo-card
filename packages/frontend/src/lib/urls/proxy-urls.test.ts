@@ -1,9 +1,10 @@
+// @vitest-environment node
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { links } from "api";
 
 const importWithOrigin = async (origin: string) => {
   vi.resetModules();
-  vi.stubGlobal("location", new URL(origin));
+  vi.stubGlobal("window", { location: new URL(origin) });
   return import("./proxy-urls.ts");
 };
 

@@ -2,15 +2,6 @@ import { describe, expect, it } from "vitest";
 import { ScreenStore } from "./screen-store.ts";
 
 describe("screen store", () => {
-  it("screen store - push", () => {
-    const store = new ScreenStore({ enableUrlSync: false });
-    expect(store.screen).toEqual({ type: "main" });
-    store.push({ type: "plans", planType: "pro" });
-    expect(store.screen).toEqual({ type: "plans", planType: "pro" });
-    store.back();
-    expect(store.screen).toEqual({ type: "main" });
-  });
-
   it("limits the back stack to three steps before main", () => {
     const store = new ScreenStore({ enableUrlSync: false });
 

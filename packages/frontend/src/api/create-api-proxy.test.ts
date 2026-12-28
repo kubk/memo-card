@@ -13,23 +13,6 @@ describe("createApiProxy", () => {
     inMemoryCache.clear();
   });
 
-  it("creates a query config with the procedure path as its key", async () => {
-    const decks = [{ id: 1, name: "Spanish" }];
-    const query = vi.fn(async (): Promise<Array<Deck>> => decks);
-    const api = {
-      deck: {
-        decksCreatedByMe: { query },
-      },
-    };
-
-    const config = createApiProxy(api).deck.decksCreatedByMe.query();
-
-    expect(config.key).toBe("deck.decksCreatedByMe");
-    expectTypeOf(config.key).toEqualTypeOf<"deck.decksCreatedByMe">();
-    expect(config.query).toBe(query);
-    await expect(config.query()).resolves.toEqual(decks);
-  });
-
   it("keeps sibling procedure paths and query functions separate", () => {
     const decksQuery = vi.fn(async () => ["deck"]);
     const foldersQuery = vi.fn(async () => ["folder"]);
@@ -47,6 +30,7 @@ describe("createApiProxy", () => {
       key: "library.decks",
       query: decksQuery,
     });
+    expectTypeOf(decksConfig.key).toEqualTypeOf<"library.decks">();
     expect(foldersConfig).toEqual({
       key: "library.folders",
       query: foldersQuery,

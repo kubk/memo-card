@@ -69,6 +69,8 @@ export default defineConfig({
   test: {
     // The default of one fewer worker than CPUs leaves 2-CPU CI runners with a single worker
     maxWorkers: availableParallelism(),
+    // Creates jsdom once per worker instead of once per file, and still isolates the files
+    pool: "vmThreads",
     // tsconfig.json only references other configs, so it gives the checker no files
     typecheck: { checker: "tsrs", tsconfig: "./tsconfig.app.json" },
     server: {
